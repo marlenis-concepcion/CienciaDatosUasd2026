@@ -80,8 +80,7 @@ def _inferir_titulo(doc: Documento, s: Seccion) -> None:
 
 
 def texto_seccion(doc: Documento, s: Seccion) -> list:
-    por_indice = {p.indice: p for p in doc.parrafos}
-    return [por_indice[i] for i in s.parrafos if i in por_indice]
+    return doc.parrafos_de(s.parrafos)
 
 
 def revisar_estructura(doc: Documento, secciones: dict[str, Seccion], rubrica: dict) -> list[Hallazgo]:

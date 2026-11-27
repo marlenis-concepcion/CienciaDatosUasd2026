@@ -4,6 +4,7 @@
 - anteproyecto_con_errores.docx: el mismo tema con errores típicos de estructura y APA.
 
 El contenido es ilustrativo; las referencias son obras reales.
+En REFERENCIAS, «*texto*» indica la parte que va en cursiva.
 """
 from pathlib import Path
 
@@ -18,15 +19,15 @@ AQUI = Path(__file__).resolve().parent
 TITULO = "Predicción de la deserción estudiantil en la UASD mediante aprendizaje automático"
 
 REFERENCIAS = [
-    "American Psychological Association. (2020). Publication manual of the American Psychological Association (7.ª ed.). https://doi.org/10.1037/0000165-000",
-    "Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324",
-    "Chawla, N. V., Bowyer, K. W., Hall, L. O., y Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. Journal of Artificial Intelligence Research, 16, 321–357. https://doi.org/10.1613/jair.953",
-    "Chen, T., y Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785–794). ACM. https://doi.org/10.1145/2939672.2939785",
-    "Hernández-Sampieri, R., y Mendoza Torres, C. P. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill Interamericana.",
-    "Lundberg, S. M., y Lee, S.-I. (2017). A unified approach to interpreting model predictions. En Advances in Neural Information Processing Systems 30 (pp. 4765–4774). Curran Associates.",
-    "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., y Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
-    "Romero, C., y Ventura, S. (2020). Educational data mining and learning analytics: An updated survey. WIREs Data Mining and Knowledge Discovery, 10(3), Artículo e1355. https://doi.org/10.1002/widm.1355",
-    "Tinto, V. (1975). Dropout from higher education: A theoretical synthesis of recent research. Review of Educational Research, 45(1), 89–125. https://doi.org/10.3102/00346543045001089",
+    "American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7.ª ed.). https://doi.org/10.1037/0000165-000",
+    "Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324",
+    "Chawla, N. V., Bowyer, K. W., Hall, L. O., y Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. *Journal of Artificial Intelligence Research, 16*, 321–357. https://doi.org/10.1613/jair.953",
+    "Chen, T., y Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (pp. 785–794). ACM. https://doi.org/10.1145/2939672.2939785",
+    "Hernández-Sampieri, R., y Mendoza Torres, C. P. (2018). *Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta*. McGraw-Hill Interamericana.",
+    "Lundberg, S. M., y Lee, S.-I. (2017). A unified approach to interpreting model predictions. En *Advances in Neural Information Processing Systems 30* (pp. 4765–4774). Curran Associates.",
+    "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., y Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.",
+    "Romero, C., y Ventura, S. (2020). Educational data mining and learning analytics: An updated survey. *WIREs Data Mining and Knowledge Discovery, 10*(3), Artículo e1355. https://doi.org/10.1002/widm.1355",
+    "Tinto, V. (1975). Dropout from higher education: A theoretical synthesis of recent research. *Review of Educational Research, 45*(1), 89–125. https://doi.org/10.3102/00346543045001089",
 ]
 
 CUERPO = {
@@ -134,7 +135,11 @@ def crear(ruta: Path, con_errores: bool):
         refs.insert(0, refs.pop(8))                                                           # rompe el orden alfabético
         refs.append("Wikipedia. (2024). Deserción escolar. Recuperado de https://es.wikipedia.org/wiki/Deserci%C3%B3n_escolar.")
     for r in refs:
-        p = d.add_paragraph(r)
+        p = d.add_paragraph()
+        # «*texto*» marca la cursiva que exige APA 7; el ejemplo con errores la omite.
+        for i, trozo in enumerate(r.split("*")):
+            if trozo:
+                p.add_run(trozo).italic = (i % 2 == 1) and not con_errores
         if not con_errores:
             p.paragraph_format.left_indent = Cm(1.27)
             p.paragraph_format.first_line_indent = Cm(-1.27)

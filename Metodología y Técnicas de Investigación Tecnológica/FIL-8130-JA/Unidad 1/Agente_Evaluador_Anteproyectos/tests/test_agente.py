@@ -10,7 +10,7 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
-from evaluador import agente, apa, estructura, ia, lector, reporte  # noqa: E402
+from evaluador import agente, apa, ia, lector, reporte  # noqa: E402
 from evaluador.modelos import cargar_rubrica  # noqa: E402
 
 EJEMPLOS = RAIZ / "ejemplos"
@@ -46,7 +46,8 @@ def test_anteproyecto_con_errores_detecta_los_errores_sembrados():
     esperadas = {"seccion_ausente", "objetivo_sin_infinitivo", "objetivo_verbo_vago", "et_al_dos_autores",
                  "cita_sin_referencia", "cita_textual_sin_pagina", "formato_doi", "et_al_en_referencia",
                  "orden_alfabetico", "nombre_completo", "titulo_lista", "recuperado_de", "fuente_no_academica",
-                 "referencia_no_citada", "fuente", "interlineado", "margenes", "numero_pagina", "sangria_francesa"}
+                 "referencia_no_citada", "fuente", "interlineado", "margenes", "numero_pagina", "sangria_francesa",
+                 "sin_cursiva"}
     assert esperadas <= reglas(inf)
     assert inf.puntaje_apa < 75
 
@@ -216,3 +217,17 @@ def test_archivo_que_no_es_word(tmp_path):
     falso.write_text("no soy un docx", encoding="utf-8")
     with pytest.raises(ValueError, match="no es un documento de Word"):
         agente.evaluar(falso, usar_ia=False)
+
+
+def test_reglas_de_referencia_son_extensibles(tmp_path, monkeypatch):
+    """Agregar una regla es agregar una entrada a la tabla, sin tocar la función que las aplica."""
+    nueva = apa.ReglaReferencia("sin_doi", "sugerencia", lambda r: "doi.org" not in r.texto,
+                                "La referencia no tiene DOI.", "Agregue el DOI si existe.")
+    monkeypatch.setattr(apa, "REGLAS_REFERENCIA", apa.REGLAS_REFERENCIA + (nueva,))
+    inf = evaluar_texto(tmp_path, DOC.format(cuerpo="Texto (Breiman, 2001).", refs="Breiman, L. (2001). Random forests. Machine Learning."))
+    assert "sin_doi" in reglas(inf)
+
+
+def test_cursiva_no_se_exige_en_texto_plano(tmp_path):
+    inf = evaluar_texto(tmp_path, DOC.format(cuerpo="Texto (Breiman, 2001).", refs="Breiman, L. (2001). Random forests. Machine Learning."))
+    assert "sin_cursiva" not in reglas(inf)

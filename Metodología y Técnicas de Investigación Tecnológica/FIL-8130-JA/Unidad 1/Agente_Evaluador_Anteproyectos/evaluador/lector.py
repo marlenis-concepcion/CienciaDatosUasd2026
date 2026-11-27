@@ -25,6 +25,7 @@ class Parrafo:
     sangria_primera_cm: float | None = None
     sangria_izquierda_cm: float | None = None
     alineacion: str | None = None
+    tiene_cursiva: bool | None = None   # None cuando el formato no se puede leer (PDF, texto)
 
 
 @dataclass
@@ -45,6 +46,11 @@ class Documento:
     @property
     def texto(self) -> str:
         return "\n".join(p.texto for p in self.parrafos)
+
+    def parrafos_de(self, indices) -> list[Parrafo]:
+        """Párrafos con esos números, en el orden del documento."""
+        buscados = set(indices)
+        return [p for p in self.parrafos if p.indice in buscados]
 
     def texto_numerado(self) -> str:
         """Texto con el número de cada párrafo, para que la IA cite ubicaciones."""
@@ -150,6 +156,7 @@ def _leer_docx(ruta: Path, nombre: str) -> Documento:
             fuente=fuente, tamano=tamano, interlineado=_interlineado(pf, base_pf),
             sangria_primera_cm=_cm(sangria_1), sangria_izquierda_cm=_cm(sangria_i),
             alineacion=str(alin).split(".")[-1].split(" ")[0].lower() if alin is not None else None,
+            tiene_cursiva=any(r.italic or (r.style is not None and r.style.font.italic) for r in p.runs if r.text.strip()),
         ))
 
     s = d.sections[0]

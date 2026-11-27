@@ -7,10 +7,7 @@ from pathlib import Path
 
 from .agente import Informe
 from .ia import MODELO
-
-ETIQUETA = {"error": "Error", "advertencia": "Advertencia", "sugerencia": "Sugerencia"}
-CATEGORIA = {"estructura": "Estructura", "referencias": "Referencias APA", "citas": "Citas APA", "formato": "Formato APA"}
-NIVEL = {4: "Excelente", 3: "Bueno", 2: "En desarrollo", 1: "Insuficiente"}
+from .modelos import CATEGORIAS, SEVERIDADES, etiqueta_nivel
 
 
 def a_json(inf: Informe) -> dict:
@@ -65,7 +62,7 @@ def a_html(inf: Informe) -> str:
     nota = f"{inf.nota:.1f}" if inf.nota is not None else "—"
     filas_crit = ""
     for f in inf.criterios():
-        nivel = f"{f['nivel']} · {NIVEL[f['nivel']]}" if f["nivel"] else "Sin evaluar"
+        nivel = f"{f['nivel']} · {etiqueta_nivel(inf.rubrica, f['nivel'])}" if f["nivel"] else "Sin evaluar"
         ancho = (f["nivel"] or 0) * 25
         detalle = "".join(x for x in (
             f"<div>{_e(f['justificacion'])}</div>" if f["justificacion"] else "",
@@ -76,7 +73,7 @@ def a_html(inf: Informe) -> str:
                        f"<div class=barra><i style='width:{ancho}%'></i></div></td><td>{puntos}</td><td>{detalle}</td></tr>")
 
     filas_h = "".join(
-        f"<tr><td><span class='chip {h.severidad}'>{ETIQUETA[h.severidad]}</span></td><td>{CATEGORIA[h.categoria]}</td>"
+        f"<tr><td><span class='chip {h.severidad}'>{SEVERIDADES[h.severidad]}</span></td><td>{CATEGORIAS[h.categoria]}</td>"
         f"<td>{_e(h.mensaje)}<div class=frag>{_e(h.fragmento)}</div></td><td>{_e(h.sugerencia)}</td><td>{_e(h.ubicacion)}</td></tr>"
         for h in inf.hallazgos) or "<tr><td colspan=5>Sin hallazgos.</td></tr>"
 
@@ -196,7 +193,7 @@ def a_docx(inf: Informe, ruta: str | Path) -> None:
 
     h("Calificación por criterio")
     tabla(["Criterio", "Nivel", "Puntos", "Justificación y mejora"],
-          [[f["nombre"], f"{f['nivel']} · {NIVEL[f['nivel']]}" if f["nivel"] else "—",
+          [[f["nombre"], f"{f['nivel']} · {etiqueta_nivel(inf.rubrica, f['nivel'])}" if f["nivel"] else "—",
             f"{f['puntos']:.1f}/{f['peso']}" if f["puntos"] is not None else f"—/{f['peso']}",
             " ".join(x for x in (f["justificacion"], f["evidencia"], ("Mejora: " + f["mejora"]) if f["mejora"] else "") if x)]
            for f in inf.criterios()], [3.2, 2.4, 1.8, 9.1])
@@ -207,7 +204,7 @@ def a_docx(inf: Informe, ruta: str | Path) -> None:
 
     h("Hallazgos de estructura y APA 7")
     tabla(["Tipo", "Hallazgo", "Cómo corregirlo", "Ubicación"],
-          [[ETIQUETA[x.severidad], x.mensaje + (f" «{x.fragmento}»" if x.fragmento else ""), x.sugerencia, x.ubicacion] for x in inf.hallazgos]
+          [[SEVERIDADES[x.severidad], x.mensaje + (f" «{x.fragmento}»" if x.fragmento else ""), x.sugerencia, x.ubicacion] for x in inf.hallazgos]
           or [["—", "Sin hallazgos", "", ""]], [2.2, 7.3, 4.8, 2.2])
 
     if ev and ev.observaciones_apa:

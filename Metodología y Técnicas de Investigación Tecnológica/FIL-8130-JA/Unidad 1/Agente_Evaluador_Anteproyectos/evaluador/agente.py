@@ -6,9 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import apa, estructura, ia, lector
-from .modelos import Hallazgo, Seccion, cargar_rubrica
-
-ORDEN_SEVERIDAD = {"error": 0, "advertencia": 1, "sugerencia": 2}
+from .modelos import ORDEN_SEVERIDAD, Hallazgo, Seccion, cargar_rubrica, validar_rubrica
 
 
 @dataclass
@@ -75,7 +73,7 @@ def resumen_para_ia(hallazgos: list[Hallazgo], secciones: dict[str, Seccion]) ->
 
 def evaluar(ruta: str | Path, rubrica: str | Path | dict | None = None, usar_ia: bool = True,
             nombre: str | None = None, cliente=None) -> Informe:
-    rub = rubrica if isinstance(rubrica, dict) else cargar_rubrica(rubrica)
+    rub = validar_rubrica(rubrica) if isinstance(rubrica, dict) else cargar_rubrica(rubrica)
     doc = lector.leer(ruta, nombre)
     if not doc.parrafos:
         raise ValueError("El documento no tiene texto legible (¿es un PDF escaneado?).")

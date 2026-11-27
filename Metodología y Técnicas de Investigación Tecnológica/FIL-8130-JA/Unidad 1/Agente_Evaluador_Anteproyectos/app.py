@@ -10,7 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from evaluador import agente, ia, reporte
-from evaluador.modelos import cargar_rubrica
+from evaluador.modelos import cargar_rubrica, validar_rubrica
 
 st.set_page_config(page_title="Evaluador de anteproyectos · APA 7", page_icon="📑", layout="wide")
 
@@ -26,7 +26,7 @@ with st.sidebar:
         st.warning("No hay una clave de API configurada: se evaluará solo con reglas.")
     archivo_rubrica = st.file_uploader("Rúbrica personalizada (JSON, opcional)", type=["json"],
                                        help="Use el formato de evaluador/rubrica.json. Los pesos deben sumar 100.")
-    st.markdown("**Qué revisa en APA 7**\n- Orden autor-fecha, DOI, «et al.», iniciales, orden alfabético\n"
+    st.markdown("**Qué revisa en APA 7**\n- Orden autor-fecha, DOI, «et al.», iniciales, cursiva, orden alfabético\n"
                 "- Cada cita con su referencia y cada referencia citada\n- Citas textuales con página; bloques desde 40 palabras\n"
                 "- En Word: fuente, interlineado, márgenes, sangrías y número de página")
 
@@ -34,11 +34,8 @@ subido = st.file_uploader("Anteproyecto (.docx recomendado, también .pdf, .txt 
 
 if subido:
     try:
-        rubrica = json.loads(archivo_rubrica.getvalue()) if archivo_rubrica else cargar_rubrica()
-        if abs(sum(c["peso"] for c in rubrica["criterios"]) - 100) > 0.01:
-            st.error("Los pesos de la rúbrica deben sumar 100.")
-            st.stop()
-    except (json.JSONDecodeError, KeyError) as e:
+        rubrica = validar_rubrica(json.loads(archivo_rubrica.getvalue())) if archivo_rubrica else cargar_rubrica()
+    except (json.JSONDecodeError, ValueError) as e:
         st.error(f"La rúbrica no es válida: {e}")
         st.stop()
 

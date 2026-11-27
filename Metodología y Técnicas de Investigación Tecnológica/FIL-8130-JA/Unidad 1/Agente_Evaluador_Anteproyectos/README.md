@@ -62,7 +62,7 @@ Los informes se guardan en `informes/`. Sin clave de API, el agente funciona igu
 
 | Área | Reglas |
 |---|---|
-| Referencias | Orden autor-fecha; «et al.» prohibido en la lista (hasta 20 autores); iniciales en lugar de nombres completos; DOI como `https://doi.org/…`; sin «Recuperado de»; sin punto tras la URL; orden alfabético; duplicados; título «Referencias»; fuentes no académicas; cantidad mínima y actualidad (configurables) |
+| Referencias | Orden autor-fecha; «et al.» prohibido en la lista (hasta 20 autores); iniciales en lugar de nombres completos; cursiva en el título del libro o en la revista y el volumen (solo .docx); DOI como `https://doi.org/…`; sin «Recuperado de»; sin punto tras la URL; orden alfabético; duplicados; título «Referencias»; fuentes no académicas; cantidad mínima y actualidad (configurables) |
 | Citas en el texto | Citas parentéticas y narrativas, incluidas las múltiples con «;», los apellidos compuestos y los autores corporativos; cada cita con su referencia (apellido y año) y cada referencia citada al menos una vez; «et al.» desde 3 autores y nunca con 2; «y» en citas narrativas; citas textuales con página; citas de 40 palabras o más en bloque |
 | Formato (solo .docx) | Fuente aceptada por APA (Times New Roman 12, Calibri 11, Arial 11, Georgia 11…), interlineado doble, márgenes de 2.54 cm, sangría de 1.27 cm, sangría francesa en referencias y número de página |
 
@@ -104,13 +104,23 @@ Sobre la evaluación con IA:
 - **Seguridad:** el texto del anteproyecto se trata como material a evaluar, nunca como instrucciones.
 - **Privacidad:** el documento se envía a la API de Anthropic solo cuando la evaluación con IA está activada.
 
+## Buenas prácticas de desarrollo
+
+| Principio | Cómo se aplica |
+|---|---|
+| **SOLID · Responsabilidad única** | Cada módulo hace una cosa: `lector` lee, `estructura` revisa secciones, `apa` aplica APA 7, `ia` llama a Claude, `agente` orquesta y `reporte` presenta. |
+| **SOLID · Abierto/cerrado** | Las reglas de referencias APA son una tabla (`REGLAS_REFERENCIA`): una regla nueva es una entrada más, sin modificar la función que las aplica. La rúbrica y el esquema viven en JSON. |
+| **SOLID · Inversión de dependencias** | `agente.evaluar(..., cliente=...)` recibe el cliente de IA, así que las pruebas usan uno simulado sin llamar a la API. |
+| **DRY** | Severidades, categorías, validación de la rúbrica y nombres de los niveles se definen una sola vez (`modelos.py`); la aplicación web, la línea de comandos y los informes los reutilizan. |
+| **KISS** | Reglas legibles con expresiones regulares y funciones cortas; sin bases de datos ni servicios extra; una sola llamada a la IA con salida estructurada. Sin clave de API el agente sigue funcionando con las reglas. |
+
 ## Pruebas
 
 ```sh
 python -m pytest -q tests
 ```
 
-Las 17 pruebas cubren las reglas APA, la estructura, los informes y la evaluación con IA mediante un cliente simulado, sin costo ni clave. La carpeta `ejemplos/` genera dos anteproyectos:
+Las 19 pruebas cubren las reglas APA, la estructura, los informes y la evaluación con IA mediante un cliente simulado, sin costo ni clave. La carpeta `ejemplos/` genera dos anteproyectos:
 
 - **Correcto:** obtiene 100 en APA y 0 errores.
 - **Con errores sembrados:** el agente debe detectar los 19 tipos de error que contiene.

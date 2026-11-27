@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from typing import Callable
 from datetime import date
 
 from .lector import Documento
@@ -36,6 +37,7 @@ class Referencia:
     n_autores: int = 0
     anio: str = ""
     citada: bool = False
+    cursiva: bool | None = None   # None: el formato no se puede leer
 
 
 @dataclass
@@ -77,21 +79,66 @@ def extraer_referencias(doc: Documento, secciones: dict[str, Seccion]) -> list[R
     s = secciones.get("referencias")
     if not s or not s.encontrada:
         return []
-    por_indice = {p.indice: p for p in doc.parrafos}
     refs = []
-    for i in s.parrafos:
-        p = por_indice[i]
+    for p in doc.parrafos_de(s.parrafos):
         texto = p.texto.strip()
         if len(texto) < 15:
             continue
         m = REF.match(texto)
-        r = Referencia(numero=len(refs) + 1, parrafo=i, texto=texto, valida=bool(m))
+        r = Referencia(numero=len(refs) + 1, parrafo=p.indice, texto=texto, valida=bool(m), cursiva=p.tiene_cursiva)
         if m:
             r.autores, r.anio = m["autores"].strip(), m["anio"].lower().replace(" ", "")
             r.primer_apellido = _primer_apellido(r.autores)
             r.n_autores = _contar_autores(r.autores)
         refs.append(r)
     return refs
+
+
+@dataclass(frozen=True)
+class ReglaReferencia:
+    """Una regla APA 7 que se comprueba en cada referencia bien formada.
+
+    Para añadir una regla basta con agregar una entrada a REGLAS_REFERENCIA:
+    la función que las aplica no cambia (principio abierto/cerrado).
+    """
+    regla: str
+    severidad: str
+    incumple: Callable[[Referencia], bool]
+    mensaje: str
+    sugerencia: str
+
+
+REGLAS_REFERENCIA = (
+    ReglaReferencia("et_al_en_referencia", "error", lambda r: bool(re.search(r"\bet al\.", r.autores)),
+                    "En la lista de referencias no se usa «et al.»: APA 7 incluye hasta 20 autores.",
+                    "Escriba todos los autores (hasta 20); con 21 o más, los 19 primeros, puntos suspensivos y el último."),
+    ReglaReferencia("nombre_completo", "advertencia", lambda r: bool(NOMBRE_COMPLETO.match(r.autores)),
+                    "El nombre del autor aparece completo; APA 7 usa solo las iniciales.",
+                    "Ejemplo: «Tinto, V.» en lugar de «Tinto, Vincent»."),
+    ReglaReferencia("ampersand", "sugerencia", lambda r: "&" in r.autores,
+                    "En trabajos en español, APA adaptada usa «y» entre los dos últimos autores.",
+                    "Sustituya «&» por «y» y aplique el mismo criterio en todo el documento."),
+    ReglaReferencia("formato_doi", "error",
+                    lambda r: bool(re.search(r"\bdoi:\s?10\.|dx\.doi\.org", r.texto, re.I)) and "https://doi.org/" not in r.texto,
+                    "El DOI no está en el formato de APA 7.", "Escriba el DOI como enlace: https://doi.org/10.xxxx/xxxxx"),
+    ReglaReferencia("recuperado_de", "advertencia", lambda r: bool(re.search(r"\b(recuperado|retrieved|disponible)\s+(de|from|en)\b", r.texto, re.I)),
+                    "APA 7 eliminó «Recuperado de» antes de la URL (salvo contenidos que cambian y requieren fecha de consulta).",
+                    "Escriba solo la URL al final de la referencia."),
+    ReglaReferencia("punto_tras_url", "advertencia", lambda r: bool(re.search(r"(https?://\S+|doi\.org/\S+)\.$", r.texto)),
+                    "No se coloca punto después de un DOI o una URL.", "Elimine el punto final."),
+    ReglaReferencia("anio_invalido", "advertencia", lambda r: r.anio[:4].isdigit() and int(r.anio[:4]) > date.today().year + 1,
+                    "El año de publicación es posterior al actual.", "Verifique la fecha de publicación."),
+    ReglaReferencia("fuente_no_academica", "advertencia", lambda r: bool(FUENTES_DEBILES.search(r.texto)),
+                    "La fuente no es académica (enciclopedia abierta, blog o repositorio de tareas).",
+                    "Sustitúyala por un artículo arbitrado, un libro o un documento institucional."),
+    ReglaReferencia("sin_cursiva", "advertencia", lambda r: r.cursiva is False,
+                    "No hay texto en cursiva: APA 7 pone en cursiva el título del libro o informe, o el nombre de la revista y el volumen.",
+                    "Ejemplo: Review of Educational Research, 45(1) → nombre de la revista y 45 en cursiva."),
+)
+
+
+def _ubicacion(r: Referencia) -> str:
+    return f"Referencias, entrada {r.numero} (P{r.parrafo})"
 
 
 def revisar_referencias(refs: list[Referencia], seccion: Seccion | None, reglas: dict) -> list[Hallazgo]:
@@ -103,45 +150,15 @@ def revisar_referencias(refs: list[Referencia], seccion: Seccion | None, reglas:
     if not refs:
         return h
 
-    anio_actual = date.today().year
     for r in refs:
-        loc, frag = f"Referencias, entrada {r.numero} (P{r.parrafo})", r.texto[:180]
         if not r.valida:
             h.append(Hallazgo("referencias", "estructura_referencia", "error",
                               "La referencia no sigue el orden autor-fecha de APA 7.",
-                              "Use: Apellido, A. A., y Apellido, B. B. (año). Título del trabajo. Fuente. https://doi.org/…", loc, frag))
+                              "Use: Apellido, A. A., y Apellido, B. B. (año). Título del trabajo. Fuente. https://doi.org/…",
+                              _ubicacion(r), r.texto[:180]))
             continue
-        if re.search(r"\bet al\.", r.autores):
-            h.append(Hallazgo("referencias", "et_al_en_referencia", "error",
-                              "En la lista de referencias no se usa «et al.»: APA 7 incluye hasta 20 autores.",
-                              "Escriba todos los autores (hasta 20); con 21 o más, los 19 primeros, puntos suspensivos y el último.", loc, frag))
-        if NOMBRE_COMPLETO.match(r.autores):
-            h.append(Hallazgo("referencias", "nombre_completo", "advertencia",
-                              "El nombre del autor aparece completo; APA 7 usa solo las iniciales.",
-                              "Ejemplo: «Tinto, V.» en lugar de «Tinto, Vincent».", loc, frag))
-        if "&" in r.autores:
-            h.append(Hallazgo("referencias", "ampersand", "sugerencia",
-                              "En trabajos en español, APA adaptada usa «y» entre los dos últimos autores.",
-                              "Sustituya «&» por «y» y aplique el mismo criterio en todo el documento.", loc, frag))
-        if re.search(r"\bdoi:\s?10\.|dx\.doi\.org|\bDOI:\s?10\.", r.texto, re.I) and "https://doi.org/" not in r.texto:
-            h.append(Hallazgo("referencias", "formato_doi", "error",
-                              "El DOI no está en el formato de APA 7.",
-                              "Escriba el DOI como enlace: https://doi.org/10.xxxx/xxxxx", loc, frag))
-        if re.search(r"\b(recuperado|retrieved|disponible)\s+(de|from|en)\b", r.texto, re.I):
-            h.append(Hallazgo("referencias", "recuperado_de", "advertencia",
-                              "APA 7 eliminó «Recuperado de» antes de la URL (salvo contenidos que cambian y requieren fecha de consulta).",
-                              "Escriba solo la URL al final de la referencia.", loc, frag))
-        if re.search(r"(https?://\S+|doi\.org/\S+)\.$", r.texto):
-            h.append(Hallazgo("referencias", "punto_tras_url", "advertencia",
-                              "No se coloca punto después de un DOI o una URL.",
-                              "Elimine el punto final.", loc, frag))
-        if r.anio[:4].isdigit() and int(r.anio[:4]) > anio_actual + 1:
-            h.append(Hallazgo("referencias", "anio_invalido", "advertencia",
-                              f"El año {r.anio} es posterior al actual.", "Verifique la fecha de publicación.", loc, frag))
-        if FUENTES_DEBILES.search(r.texto):
-            h.append(Hallazgo("referencias", "fuente_no_academica", "advertencia",
-                              "La fuente no es académica (enciclopedia abierta, blog o repositorio de tareas).",
-                              "Sustitúyala por un artículo arbitrado, un libro o un documento institucional.", loc, frag))
+        h += [Hallazgo("referencias", x.regla, x.severidad, x.mensaje, x.sugerencia, _ubicacion(r), r.texto[:180])
+              for x in REGLAS_REFERENCIA if x.incumple(r)]
 
     # Orden alfabético por primer autor
     validas = [r for r in refs if r.valida]
@@ -169,7 +186,7 @@ def revisar_referencias(refs: list[Referencia], seccion: Seccion | None, reglas:
                           "Amplíe la revisión de la literatura con fuentes académicas."))
     con_anio = [int(r.anio[:4]) for r in validas if r.anio[:4].isdigit()]
     if con_anio:
-        limite = anio_actual - reglas["anios_actualidad"]
+        limite = date.today().year - reglas["anios_actualidad"]
         recientes = sum(a >= limite for a in con_anio) / len(con_anio) * 100
         if recientes < reglas["porcentaje_minimo_recientes"]:
             h.append(Hallazgo("referencias", "actualidad", "advertencia",
@@ -348,9 +365,8 @@ def revisar_apa(doc: Documento, secciones: dict[str, Seccion], rubrica: dict) ->
     formato, aprobadas, total = revisar_formato(doc, secciones)
     res.hallazgos += formato
 
-    errores_ref = {int(x.ubicacion.split("entrada ")[1].split()[0]) for x in res.hallazgos
-                   if x.categoria == "referencias" and x.severidad == "error" and "entrada " in x.ubicacion and x.regla != "orden_alfabetico"}
-    p_ref = 100 * (len(refs) - len(errores_ref)) / len(refs) if refs else 0.0
+    bien_formadas = [r for r in refs if r.valida and not any(x.severidad == "error" and x.incumple(r) for x in REGLAS_REFERENCIA)]
+    p_ref = 100 * len(bien_formadas) / len(refs) if refs else 0.0
     if any(x.regla == "orden_alfabetico" for x in res.hallazgos):
         p_ref *= 0.9
     validas = [r for r in refs if r.valida]
