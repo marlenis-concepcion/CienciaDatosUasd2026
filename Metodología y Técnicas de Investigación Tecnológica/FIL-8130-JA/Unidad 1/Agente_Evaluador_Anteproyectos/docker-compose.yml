@@ -1,0 +1,10 @@
+services:
+  evaluador:
+    build: .
+    image: evaluador-anteproyectos
+    container_name: evaluador-anteproyectos
+    ports:
+      - "####:####"
+    environment:
+      # La clave se toma de su terminal (export ANTHROPIC_API_KEY=...); no se guarda en el repositorio.
+      - ANTHROPIC_API_KEY
