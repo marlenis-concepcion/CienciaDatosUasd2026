@@ -1,4 +1,4 @@
-"""Aplicación web del agente evaluador de anteproyectos (Streamlit).
+"""Web app for the thesis proposal evaluator (Streamlit), in English or Spanish.
 
     streamlit run app.py
 """
@@ -9,68 +9,66 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-from evaluador import agente, ia, reporte
-from evaluador.modelos import cargar_rubrica, validar_rubrica
+from evaluator import agent, ai, report
+from evaluator.i18n import LANGUAGES, default_language, t
+from evaluator.models import load_rubric, validate_rubric
 
-st.set_page_config(page_title="Evaluador de anteproyectos · APA 7", page_icon="📑", layout="wide")
-
-st.title("Agente evaluador de anteproyectos")
-st.caption("Metodología y Técnicas de Investigación Tecnológica · FIL-8130-JA · UASD — "
-           "Revisa la estructura, las normas APA 7 y, con IA, la calidad y coherencia del anteproyecto.")
+st.set_page_config(page_title="Proposal evaluator · APA 7", page_icon="📑", layout="wide")
 
 with st.sidebar:
-    st.header("Configuración")
-    usar_ia = st.toggle("Evaluación con IA (Claude)", value=ia.disponible(),
-                        help="Requiere la variable de entorno ANTHROPIC_API_KEY. Sin IA se aplican solo las reglas de estructura y APA.")
-    if usar_ia and not ia.disponible():
-        st.warning("No hay una clave de API configurada: se evaluará solo con reglas.")
-    archivo_rubrica = st.file_uploader("Rúbrica personalizada (JSON, opcional)", type=["json"],
-                                       help="Use el formato de evaluador/rubrica.json. Los pesos deben sumar 100.")
-    st.markdown("**Qué revisa en APA 7**\n- Orden autor-fecha, DOI, «et al.», iniciales, cursiva, orden alfabético\n"
-                "- Cada cita con su referencia y cada referencia citada\n- Citas textuales con página; bloques desde 40 palabras\n"
-                "- En Word: fuente, interlineado, márgenes, sangrías y número de página")
+    codes = list(LANGUAGES)
+    L = st.selectbox("Language / Idioma", codes, index=codes.index(default_language()), format_func=LANGUAGES.get)
+    st.header(t("app.settings", L))
+    use_ai = st.toggle(t("app.use_ai", L), value=ai.available(), help=t("app.use_ai_help", L))
+    if use_ai and not ai.available():
+        st.warning(t("app.no_key", L))
+    rubric_file = st.file_uploader(t("app.rubric", L), type=["json"], help=t("app.rubric_help", L))
+    st.markdown(t("app.checks", L))
 
-subido = st.file_uploader("Anteproyecto (.docx recomendado, también .pdf, .txt o .md)", type=["docx", "pdf", "txt", "md"])
+st.title(t("app.title", L))
+st.caption(t("app.caption", L))
+uploaded = st.file_uploader(t("app.upload", L), type=["docx", "pdf", "txt", "md"])
 
-if subido:
-    try:
-        rubrica = validar_rubrica(json.loads(archivo_rubrica.getvalue())) if archivo_rubrica else cargar_rubrica()
-    except (json.JSONDecodeError, ValueError) as e:
-        st.error(f"La rúbrica no es válida: {e}")
-        st.stop()
+if not uploaded:
+    st.info(t("app.start", L))
+    st.stop()
 
-    with tempfile.TemporaryDirectory() as tmp:
-        ruta = Path(tmp) / subido.name
-        ruta.write_bytes(subido.getvalue())
-        with st.spinner("Evaluando el anteproyecto…" + (" La IA puede tardar uno o dos minutos." if usar_ia and ia.disponible() else "")):
-            try:
-                inf = agente.evaluar(ruta, rubrica, usar_ia=usar_ia, nombre=subido.name)
-            except ValueError as e:
-                st.error(str(e))
-                st.stop()
-            except Exception as e:  # documento con una estructura interna inesperada
-                st.error("No se pudo leer el documento. Ábralo en Word, use «Guardar como» .docx y vuelva a subirlo.")
-                with st.expander("Detalle técnico"):
-                    st.code(f"{type(e).__name__}: {e}")
-                st.stop()
-        rutas = reporte.guardar(inf, Path(tmp) / "informe")
-        datos = {k: v.read_bytes() for k, v in rutas.items()}
+try:
+    rubric = validate_rubric(json.loads(rubric_file.getvalue())) if rubric_file else load_rubric()
+except (json.JSONDecodeError, ValueError) as e:
+    st.error(t("app.bad_rubric", L, e=e))
+    st.stop()
 
-    c = inf.conteo()
-    a, b, d, e = st.columns(4)
-    a.metric("Nota estimada", f"{inf.nota:.1f}" if inf.nota is not None else "Sin IA")
-    b.metric("Puntaje APA 7", f"{inf.puntaje_apa:.0f}/100")
-    d.metric("Errores", c["error"])
-    e.metric("Advertencias", c["advertencia"])
-    if inf.error_ia:
-        st.info(inf.error_ia)
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / uploaded.name
+    path.write_bytes(uploaded.getvalue())
+    wait = t("app.evaluating", L) + (t("app.ai_wait", L) if use_ai and ai.available() else "")
+    with st.spinner(wait):
+        try:
+            r = agent.evaluate(path, rubric, use_ai=use_ai, name=uploaded.name, lang=L)
+        except ValueError as e:
+            st.error(str(e))
+            st.stop()
+        except Exception as e:  # a document with an unexpected internal structure
+            st.error(t("app.unreadable", L))
+            with st.expander(t("app.details", L)):
+                st.code(f"{type(e).__name__}: {e}")
+            st.stop()
+    files = {kind: p.read_bytes() for kind, p in report.save(r, Path(tmp) / "report").items()}
 
-    base = Path(subido.name).stem
-    x, y, z = st.columns(3)
-    x.download_button("Descargar informe (Word)", datos["docx"], f"{base}_evaluacion.docx",
-                      "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-    y.download_button("Descargar informe (HTML)", datos["html"], f"{base}_evaluacion.html", "text/html")
-    z.download_button("Descargar datos (JSON)", datos["json"], f"{base}_evaluacion.json", "application/json")
-    components.html(datos["html"].decode("utf-8"), height=1800, scrolling=True)
-else:
-    st.info("Suba un anteproyecto para evaluarlo. Puede probar con los archivos de la carpeta «ejemplos».")
+c = r.counts()
+a, b, d, e = st.columns(4)
+a.metric(t("app.score", L), f"{r.score:.1f}" if r.score is not None else t("app.no_ai", L))
+b.metric(t("app.apa", L), f"{r.apa_score:.0f}/100")
+d.metric(t("app.errors", L), c["error"])
+e.metric(t("app.warnings", L), c["warning"])
+if r.ai_error:
+    st.info(r.ai_error)
+
+base = Path(uploaded.name).stem
+x, y, z = st.columns(3)
+x.download_button(t("app.download_docx", L), files["docx"], f"{base}_evaluation.docx",
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+y.download_button(t("app.download_html", L), files["html"], f"{base}_evaluation.html", "text/html")
+z.download_button(t("app.download_json", L), files["json"], f"{base}_evaluation.json", "application/json")
+components.html(files["html"].decode("utf-8"), height=1800, scrolling=True)

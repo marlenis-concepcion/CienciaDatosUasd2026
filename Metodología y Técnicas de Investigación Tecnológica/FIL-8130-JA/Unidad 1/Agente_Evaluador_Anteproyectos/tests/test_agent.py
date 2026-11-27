@@ -1,0 +1,250 @@
+"""Agent tests: APA 7 rules, structure, reports and AI evaluation (fake client), in English and Spanish."""
+import json
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from evaluator import agent, ai, apa, i18n, reader, report  # noqa: E402
+from evaluator.models import load_rubric  # noqa: E402
+
+EXAMPLES = ROOT / "examples"
+LANGS = ["en", "es"]
+
+
+@pytest.fixture(scope="session", autouse=True)
+def examples():
+    subprocess.run([sys.executable, str(EXAMPLES / "create_examples.py")], check=True, capture_output=True)
+
+
+def rules(r):
+    return {f.rule for f in r.findings}
+
+
+def evaluate_text(tmp_path, text, lang="en"):
+    path = tmp_path / "proposal.md"
+    path.write_text(text, encoding="utf-8")
+    return agent.evaluate(path, use_ai=False, lang=lang)
+
+
+# --- Full examples, both document languages ------------------------------------------
+
+@pytest.mark.parametrize("doc_lang", LANGS)
+def test_correct_proposal_has_no_apa_errors(doc_lang):
+    r = agent.evaluate(EXAMPLES / f"proposal_{doc_lang}_correct.docx", use_ai=False)
+    assert r.document.language == doc_lang
+    assert r.counts()["error"] == 0
+    assert r.apa_score == 100
+    assert all(s.found for s in r.sections.values() if s.required)
+    assert all(x.cited for x in r.apa_result.references)
+
+
+@pytest.mark.parametrize("doc_lang", LANGS)
+def test_proposal_with_errors_detects_seeded_errors(doc_lang):
+    r = agent.evaluate(EXAMPLES / f"proposal_{doc_lang}_with_errors.docx", use_ai=False)
+    expected = {"missing_section", "objective_not_infinitive", "vague_verb", "et_al_two_authors", "citation_without_reference",
+                "quote_without_page", "doi_format", "et_al_in_reference", "alphabetical_order", "full_first_name", "list_title",
+                "retrieved_from", "non_academic_source", "uncited_reference", "font", "line_spacing", "margins", "page_number",
+                "hanging_indent", "no_italics"}
+    assert expected <= rules(r)
+    assert r.apa_score < 75
+
+
+@pytest.mark.parametrize("report_lang,word", [("en", "The «Timeline» section was not found."), ("es", "No se encontró la sección «Cronograma».")])
+def test_report_language_is_independent_of_document_language(report_lang, word):
+    r = agent.evaluate(EXAMPLES / "proposal_en_with_errors.docx", use_ai=False, lang=report_lang)
+    assert word in [f.message for f in r.findings]
+
+
+# --- Specific APA rules ------------------------------------------------------------------
+
+DOC = """Title
+A model to predict student dropout with academic data
+
+Problem statement
+{body}
+
+References
+{refs}
+"""
+
+
+def test_multiple_parenthetical_and_narrative_citations(tmp_path):
+    body = "Trees work well (Breiman, 2001; Chen & Guestrin, 2016). According to Romero and Ventura (2020), it is useful."
+    refs = ("Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324\n\n"
+            "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. ACM. https://doi.org/10.1145/2939672.2939785\n\n"
+            "Romero, C., & Ventura, S. (2020). Educational data mining. WIREs, 10(3), Article e1355. https://doi.org/10.1002/widm.1355")
+    r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs))
+    assert {c.surname for c in r.apa_result.citations} == {"breiman", "chen", "romero"}
+    assert all(c.reference for c in r.apa_result.citations)
+    assert not {"citation_without_reference", "uncited_reference"} & rules(r)
+
+
+def test_closest_author_in_consecutive_narrative_citations(tmp_path):
+    body = "As Breiman (2001) and Chen and Guestrin (2016) show, ensembles are robust."
+    refs = "Breiman, L. (2001). Random forests. Machine Learning.\n\nChen, T., & Guestrin, C. (2016). XGBoost. ACM."
+    r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs))
+    assert [(c.surname, c.year) for c in r.apa_result.citations] == [("breiman", "2001"), ("chen", "2016")]
+
+
+def test_missing_et_al_with_three_authors(tmp_path):
+    refs = "Chawla, N. V., Bowyer, K. W., & Hall, L. O. (2002). SMOTE. Journal of Artificial Intelligence Research, 16, 321–357."
+    r = evaluate_text(tmp_path, DOC.format(body="Oversampling helps (Chawla, Bowyer, & Hall, 2002).", refs=refs))
+    assert "missing_et_al" in rules(r)
+
+
+def test_compound_surname_and_group_author(tmp_path):
+    body = "We follow Hernández-Sampieri and Mendoza Torres (2018) and the American Psychological Association (2020)."
+    refs = ("American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.).\n\n"
+            "Hernández-Sampieri, R., & Mendoza Torres, C. P. (2018). Metodología de la investigación. McGraw-Hill.")
+    r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs))
+    assert len(r.apa_result.citations) == 2 and all(c.reference for c in r.apa_result.citations)
+
+
+@pytest.mark.parametrize("doc_lang,connector,rule", [("en", "and", "connector_en"), ("es", "&", "connector_es")])
+def test_author_connector_depends_on_document_language(tmp_path, doc_lang, connector, rule):
+    body = {"en": "The data of the students and the results of the model are in the table.",
+            "es": "Los datos de los estudiantes y los resultados del modelo están en la tabla."}[doc_lang]
+    refs = f"Chen, T., {connector} Guestrin, C. (2016). XGBoost. ACM."
+    r = evaluate_text(tmp_path, DOC.format(body=body + " (Chen, 2016).", refs=refs))
+    assert r.document.language == doc_lang and rule in rules(r)
+
+
+def test_reference_without_author_date_order(tmp_path):
+    r = evaluate_text(tmp_path, DOC.format(body="Text without citations.", refs="Random forests, Breiman, Machine Learning 2001."))
+    assert "reference_structure" in rules(r)
+
+
+def test_plain_text_skips_format_and_italics(tmp_path):
+    r = evaluate_text(tmp_path, DOC.format(body="Text (Breiman, 2001).", refs="Breiman, L. (2001). Random forests. Machine Learning."))
+    assert "format" not in r.apa_result.parts and "no_italics" not in rules(r)
+
+
+def test_reference_rules_are_extensible(tmp_path, monkeypatch):
+    """Adding a rule means adding a table entry, without touching the function that applies them."""
+    monkeypatch.setitem(i18n.RULES, "no_doi", {"en": ("The reference has no DOI.", "Add the DOI if there is one.")})
+    monkeypatch.setattr(apa, "REFERENCE_RULES", apa.REFERENCE_RULES + (apa.ReferenceRule("no_doi", "suggestion", lambda r, _: "doi.org" not in r.text),))
+    r = evaluate_text(tmp_path, DOC.format(body="Text (Breiman, 2001).", refs="Breiman, L. (2001). Random forests. Machine Learning."))
+    assert "no_doi" in rules(r)
+
+
+def test_every_rule_has_both_languages():
+    assert all(set(v) >= {"en", "es"} for v in i18n.RULES.values())
+    assert all(set(v) >= {"en", "es"} for v in i18n.TEXTS.values())
+
+
+# --- Structure -------------------------------------------------------------------------
+
+@pytest.mark.parametrize("doc_lang,start", [("en", "Predicting student dropout"), ("es", "Predicción de la deserción")])
+def test_title_inferred_from_cover_page(doc_lang, start):
+    r = agent.evaluate(EXAMPLES / f"proposal_{doc_lang}_correct.docx", use_ai=False)
+    s = r.sections["title"]
+    assert s.found and s.inferred
+    assert r.document.paragraphs_in(s.paragraphs)[0].text.startswith(start)
+
+
+def test_rubric_weights_must_add_up_to_100(tmp_path):
+    data = load_rubric()
+    data["criteria"][0]["weight"] = 50
+    path = tmp_path / "rubric.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_rubric(path)
+
+
+# --- Robust reading ----------------------------------------------------------------------
+
+def test_docx_with_decimal_measures(tmp_path):
+    """Google Docs exports measures such as «883.0000000000001»; they used to break reading."""
+    source, target = EXAMPLES / "proposal_en_correct.docx", tmp_path / "decimals.docx"
+    with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/document.xml":
+                text = data.decode()
+                text = re.sub(r'w:top="\d+"', 'w:top="883.0000000000001"', text)
+                text = re.sub(r'w:firstLine="(\d+)"', r'w:firstLine="\1.0000000000001"', text)
+                text = re.sub(r'w:hanging="(\d+)"', r'w:hanging="\1.5"', text)
+                data = text.encode()
+            zout.writestr(item, data)
+    r = agent.evaluate(target, use_ai=False)
+    assert r.document.format.margins_cm["top"] == pytest.approx(1.56, abs=0.01)
+    assert r.counts()["error"] == 0
+
+
+@pytest.mark.parametrize("lang,text", [("en", "is not a valid Word document"), ("es", "no es un documento de Word")])
+def test_file_that_is_not_word(tmp_path, lang, text):
+    fake = tmp_path / "fake.docx"
+    fake.write_text("not a docx", encoding="utf-8")
+    with pytest.raises(ValueError, match=text):
+        agent.evaluate(fake, use_ai=False, lang=lang)
+
+
+# --- AI evaluation (fake client, no cost) -------------------------------------------
+
+class FakeClient:
+    def __init__(self, rubric, stop_reason="end_turn"):
+        criteria = [ai.CriterionScore(id=c["id"], level=3, rationale="Mostly meets it.", evidence="[P5] «…»", improvement="Be more specific.")
+                    for c in rubric["criteria"] if not c.get("automatic")]
+        output = ai.AIEvaluation(
+            summary="Solid proposal.", criteria=criteria,
+            coherence=ai.Coherence(rating="high", problem_and_objectives="Consistent.", objectives_and_methodology="Each objective has a method.",
+                                   questions_and_objectives="Aligned."),
+            strengths=["Well-delimited problem."], priority_improvements=["Add recent sources."],
+            apa_observations=[], research_line="Learning analytics.")
+        self.calls = []
+
+        def parse(**kwargs):
+            self.calls.append(kwargs)
+            return SimpleNamespace(stop_reason=stop_reason, parsed_output=None if stop_reason == "refusal" else output)
+
+        self.beta = SimpleNamespace(messages=SimpleNamespace(parse=parse))
+
+
+@pytest.mark.parametrize("lang,language", [("en", "English"), ("es", "Español")])
+def test_score_with_fake_ai_and_call_parameters(lang, language):
+    rub = load_rubric()
+    client = FakeClient(rub)
+    r = agent.evaluate(EXAMPLES / "proposal_es_correct.docx", rub, client=client, lang=lang)
+    assert r.score == pytest.approx(90 * 3 / 4 + 10)      # 90 AI points at level 3 of 4, plus 10 APA points at 100%
+    call = client.calls[0]
+    assert call["model"] == ai.MODEL and call["output_format"] is ai.AIEvaluation
+    assert call["fallbacks"] == "default" and "[P1]" in call["messages"][0]["content"]
+    assert f"write every other text field in {language}" in call["system"]
+
+
+def test_ai_refusal_does_not_break_the_report():
+    rub = load_rubric()
+    r = agent.evaluate(EXAMPLES / "proposal_en_correct.docx", rub, client=FakeClient(rub, "refusal"))
+    assert r.ai_evaluation is None and r.ai_error and r.score is None
+
+
+def test_missing_section_caps_criterion_at_level_1():
+    rub = load_rubric()
+    r = agent.evaluate(EXAMPLES / "proposal_en_with_errors.docx", rub, client=FakeClient(rub))
+    timeline = next(c for c in r.criteria() if c["id"] == "timeline")
+    assert timeline["level"] == 1 and timeline["source"] == "Structure rules"
+
+
+@pytest.mark.parametrize("lang,heading", [("en", "Internal coherence"), ("es", "Coherencia interna")])
+def test_html_docx_json_reports(tmp_path, lang, heading):
+    rub = load_rubric()
+    r = agent.evaluate(EXAMPLES / "proposal_es_with_errors.docx", rub, client=FakeClient(rub), lang=lang)
+    paths = report.save(r, tmp_path)
+    html = paths["html"].read_text(encoding="utf-8")
+    assert heading in html and f"<html lang={lang}>" in html and "<script" not in html
+    data = json.loads(paths["json"].read_text(encoding="utf-8"))
+    assert data["score"] == r.score and data["finding_counts"]["error"] > 0 and data["report_language"] == lang
+    assert reader.read(paths["docx"]).paragraphs
+
+
+def test_html_escapes_document_content(tmp_path):
+    r = evaluate_text(tmp_path, DOC.format(body="<script>alert(1)</script> (Pérez, 2020).", refs="Pérez, J. (2019). Something. Publisher."))
+    assert "<script>alert" not in report.to_html(r)

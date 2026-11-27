@@ -1,0 +1,6 @@
+# Generated locally; never committed.
+.venv/
+reports/
+informes/
+__pycache__/
+.pytest_cache/

@@ -1,10 +1,11 @@
 services:
-  evaluador:
+  evaluator:
     build: .
-    image: evaluador-anteproyectos
-    container_name: evaluador-anteproyectos
+    image: proposal-evaluator
+    container_name: proposal-evaluator
     ports:
       - "####:####"
     environment:
-      # La clave se toma de su terminal (export ANTHROPIC_API_KEY=...); no se guarda en el repositorio.
-      - ANTHROPIC_API_KEY
+      # Taken from your terminal; nothing is stored in the repository.
+      - ANTHROPIC_API_KEY          # optional: enables the AI evaluation
+      - AGENT_LANG=${AGENT_LANG:-en}   # en | es (default language of the app)

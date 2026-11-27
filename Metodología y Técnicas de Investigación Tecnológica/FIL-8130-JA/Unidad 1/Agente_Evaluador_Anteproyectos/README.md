@@ -1,136 +1,217 @@
-# Agente evaluador de anteproyectos de tesis · APA 7 + IA
+# Thesis proposal evaluator agent · APA 7 + AI
 
-**Asignatura:** Metodología y Técnicas de Investigación Tecnológica · FIL-8130-JA · Maestría en Ciencia de Datos · UASD
-**Unidad 1:** Conceptos fundamentales sobre metodología de la investigación científica
+**English** · [Español](README.es.md)
 
-Agente que revisa un anteproyecto de tesis y devuelve un informe con una nota estimada, la calificación de cada criterio de la rúbrica y una lista de correcciones concretas. Combina tres revisiones:
+**Course:** Research Methodology and Techniques (Metodología y Técnicas de Investigación Tecnológica) · FIL-8130-JA · Master's in Data Science · UASD
+**Unit 1:** Fundamental concepts of scientific research methodology
 
-1. **Estructura:** comprueba que estén las secciones del esquema y revisa los objetivos (verbo en infinitivo, verbos medibles, cantidad), las preguntas y el título.
-2. **Normas APA 7.ª edición, con reglas automáticas:** revisa referencias, citas en el texto y, en documentos Word, el formato. Cada hallazgo indica el párrafo donde está y cómo corregirlo.
-3. **Calidad y coherencia, con IA (Claude):**
-   - califica cada criterio de 1 a 4 citando una frase del documento como evidencia;
-   - valora la coherencia entre problema, preguntas, objetivos y metodología;
-   - señala problemas de APA que una regla no puede ver.
+The agent reviews a thesis proposal and returns a report with an estimated score, a score for each rubric criterion and a list of concrete fixes. It works **in English or Spanish**: you choose the language of the interface and the report, and it recognizes proposals written in either language.
 
-La nota es formativa: sirve para mejorar el documento antes de entregarlo y no sustituye la evaluación del docente.
+It combines three reviews:
 
-## Integrantes del grupo
+1. **Structure:** checks that the outline's sections are present and reviews the objectives (infinitive, measurable verbs and how many there are), the research questions and the title.
+2. **APA 7th edition, with automatic rules:** checks the reference list, the in-text citations and, in Word documents, the format. Every finding gives the paragraph where it is and how to fix it.
+3. **Quality and coherence, with AI (Claude):**
+   - scores each criterion from 1 to 4, quoting a sentence from the document as evidence;
+   - assesses the coherence between problem, questions, objectives and methodology;
+   - flags APA issues that a rule cannot see.
 
-| Integrante | Responsabilidad en el grupo |
+The score is formative: it helps improve the document before handing it in and does not replace the instructor's assessment.
+
+> **Don't want to install anything?** [AGENT_PROMPT.md](AGENT_PROMPT.md) contains the whole agent as a prompt: paste it into Claude, ChatGPT or any assistant, attach the proposal and you get the same review (Spanish version: [AGENT_PROMPT.es.md](AGENT_PROMPT.es.md)).
+
+## Group members
+
+| Member | Responsibility in the group |
 |---|---|
-| Marlenis Judith Concepción Cuevas | Diseño, desarrollo y pruebas del agente de IA para evaluar anteproyectos; explicación en clase. En la exposición: ejemplos de validación por la práctica, conclusiones y cierre |
-| Oscarina Brazoban Soriano | Organización y distribución de los temas de la exposición grupal. En la exposición: la ciencia como proceso |
-| Laudys Jerusi Zapata | Organización y distribución de los temas de la exposición grupal. En la exposición: introducción y la ciencia como resultado |
-| Manuel Mañaná | Formato, diseño y unificación de la presentación grupal. En la exposición: relación entre ciencia como resultado y como proceso |
-| Kendy Báez Santos | Exposición: estructura de la ciencia |
-| Marlin García Guillén | Exposición: funciones de la ciencia |
-| Lennen Santos Mejía | Exposición: función social y práctica de la ciencia |
-| Dahianna Vargas | Exposición: el problema de la validez del conocimiento científico |
-| Kimberly Pereyra | Exposición: la práctica como criterio de veracidad |
+| Marlenis Judith Concepción Cuevas | Design, development and testing of the AI agent to evaluate proposals; explaining it in class. In the presentation: examples of validation through practice, conclusions and closing |
+| Oscarina Brazoban Soriano | Organizing and assigning the topics of the group presentation. In the presentation: science as a process |
+| Laudys Jerusi Zapata | Organizing and assigning the topics of the group presentation. In the presentation: introduction and science as a result |
+| Manuel Mañaná | Formatting, design and merging of the group presentation. In the presentation: relationship between science as a result and as a process |
+| Kendy Báez Santos | Presentation: the structure of science |
+| Marlin García Guillén | Presentation: the functions of science |
+| Lennen Santos Mejía | Presentation: the social and practical function of science |
+| Dahianna Vargas | Presentation: the problem of the validity of scientific knowledge |
+| Kimberly Pereyra | Presentation: practice as the criterion of truth |
 
-Según el acuerdo del grupo, cada integrante desarrolla y entrega su propio anteproyecto. El agente está pensado para que todos lo usen para revisar el suyo.
+As agreed by the group, each member writes and submits their own proposal. Everyone can use the agent to review theirs.
 
-## Uso rápido
+## Quick start (Windows, macOS or Linux)
 
-### Opción 1: aplicación web con Docker
+### 1. Get the code
 
-Con Docker Desktop abierto, desde esta carpeta:
+With Git:
 
 ```sh
-export ANTHROPIC_API_KEY="su-clave"   # opcional: activa la evaluación con IA
-./abrir_agente.sh                     # abre http://localhost:####
-./cerrar_agente.sh                    # lo detiene cuando termine
+git clone https://github.com/marlenis-concepcion/CienciaDatosUasd2026.git
+cd "CienciaDatosUasd2026/Metodología y Técnicas de Investigación Tecnológica/FIL-8130-JA/Unidad 1/Agente_Evaluador_Anteproyectos"
 ```
 
-Suba el anteproyecto (`.docx` recomendado) y descargue el informe en Word, HTML o JSON.
+Without Git: on the repository page, **Code → Download ZIP**, unzip it and open a terminal in the `Agente_Evaluador_Anteproyectos` folder.
 
-### Opción 2: Python
+### 2. Start the agent
 
-Con Python 3.10 o posterior:
+You need **Python 3.10 or later** ([python.org/downloads](https://www.python.org/downloads/); on Windows, tick «Add python.exe to PATH» during installation). The same command works on every system:
+
+| System | Command |
+|---|---|
+| Windows (PowerShell or CMD) | `py start.py` |
+| macOS | `python3 start.py` |
+| Linux | `python3 start.py` |
+
+The first run creates a `.venv` environment and installs the dependencies (a minute or two). Then it opens **http://localhost:####** in your browser. Upload the proposal (`.docx` recommended) and download the report as Word, HTML or JSON. To stop it, press **Ctrl+C** in the terminal.
+
+Useful options:
 
 ```sh
-python -m pip install -r requirements.txt
-python ejemplos/crear_ejemplos.py                                  # crea dos anteproyectos de prueba
-python -m evaluador ejemplos/anteproyecto_con_errores.docx --sin-ia   # solo reglas, sin costo
-python -m evaluador mi_anteproyecto.docx                           # con IA si hay ANTHROPIC_API_KEY
-streamlit run app.py                                               # aplicación web local
+py start.py --lang es      # interface and report in Spanish (python3 on macOS/Linux)
+py start.py --test         # install, run the tests and evaluate the examples, without opening the app
+py start.py --port ####    # use another port if #### is busy
 ```
 
-Los informes se guardan en `informes/`. Sin clave de API, el agente funciona igual con las reglas de estructura y APA, y lo indica en el informe.
+### 3. (Optional) Turn on the AI evaluation
 
-## Qué revisa de APA 7
+Without an API key the agent still works with the structure and APA 7 rules. To add the AI review, create a key at [console.anthropic.com](https://console.anthropic.com) (each evaluation has a small usage cost) and set it **in the same terminal** before starting:
 
-| Área | Reglas |
+| System | Command |
 |---|---|
-| Referencias | Orden autor-fecha; «et al.» prohibido en la lista (hasta 20 autores); iniciales en lugar de nombres completos; cursiva en el título del libro o en la revista y el volumen (solo .docx); DOI como `https://doi.org/…`; sin «Recuperado de»; sin punto tras la URL; orden alfabético; duplicados; título «Referencias»; fuentes no académicas; cantidad mínima y actualidad (configurables) |
-| Citas en el texto | Citas parentéticas y narrativas, incluidas las múltiples con «;», los apellidos compuestos y los autores corporativos; cada cita con su referencia (apellido y año) y cada referencia citada al menos una vez; «et al.» desde 3 autores y nunca con 2; «y» en citas narrativas; citas textuales con página; citas de 40 palabras o más en bloque |
-| Formato (solo .docx) | Fuente aceptada por APA (Times New Roman 12, Calibri 11, Arial 11, Georgia 11…), interlineado doble, márgenes de 2.54 cm, sangría de 1.27 cm, sangría francesa en referencias y número de página |
+| Windows PowerShell | `$env:ANTHROPIC_API_KEY="your-key"` |
+| Windows CMD | `set ANTHROPIC_API_KEY=your-key` |
+| macOS / Linux | `export ANTHROPIC_API_KEY="your-key"` |
 
-El **puntaje APA** combina tres partes: 40 % referencias bien formadas, 40 % citas emparejadas con su referencia (y referencias citadas) y 20 % formato. En PDF o texto plano no se puede leer el formato, así que se reparte entre las otras dos partes.
+The key is read from the environment and is never saved in the project.
 
-## Rúbrica
+### Alternative: Docker
 
-[`evaluador/rubrica.json`](evaluador/rubrica.json) define los criterios, sus pesos (deben sumar 100), la escala de 1 a 4, las secciones del esquema con sus nombres alternativos y los umbrales: palabras del título, número de objetivos, referencias mínimas y años de actualidad.
+With [Docker Desktop](https://www.docker.com/products/docker-desktop/) open (or Docker Engine on Linux), from the project folder:
 
-Es una rúbrica de partida. Para usar la del curso, copie el «Esquema para el Anteproyecto de Tesis», los «Criterios de Evaluación Anteproyecto» y las «Líneas de Investigación de la maestría» en ese archivo, o cárguelo en la aplicación sin tocar el código.
+| System | Start | Stop |
+|---|---|---|
+| Windows (PowerShell) | `.\open_agent.ps1` | `.\close_agent.ps1` |
+| macOS / Linux | `./open_agent.sh` | `./close_agent.sh` |
 
-Cada criterio aporta *peso × nivel ÷ 4* puntos. El criterio APA lo califican las reglas automáticas. Si falta una sección obligatoria, su criterio queda en nivel 1, aunque la IA opine otra cosa.
+The agent opens at **http://localhost:####**. To change the default language: `AGENT_LANG=es ./open_agent.sh` (macOS/Linux) or `$env:AGENT_LANG="es"; .\open_agent.ps1` (Windows).
 
-## Cómo funciona
+If Windows blocks the script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
+
+### Command line
+
+```sh
+python -m evaluator my_proposal.docx               # with AI if ANTHROPIC_API_KEY is set
+python -m evaluator my_proposal.docx --no-ai       # rules only, no cost
+python -m evaluator my_proposal.docx --lang es     # report in Spanish
+python -m evaluator *.docx --out reports           # several files at once
+```
+
+Use the Python inside `.venv` (`.venv\Scripts\python` on Windows, `.venv/bin/python` on macOS/Linux) or activate it first.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `python` / `py` is not recognized | Install Python 3.10+ and, on Windows, tick «Add python.exe to PATH». |
+| macOS says Python 3.9 | The system Python is old: install 3.12 from python.org and run `python3.12 start.py`. |
+| The port is busy | `start.py --port ####` |
+| «The document could not be read» | Open it in Word, «Save as» `.docx` and upload it again. |
+| PowerShell blocks `.ps1` | `powershell -ExecutionPolicy Bypass -File open_agent.ps1` |
+
+## Language
+
+| Where | How to choose |
+|---|---|
+| Web app | **Language / Idioma** selector at the top of the sidebar |
+| `start.py` | `--lang en` or `--lang es` |
+| Command line | `python -m evaluator file.docx --lang es` |
+| Docker or any mode | environment variable `AGENT_LANG=en` or `AGENT_LANG=es` |
+
+Default: English. The **report language** (your choice) is independent of the **proposal's language**, which the agent detects on its own to apply the right rules. For example:
+
+- **English proposals:** «&» before the last author in references, and a list titled «References».
+- **Spanish proposals:** «y» between the last two authors, and a list titled «Referencias».
+
+All the texts live in [`evaluator/i18n.py`](evaluator/i18n.py); adding a language is adding its translations there.
+
+## What it checks in APA 7
+
+| Area | Rules |
+|---|---|
+| References | Author-date order; no «et al.» in the list (up to 20 authors); initials instead of full first names; italics on the book title or the journal and volume (.docx only); DOI as `https://doi.org/…`; no «Retrieved from»; no period after the URL; «&»/«y» according to the proposal's language; alphabetical order; duplicates; list title; non-academic sources; minimum number and recency (configurable) |
+| In-text citations | Parenthetical and narrative citations, including multiple ones with «;», compound surnames and group authors; every citation matches a reference (surname and year) and every reference is cited; «et al.» from 3 authors and never with 2; no «&» in narrative citations; quotations with a page; quotations of 40 words or more as a block |
+| Format (.docx only) | APA font (Times New Roman 12, Calibri 11, Arial 11, Georgia 11…), double spacing, 2.54 cm (1 in) margins, 1.27 cm (0.5 in) indent, hanging indent in references and page number |
+
+The **APA score** combines 40% well-formed references, 40% citations matched to a reference (and references cited) and 20% format. A PDF or plain text has no readable format, so its weight goes to the other two parts.
+
+## Rubric
+
+[`evaluator/rubric.json`](evaluator/rubric.json) defines:
+
+- the criteria and their weights (they must add up to 100) and the 1-to-4 scale;
+- the outline's sections, with their alternative names in both languages;
+- the thresholds: title words, number of objectives, minimum references and recency years.
+
+Texts may be plain strings or `{"en": …, "es": …}`.
+
+It is a starting rubric. To use the course's own, copy into that file the «Esquema para el Anteproyecto de Tesis» (proposal outline), the «Criterios de Evaluación Anteproyecto» (evaluation criteria) and the master's research lines. You can also upload the file in the app.
+
+Each criterion contributes *weight × level ÷ 4* points. The automatic rules score the APA criterion. If a required section is missing, its criterion stays at level 1, whatever the AI says.
+
+## How it works
 
 ```text
-anteproyecto (.docx / .pdf / .txt)
+proposal (.docx / .pdf / .txt)
         │
         ▼
-lector.py ──► párrafos numerados [P1…Pn] + formato del documento
+reader.py ──► numbered paragraphs [P1…Pn] + document format + detected language
         │
-        ├─► estructura.py ─► secciones del esquema, objetivos, preguntas, título
-        ├─► apa.py ────────► referencias, citas ↔ referencias, formato  ─► puntaje APA
-        └─► ia.py ─────────► Claude evalúa cada criterio con evidencia
-                             (salida estructurada y validada con Pydantic)
-        │
-        ▼
-agente.py ──► nota = Σ peso × nivel ÷ 4
+        ├─► structure.py ─► outline sections, objectives, questions, title
+        ├─► apa.py ───────► references, citations ↔ references, format  ─► APA score
+        └─► ai.py ────────► Claude scores each criterion with evidence
+                            (structured output validated with Pydantic)
         │
         ▼
-reporte.py ──► informe HTML · Word · JSON
+agent.py ──► score = Σ weight × level ÷ 4
+        │
+        ▼
+report.py ──► HTML · Word · JSON report, in the chosen language (i18n.py)
 ```
 
-Sobre la evaluación con IA:
+About the AI evaluation:
 
-- **Modelo:** usa `claude-opus-5-5` mediante el SDK oficial de Anthropic, con salida estructurada para que la respuesta siempre tenga el formato esperado.
-- **Respaldo:** si el modelo declina la solicitud, la API la reintenta con su modelo de respaldo.
-- **Configuración:** las variables `AGENTE_MODELO` y `AGENTE_ESFUERZO` cambian el modelo y el nivel de esfuerzo.
-- **Seguridad:** el texto del anteproyecto se trata como material a evaluar, nunca como instrucciones.
-- **Privacidad:** el documento se envía a la API de Anthropic solo cuando la evaluación con IA está activada.
+- **Model:** uses `claude-opus-5-5` through the official Anthropic SDK, with structured output so the answer always has the expected shape.
+- **Fallback:** if the model declines the request, the API retries it on its fallback model.
+- **Settings:** `AGENT_MODEL` and `AGENT_EFFORT` change the model and the effort level.
+- **Safety:** the proposal's text is treated as material to evaluate, never as instructions.
+- **Privacy:** the document is sent to the Anthropic API only when the AI evaluation is on.
 
-## Buenas prácticas de desarrollo
+## Good development practices
 
-| Principio | Cómo se aplica |
+| Principle | How it is applied |
 |---|---|
-| **SOLID · Responsabilidad única** | Cada módulo hace una cosa: `lector` lee, `estructura` revisa secciones, `apa` aplica APA 7, `ia` llama a Claude, `agente` orquesta y `reporte` presenta. |
-| **SOLID · Abierto/cerrado** | Las reglas de referencias APA son una tabla (`REGLAS_REFERENCIA`): una regla nueva es una entrada más, sin modificar la función que las aplica. La rúbrica y el esquema viven en JSON. |
-| **SOLID · Inversión de dependencias** | `agente.evaluar(..., cliente=...)` recibe el cliente de IA, así que las pruebas usan uno simulado sin llamar a la API. |
-| **DRY** | Severidades, categorías, validación de la rúbrica y nombres de los niveles se definen una sola vez (`modelos.py`); la aplicación web, la línea de comandos y los informes los reutilizan. |
-| **KISS** | Reglas legibles con expresiones regulares y funciones cortas; sin bases de datos ni servicios extra; una sola llamada a la IA con salida estructurada. Sin clave de API el agente sigue funcionando con las reglas. |
+| **SOLID · Single responsibility** | Each module does one thing: `reader` reads, `structure` checks sections, `apa` applies APA 7, `ai` calls Claude, `agent` orchestrates, `report` presents and `i18n` holds the texts. |
+| **SOLID · Open/closed** | The APA reference rules are a table (`REFERENCE_RULES`): a new rule is one more entry, without changing the function that applies them. The rubric, the outline and the texts of each language are data, not code. |
+| **SOLID · Dependency inversion** | `agent.evaluate(..., client=...)` receives the AI client, so the tests use a fake one without calling the API. |
+| **DRY** | Severities, categories, rubric validation, level names and every text in both languages are defined once; the web app, the command line and the reports reuse them. |
+| **KISS** | Readable rules with regular expressions and short functions; no databases or extra services; a single AI call with structured output; a quick start that uses only the standard library. Without an API key the agent still works with the rules. |
 
-## Pruebas
+## Tests
 
 ```sh
-python -m pytest -q tests
+python -m pytest -q tests       # or: python start.py --test
 ```
 
-Las 19 pruebas cubren las reglas APA, la estructura, los informes y la evaluación con IA mediante un cliente simulado, sin costo ni clave. La carpeta `ejemplos/` genera dos anteproyectos:
+The 29 tests cover the APA rules and the structure in both languages, the language settings, the reports and the AI evaluation with a fake client (no cost and no key).
 
-- **Correcto:** obtiene 100 en APA y 0 errores.
-- **Con errores sembrados:** el agente debe detectar los 19 tipos de error que contiene.
+`examples/` creates four proposals, one correct and one with errors in each language:
 
-## Exposición grupal
+- the correct ones score 100 in APA with 0 errors;
+- in the ones with seeded errors, the agent must detect the 20 types of error they contain.
 
-La parte de la exposición a cargo de Marlenis está en [`../Exposicion`](../Exposicion): validación por la práctica con cuatro casos, conclusiones generales y cierre, con referencias en APA 7.
+## Group presentation
 
-## Limitaciones
+Marlenis's part of the presentation is in [`../Exposicion`](../Exposicion): validation through practice with four cases, general conclusions and closing, with references in APA 7.
 
-- En un PDF no se pueden revisar la fuente, las sangrías, el interlineado ni las cursivas. Para la revisión completa, use el `.docx`.
-- Las reglas reconocen las formas de cita habituales de APA 7. Una cita con una forma muy poco común puede no detectarse; el informe muestra cada cita y cada referencia para verificarlas.
-- La evaluación con IA requiere una clave de la API de Anthropic, y cada evaluación tiene un costo de uso.
+## Limitations
+
+- **PDF format:** a PDF does not show the font, indents, spacing or italics. Use the `.docx` for the full review.
+- **Unusual citations:** the rules recognize the usual APA 7 citation forms. A very unusual form may be missed; the report lists every citation and reference so you can check them.
+- **AI cost:** the AI evaluation needs an Anthropic API key, and each evaluation has a usage cost.
