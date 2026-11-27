@@ -188,3 +188,31 @@ def test_seccion_ausente_limita_el_criterio_a_nivel_1():
     inf = agente.evaluar(EJEMPLOS / "anteproyecto_con_errores.docx", rub, cliente=ClienteSimulado(rub))
     crono = next(f for f in inf.criterios() if f["id"] == "cronograma")
     assert crono["nivel"] == 1 and crono["fuente"] == "Reglas de estructura"
+
+
+def test_docx_con_medidas_decimales(tmp_path):
+    """Google Docs exporta medidas como «883.0000000000001»; antes rompían la lectura."""
+    import re
+    import zipfile
+
+    origen, destino = EJEMPLOS / "anteproyecto_correcto.docx", tmp_path / "decimales.docx"
+    with zipfile.ZipFile(origen) as zin, zipfile.ZipFile(destino, "w") as zout:
+        for item in zin.infolist():
+            datos = zin.read(item.filename)
+            if item.filename == "word/document.xml":
+                texto = datos.decode()
+                texto = re.sub(r'w:top="\d+"', 'w:top="883.0000000000001"', texto)
+                texto = re.sub(r'w:firstLine="(\d+)"', r'w:firstLine="\1.0000000000001"', texto)
+                texto = re.sub(r'w:hanging="(\d+)"', r'w:hanging="\1.5"', texto)
+                datos = texto.encode()
+            zout.writestr(item, datos)
+    inf = agente.evaluar(destino, usar_ia=False)
+    assert inf.documento.formato.margenes_cm["superior"] == pytest.approx(1.56, abs=0.01)
+    assert inf.conteo()["error"] == 0
+
+
+def test_archivo_que_no_es_word(tmp_path):
+    falso = tmp_path / "falso.docx"
+    falso.write_text("no soy un docx", encoding="utf-8")
+    with pytest.raises(ValueError, match="no es un documento de Word"):
+        agente.evaluar(falso, usar_ia=False)

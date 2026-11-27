@@ -95,10 +95,39 @@ def _fuente_parrafo(p, base_nombre, base_tamano):
     return nombre, tamano
 
 
+MEDIDA_DECIMAL = re.compile(rb'(\sw:[A-Za-z]+=")(-?\d+\.\d+)(")')
+
+
+def _normalizar_docx(ruta: Path):
+    """Redondea medidas con decimales («883.0000000000001»).
+
+    Google Docs y otros editores las escriben así, pero el formato de Word
+    exige enteros y python-docx no las acepta. Word las redondea al abrir el
+    archivo; aquí se hace lo mismo, en memoria, sin tocar el original.
+    """
+    import io
+    import zipfile
+
+    salida = io.BytesIO()
+    with zipfile.ZipFile(ruta) as zin, zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            datos = zin.read(item.filename)
+            if item.filename.startswith("word/") and item.filename.endswith(".xml"):
+                datos = MEDIDA_DECIMAL.sub(lambda m: m[1] + str(round(float(m[2]))).encode() + m[3], datos)
+            zout.writestr(item, datos)
+    salida.seek(0)
+    return salida
+
+
 def _leer_docx(ruta: Path, nombre: str) -> Documento:
+    import zipfile
+
     import docx
 
-    d = docx.Document(str(ruta))
+    try:
+        d = docx.Document(_normalizar_docx(ruta))
+    except (zipfile.BadZipFile, KeyError) as e:
+        raise ValueError("El archivo no es un documento de Word válido (.docx). Ábralo en Word y guárdelo de nuevo.") from e
     normal = d.styles["Normal"]
     base_nombre = normal.font.name
     base_tamano = normal.font.size.pt if normal.font.size else None

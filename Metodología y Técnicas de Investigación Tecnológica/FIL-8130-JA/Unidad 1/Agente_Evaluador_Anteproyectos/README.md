@@ -110,7 +110,7 @@ Sobre la evaluación con IA:
 python -m pytest -q tests
 ```
 
-Las 15 pruebas cubren las reglas APA, la estructura, los informes y la evaluación con IA mediante un cliente simulado, sin costo ni clave. La carpeta `ejemplos/` genera dos anteproyectos:
+Las 17 pruebas cubren las reglas APA, la estructura, los informes y la evaluación con IA mediante un cliente simulado, sin costo ni clave. La carpeta `ejemplos/` genera dos anteproyectos:
 
 - **Correcto:** obtiene 100 en APA y 0 errores.
 - **Con errores sembrados:** el agente debe detectar los 19 tipos de error que contiene.

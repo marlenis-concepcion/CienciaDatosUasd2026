@@ -51,6 +51,11 @@ if subido:
             except ValueError as e:
                 st.error(str(e))
                 st.stop()
+            except Exception as e:  # documento con una estructura interna inesperada
+                st.error("No se pudo leer el documento. Ábralo en Word, use «Guardar como» .docx y vuelva a subirlo.")
+                with st.expander("Detalle técnico"):
+                    st.code(f"{type(e).__name__}: {e}")
+                st.stop()
         rutas = reporte.guardar(inf, Path(tmp) / "informe")
         datos = {k: v.read_bytes() for k, v in rutas.items()}
 
