@@ -18,7 +18,7 @@ Curso sobre los procesos metodológicos de la investigación aplicados a la cien
 
 ## Unidad 2
 
-- [Carpeta](Unidad%202/) · *sin trabajos todavía*
+- [Anteproyectos de tesis: tres temas](Unidad%202/Anteproyectos_Tres_Temas/README.md): tres anteproyectos del área de QA manual y QA de automatización, cada uno con portada UASD, unidos en [un solo PDF](Unidad%202/Anteproyectos_Tres_Temas/Anteproyectos_Tres_Temas_Marlenis_Concepcion.pdf).
 
 ## Unidad 3
 

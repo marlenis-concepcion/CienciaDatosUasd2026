@@ -297,3 +297,12 @@ def test_references_merged_in_one_paragraph_are_split():
     assert [p.split(" (")[0] for p in parts] == ["Bertolino, A.", "Capgemini, Sogeti, y OpenText.", "ISO/IEC/IEEE.", "Lee, R.", "Myers, G. J., Sandler, C., & Badgett, T."]
     assert apa.split_merged_references("Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.") == \
         ["Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125."]
+
+
+def test_same_author_several_years(tmp_path):
+    body = "Skills are changing (World Economic Forum, 2023, 2025)."
+    refs = ("World Economic Forum. (2023). The future of jobs report 2023. https://www.weforum.org/\n\n"
+            "World Economic Forum. (2025). The future of jobs report 2025. https://www.weforum.org/")
+    r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs))
+    assert [c.year for c in r.apa_result.citations] == ["2023", "2025"]
+    assert "uncited_reference" not in rules(r)

@@ -224,8 +224,12 @@ def extract_citations(doc: Document, sections: dict[str, Section], refs: list[Re
                 if not c or not re.search(r"[A-ZÁÉÍÓÚÑ]", c["authors"]):
                     continue
                 surname, et_al, n = _citation_surname(c["authors"])
-                found.append(Citation(p.number, part.strip(), surname, c["year"].lower().replace(" ", ""), "parenthetical",
-                                      et_al, n, bool(re.search(r"\b(p|pp|párr|para)\.", c["rest"]))))
+                has_page = bool(re.search(r"\b(p|pp|párr|para)\.", c["rest"]))
+                # Same author, several works: «(World Economic Forum, 2023, 2025)».
+                extra = re.findall(rf",\s*({YEAR})", re.match(rf"^(?:,\s*{YEAR})*", c["rest"], re.I).group(0), re.I)
+                for year in [c["year"]] + extra:
+                    found.append(Citation(p.number, part.strip(), surname, year.lower().replace(" ", ""), "parenthetical",
+                                          et_al, n, has_page))
         # Narrative: Author (2020), Author and Author (2019), Author et al. (2018)
         for m in NARRATIVE.finditer(text):
             before = text[max(0, m.start() - 90):m.start()]
