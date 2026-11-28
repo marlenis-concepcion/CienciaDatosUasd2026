@@ -16,7 +16,8 @@ VAGUE_VERBS = {
 NOT_A_VERB_EN = {"a", "an", "the", "this", "these", "that", "our", "my", "its", "their"}
 INSTITUTION = ("universidad", "facultad", "escuela", "maestria", "uasd", "asignatura", "presentado", "sustentante", "asesor",
                "santo domingo", "republica", "matricula", "university", "faculty", "school", "master", "submitted", "advisor",
-               "program", "department")
+               "program", "department", "primada de america", "anteproyecto", "trabajo final", "docente", "presented by",
+               "thesis proposal", "course")
 GENERAL_OBJECTIVE = ("objetivo general", "general objective")
 SPECIFIC_OBJECTIVES = ("objetivos especificos", "objetivo especifico", "specific objectives", "specific objective")
 
@@ -39,8 +40,11 @@ def detect_sections(doc: Document, rubric: dict, lang: str) -> dict[str, Section
         return None
 
     current: str | None = None
+    first_section = None          # number of the first outline heading: the cover page ends there
     for p in doc.paragraphs:
         sid = section_of(p)
+        if sid and sid != "title" and first_section is None:
+            first_section = p.number
         if sid:
             s = sections[sid]
             if not s.found:
@@ -57,17 +61,19 @@ def detect_sections(doc: Document, rubric: dict, lang: str) -> dict[str, Section
             sections[current].paragraphs.append(p.number)
 
     if "title" in sections:
-        _infer_title(doc, sections["title"])
+        _infer_title(doc, sections["title"], first_section)
     return sections
 
 
-def _infer_title(doc: Document, s: Section) -> None:
-    """Without a «Title» heading, take the title from the cover page."""
+def _infer_title(doc: Document, s: Section, cover_end: int | None) -> None:
+    """Without a «Title» heading, take the title from the cover page (everything before the first section)."""
     if s.found and s.paragraphs:
         return
-    for p in doc.paragraphs[:12]:
-        if p.is_heading and len(p.text.split()) <= 4:
-            break                       # the body starts: the title is on the cover, before the first section
+    for p in doc.paragraphs[:25]:
+        if cover_end is not None and p.number >= cover_end:
+            break
+        if p.text.isupper():
+            continue                    # cover labels such as «UNIVERSIDAD…» or «ANTEPROYECTO DE TESIS»
         n = normalize(p.text)
         institutional = any(n.startswith(k) for k in INSTITUTION) or (len(p.text.split()) <= 6 and any(k in n for k in INSTITUTION))
         if institutional or len(p.text.split()) < 4 or (re.search(r"\b(19|20)\d{2}\b", p.text) and len(p.text.split()) < 6):

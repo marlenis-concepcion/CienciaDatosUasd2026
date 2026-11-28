@@ -248,3 +248,25 @@ def test_html_docx_json_reports(tmp_path, lang, heading):
 def test_html_escapes_document_content(tmp_path):
     r = evaluate_text(tmp_path, DOC.format(body="<script>alert(1)</script> (Pérez, 2020).", refs="Pérez, J. (2019). Something. Publisher."))
     assert "<script>alert" not in report.to_html(r)
+
+
+@pytest.mark.parametrize("doc_lang", LANGS)
+def test_title_on_uasd_style_cover(tmp_path, doc_lang):
+    """A UASD cover has uppercase labels («ANTEPROYECTO DE TESIS») and course lines before the title."""
+    import docx
+    title = {"en": "Artificial intelligence and the convergence of manual and automation QA roles in software testing",
+             "es": "Inteligencia artificial y fusión de los roles de QA manual y de automatización en las pruebas de software"}[doc_lang]
+    d = docx.Document(EXAMPLES / f"proposal_{doc_lang}_correct.docx")
+    cover = ["UNIVERSIDAD AUTÓNOMA DE SANTO DOMINGO", "UASD", "Primada de América", "Maestría en Ciencia de Datos",
+             "ANTEPROYECTO DE TESIS", title, "Tres temas propuestos y avance 1", "Asignatura",
+             "FIL-8130-JA · Metodología y Técnicas de Investigación Tecnológica", "Presentado por"]
+    first = d.paragraphs[0]
+    for line in cover:
+        first.insert_paragraph_before(line)
+    for p in list(d.paragraphs)[len(cover):len(cover) + 4]:   # remove the example's own cover lines
+        p._element.getparent().remove(p._element)
+    path = tmp_path / "uasd_cover.docx"
+    d.save(str(path))
+    r = agent.evaluate(path, use_ai=False)
+    s = r.sections["title"]
+    assert s.found and r.document.paragraphs_in(s.paragraphs)[0].text == title
