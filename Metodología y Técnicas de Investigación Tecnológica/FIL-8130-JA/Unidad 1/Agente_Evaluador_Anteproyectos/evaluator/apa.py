@@ -92,13 +92,31 @@ def _first_surname(authors: str) -> str:
     return normalize(re.split(rf",\s|\s{AND}\s", authors.strip().rstrip("."), maxsplit=1)[0])
 
 
+AUTHOR_DATE_START = re.compile(   # «Surname, I.» or a group author followed by «. (year)»
+    rf"[A-ZÁÉÍÓÚÑ][\w'’\-]+(?:\s[A-ZÁÉÍÓÚÑ][\w'’\-]+)*,\s[A-ZÁÉÍÓÚÑ]\.|[A-ZÁÉÍÓÚÑ][\w/&'’\-, ]{{1,80}}\.\s\((?:{YEAR})\)", re.I)
+
+
+def split_merged_references(text: str) -> list[str]:
+    """A PDF can join several references in one paragraph; split it where a new «Author. (year).» starts."""
+    if len(re.findall(rf"\((?:{YEAR})(?:,\s*[^)]+)?\)\.", text, re.I)) < 2:
+        return [text]
+    cuts = [0]
+    for m in re.finditer(r"(?<=[.\d\w/])\s+(?=[A-ZÁÉÍÓÚÑ])", text):
+        start = m.end()
+        block = AUTHOR_DATE_START.match(text, start)
+        after_connector = re.search(r"(?:,|\by|\band|&)$", text[:m.start()])   # «Sogeti, y OpenText» is one list
+        if block and start > cuts[-1] + 20 and not after_connector:
+            cuts.append(start)
+    return [text[a:b].strip() for a, b in zip(cuts, cuts[1:] + [len(text)]) if text[a:b].strip()]
+
+
 def extract_references(doc: Document, sections: dict[str, Section]) -> list[Reference]:
     s = sections.get("references")
     if not s or not s.found:
         return []
     refs = []
     for p in doc.paragraphs_in(s.paragraphs):
-        text = p.text.strip()
+      for text in split_merged_references(p.text.strip()):
         if len(text) < 15:
             continue
         m = REFERENCE.match(text)

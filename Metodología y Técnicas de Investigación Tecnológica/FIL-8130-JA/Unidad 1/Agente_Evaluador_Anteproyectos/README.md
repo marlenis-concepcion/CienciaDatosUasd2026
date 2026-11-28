@@ -199,7 +199,7 @@ About the AI evaluation:
 python -m pytest -q tests       # or: python start.py --test
 ```
 
-The 33 tests cover the APA rules and the structure in both languages, the language settings, the reports and the AI evaluation with a fake client (no cost and no key).
+The 34 tests cover the APA rules and the structure in both languages, the language settings, the reports and the AI evaluation with a fake client (no cost and no key).
 
 `examples/` creates four proposals, one correct and one with errors in each language:
 

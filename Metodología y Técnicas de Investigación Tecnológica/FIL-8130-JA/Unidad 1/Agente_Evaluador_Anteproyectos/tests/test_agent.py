@@ -284,3 +284,16 @@ def test_several_group_authors_use_et_al(tmp_path):
 def test_full_first_name_still_detected(tmp_path):
     r = evaluate_text(tmp_path, DOC.format(body="Dropout theory (Tinto, 1975).", refs="Tinto, Vincent (1975). Dropout from higher education. Review."))
     assert "full_first_name" in rules(r)
+
+
+def test_references_merged_in_one_paragraph_are_split():
+    """PDFs often join the whole reference list in one paragraph."""
+    merged = ("Bertolino, A. (2007). Software testing research: Achievements, challenges, dreams. Future of Software Engineering (FOSE '07), IEEE. "
+              "Capgemini, Sogeti, y OpenText. (2023). World Quality Report 2023-24 (15.ª ed.). https://www.capgemini.com/ "
+              "ISO/IEC/IEEE. (2022). ISO/IEC/IEEE 29119 Software testing. "
+              "Lee, R. (s.f.). Layoffs.fyi: Tech layoff tracker. Recuperado el 28 de noviembre de 2026, de https://layoffs.fyi/ "
+              "Myers, G. J., Sandler, C., & Badgett, T. (2011). The art of software testing (3rd ed.). Wiley.")
+    parts = apa.split_merged_references(merged)
+    assert [p.split(" (")[0] for p in parts] == ["Bertolino, A.", "Capgemini, Sogeti, y OpenText.", "ISO/IEC/IEEE.", "Lee, R.", "Myers, G. J., Sandler, C., & Badgett, T."]
+    assert apa.split_merged_references("Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.") == \
+        ["Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125."]
