@@ -13,6 +13,7 @@ Curso sobre los procesos metodológicos de la investigación aplicados a la cien
 ## Unidad 1 · Conceptos fundamentales sobre metodología de la investigación científica
 
 - Agente evaluador de anteproyectos (APA 7 + IA), en español o inglés: [README en español](Unidad%201/Agente_Evaluador_Anteproyectos/README.es.md) · [README in English](Unidad%201/Agente_Evaluador_Anteproyectos/README.md). Revisa la estructura, las normas APA 7 y, con IA, la calidad y coherencia de un anteproyecto de tesis; funciona en Windows, macOS y Linux. Incluye los integrantes del grupo y una [versión sin instalación](Unidad%201/Agente_Evaluador_Anteproyectos/AGENT_PROMPT.es.md) para usar en cualquier asistente de IA.
+- [Participación: entrega del Agente IA evaluador](Unidad%201/Participacion/Entrega_Participacion_Agente_IA_Evaluador.docx): documento para UASDVirtual con los enlaces de GitHub, el funcionamiento del agente y la evidencia de las pruebas.
 - [Exposición grupal: validación por la práctica, conclusiones y cierre](Unidad%201/Exposicion/Exposicion_Validacion_por_la_practica_Marlenis.pptx): parte de Marlenis Concepción en la exposición sobre los conceptos fundamentales de la ciencia.
 
 ## Unidad 2
