@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tres temas de investigación y elección del tema</title>
+<style>
+@page { size: A4; margin: 2.5cm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; }
+h1 { font-size: 16pt; text-align: center; margin: 0 0 .6em; }
+h2 { font-size: 13pt; margin: 1.3em 0 .4em; }
+h3 { font-size: 12pt; margin: 1em 0 .3em; font-style: italic; }
+p { text-align: justify; margin: 0 0 .7em; }
+.portada { text-align: center; page-break-after: always; padding-top: 5cm; }
+.portada p { text-align: center; margin: .5em 0; }
+.portada .t { font-size: 18pt; font-weight: bold; margin: 2.2cm 0 2.2cm; }
+table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: .6em 0 1em; }
+th, td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+th { background: #e6e6e6; }
+td.c, th.c { text-align: center; }
+ul { margin: 0 0 .7em 1.1em; padding: 0; } li { margin-bottom: .25em; text-align: justify; }
+.ref p { text-indent: -1.2cm; margin-left: 1.2cm; }
+.nota { font-size: 10.5pt; }
+</style></head><body>
+
+<div class="portada">
+<p>Universidad Autónoma de Santo Domingo (UASD)</p>
+<p>Metodología y Técnicas de Investigación Tecnológica</p>
+<p>FIL-8130-JA</p>
+<p class="t">Tres temas de investigación y elección fundamentada del tema para el anteproyecto</p>
+<p>Estudiante: Marlenis Judith Concepción Cuevas</p>
+<p>Noviembre de 2026</p>
+</div>
+
+<h1>Tres temas de investigación y elección del tema</h1>
+
+<h2>1. Introducción</h2>
+<p>Este documento presenta tres temas de investigación tecnológica surgidos de la práctica profesional de la autora en el aseguramiento de la calidad (QA) de software para plataformas de cobro y pagos en línea. Para cada tema se describe el problema que atiende, su pertinencia y su viabilidad. Luego se comparan con criterios explícitos y se elige uno, justificando la decisión, para desarrollarlo como anteproyecto en los avances siguientes.</p>
+
+<h2>2. Los tres temas propuestos</h2>
+
+<h3>Tema 1. Generación de casos de prueba con modelos de lenguaje a partir de historias de usuario</h3>
+<p><b>Título tentativo:</b> Uso de modelos de lenguaje de gran tamaño (LLM) para generar casos de prueba funcionales a partir de historias de usuario y criterios de aceptación en plataformas de pagos digitales.</p>
+<p><b>Problema que atiende:</b> el diseño manual de casos de prueba consume gran parte del esfuerzo de un equipo de QA y depende de la experiencia de cada analista, lo que produce cobertura desigual y omisión de escenarios negativos y de borde. Los modelos de lenguaje permiten redactar casos con rapidez, pero se desconoce qué tan completos, correctos y reproducibles son frente a los diseñados por personas en un contexto de reglas de negocio financieras.</p>
+<p><b>Aporte esperado:</b> evidencia comparativa (cobertura de criterios de aceptación, escenarios negativos identificados, errores de los casos y tiempo de elaboración) y una guía de uso supervisado de LLM en el diseño de pruebas.</p>
+
+<h3>Tema 2. Validación de la autenticación reforzada en pasarelas de pago</h3>
+<p><b>Título tentativo:</b> Evaluación de la robustez de los flujos de autenticación reforzada (3-D Secure y códigos de un solo uso) en pasarelas de pago mediante pruebas funcionales automatizadas.</p>
+<p><b>Problema que atiende:</b> los flujos de autenticación del pagador involucran varios actores (comercio, pasarela, emisor y canal de notificación) y estados intermedios (desafío pendiente, tiempo de espera, intentos agotados). Los defectos en estas transiciones pueden dejar cobros aprobados sin registrar o bloquear a clientes legítimos, y no existe un conjunto de pruebas de referencia ordenado por escenarios de riesgo.</p>
+<p><b>Aporte esperado:</b> un catálogo de escenarios de prueba para autenticación reforzada y la medición de su capacidad para detectar defectos de estado.</p>
+
+<h3>Tema 3. Idempotencia y consistencia en integraciones asíncronas de cobro</h3>
+<p><b>Título tentativo:</b> Idempotencia y consistencia de datos en integraciones asíncronas (notificaciones de retorno y reintentos) de plataformas de cobro en línea: un enfoque basado en pruebas.</p>
+<p><b>Problema que atiende:</b> en integraciones entre sistemas, las notificaciones pueden llegar duplicadas, tardías o fuera de orden. Si el receptor no es idempotente, aparecen cobros duplicados o estados contradictorios entre sistemas. Es difícil reproducir estas condiciones en pruebas convencionales.</p>
+<p><b>Aporte esperado:</b> una estrategia de pruebas de fallos (duplicados, retrasos, orden alterado) y su evaluación en un entorno de pruebas.</p>
+
+<h2>3. Comparación de los temas</h2>
+<p>Cada criterio se valoró de 1 (bajo) a 5 (alto) según el juicio de la autora, con base en su experiencia y en la disponibilidad de información.</p>
+<table>
+<tr><th>Criterio</th><th class="c">Tema 1</th><th class="c">Tema 2</th><th class="c">Tema 3</th></tr>
+<tr><td>Pertinencia para la tecnología actual</td><td class="c">5</td><td class="c">4</td><td class="c">4</td></tr>
+<tr><td>Vacío de conocimiento claramente identificable</td><td class="c">5</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>Posibilidad de medir resultados con un método experimental</td><td class="c">5</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>Acceso a datos y herramientas sin depender de información confidencial</td><td class="c">5</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>Alcance realizable en un semestre</td><td class="c">4</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>Aplicabilidad profesional</td><td class="c">5</td><td class="c">5</td><td class="c">4</td></tr>
+<tr><th>Total (máximo 30)</th><th class="c">29</th><th class="c">21</th><th class="c">20</th></tr>
+</table>
+
+<h2>4. Tema elegido y justificación</h2>
+<p>Se elige el <b>Tema 1</b>: <i>generación de casos de prueba con modelos de lenguaje a partir de historias de usuario</i>. La elección se fundamenta en cuatro razones.</p>
+<ul>
+<li><b>Vacío de conocimiento identificable.</b> La literatura reciente sobre pruebas con modelos de lenguaje se concentra sobre todo en pruebas unitarias y generación de código; hay menos estudios sobre pruebas funcionales derivadas de requisitos escritos en lenguaje natural, que es lo que usan los equipos ágiles en sistemas con reglas de negocio.</li>
+<li><b>Medición posible.</b> El tema admite un diseño comparativo con indicadores objetivos: cobertura de criterios de aceptación, proporción de casos válidos y tiempo de elaboración.</li>
+<li><b>Viabilidad y ética.</b> Se pueden usar historias de usuario ficticias o públicas, sin depender de datos confidenciales de ninguna organización.</li>
+<li><b>Relevancia profesional.</b> Responde a una pregunta que hoy se plantean los equipos de calidad: cuándo conviene apoyarse en estas herramientas y con qué controles.</li>
+</ul>
+<p>Los temas 2 y 3 quedan como líneas de trabajo futuras, por tener un componente que depende más del entorno de cada empresa y ser más difíciles de generalizar.</p>
+
+<h2>Referencias</h2>
+<div class="ref">
+<p>Bertolino, A. (2007). Software testing research: Achievements, challenges, dreams. <i>Future of Software Engineering (FOSE '07), IEEE Computer Society</i>.</p>
+<p>Brown, T. B., et al. (2020). Language models are few-shot learners. <i>Advances in Neural Information Processing Systems, 33</i>.</p>
+<p>Cohn, M. (2004). <i>User stories applied: For agile software development</i>. Addison-Wesley.</p>
+<p>ISO/IEC/IEEE. (2022). <i>ISO/IEC/IEEE 29119 Software and systems engineering — Software testing</i>.</p>
+<p>Myers, G. J., Sandler, C., &amp; Badgett, T. (2011). <i>The art of software testing</i> (3.ª ed.). Wiley.</p>
+<p>Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., &amp; Wang, Q. (2024). Software testing with large language models: Survey, landscape, and vision. <i>IEEE Transactions on Software Engineering</i>.</p>
+</div>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Anteproyecto, Avance 1: Antecedentes y planteamiento del problema</title>
+<style>
+@page { size: A4; margin: 2.5cm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; }
+h1 { font-size: 16pt; text-align: center; margin: 0 0 .6em; }
+h2 { font-size: 13pt; margin: 1.3em 0 .4em; }
+h3 { font-size: 12pt; margin: 1em 0 .3em; font-style: italic; }
+p { text-align: justify; margin: 0 0 .7em; }
+.portada { text-align: center; page-break-after: always; padding-top: 5cm; }
+.portada p { text-align: center; margin: .5em 0; }
+.portada .t { font-size: 18pt; font-weight: bold; margin: 2.2cm 0 2.2cm; }
+ul { margin: 0 0 .7em 1.1em; padding: 0; } li { margin-bottom: .25em; text-align: justify; }
+.ref p { text-indent: -1.2cm; margin-left: 1.2cm; }
+</style></head><body>
+
+<div class="portada">
+<p>Universidad Autónoma de Santo Domingo (UASD)</p>
+<p>Metodología y Técnicas de Investigación Tecnológica</p>
+<p>FIL-8130-JA</p>
+<p class="t">Anteproyecto de investigación<br>Avance 1: Antecedentes y planteamiento del problema</p>
+<p><b>Generación de casos de prueba con modelos de lenguaje a partir de historias de usuario en plataformas de pagos digitales</b></p>
+<p style="margin-top:2cm">Estudiante: Marlenis Judith Concepción Cuevas</p>
+<p>Noviembre de 2026</p>
+</div>
+
+<h1>Generación de casos de prueba con modelos de lenguaje a partir de historias de usuario en plataformas de pagos digitales</h1>
+
+<h2>1. Introducción</h2>
+<p>Este primer avance presenta los antecedentes del tema elegido y formula el planteamiento del problema. El tema surge de una pregunta práctica: los modelos de lenguaje de gran tamaño (LLM, por sus siglas en inglés) ya se usan para escribir código y pruebas, pero los equipos de calidad no cuentan con evidencia suficiente para saber hasta qué punto pueden confiar en los casos de prueba funcionales que estos modelos generan a partir de requisitos escritos en lenguaje natural.</p>
+
+<h2>2. Antecedentes</h2>
+
+<h3>2.1 Las pruebas de software y su costo</h3>
+<p>Las pruebas son la actividad más extendida para verificar que un sistema cumple lo que se espera de él. Myers, Sandler y Badgett (2011) las definen como el proceso de ejecutar un programa con la intención de encontrar errores, y subrayan que un buen caso de prueba es el que tiene alta probabilidad de revelar un defecto aún no descubierto. Desde los trabajos clásicos de Boehm (1981) se sabe que el costo de corregir un defecto crece cuanto más tarde se detecta en el ciclo de vida, lo que explica el interés en diseñar pruebas desde etapas tempranas. El estándar ISO/IEC/IEEE 29119 (2022) organiza este proceso en conceptos, procesos, documentación y técnicas de prueba, y es la referencia internacional para describir el diseño de casos.</p>
+<p>Bertolino (2007) resume los retos de la investigación en pruebas: automatizar el diseño de casos, medir su eficacia y reducir el esfuerzo manual sin perder capacidad de detectar fallos. Esos retos siguen abiertos, en particular el de derivar casos de prueba de los requisitos.</p>
+
+<h3>2.2 Las historias de usuario y los criterios de aceptación como fuente de pruebas</h3>
+<p>En los equipos ágiles, los requisitos se expresan mediante historias de usuario, con la forma «como [rol] quiero [funcionalidad] para [beneficio]» (Cohn, 2004), acompañadas de criterios de aceptación. Estos criterios suelen escribirse en lenguaje natural y, cada vez más, en formato Dado/Cuando/Entonces propio del desarrollo guiado por el comportamiento (BDD), propuesto por North (2006). Ese formato hace que los criterios sean, en la práctica, la especificación de las pruebas funcionales. Su calidad, sin embargo, depende de quien los redacta y de quien los interpreta, de modo que las pruebas derivadas pueden dejar fuera escenarios negativos, de borde o de interacción entre reglas.</p>
+
+<h3>2.3 Los modelos de lenguaje en la ingeniería de software</h3>
+<p>Los modelos basados en la arquitectura Transformer (Vaswani et al., 2017) y su escalamiento hasta los LLM (Brown et al., 2020) mostraron capacidad para generar texto y código a partir de instrucciones en lenguaje natural. Chen et al. (2021) evaluaron modelos entrenados sobre código y documentaron que producen soluciones funcionalmente correctas en una fracción relevante de los casos, pero con errores sutiles frecuentes. Hou et al. (2024) revisaron sistemáticamente el uso de LLM en la ingeniería de software y encontraron que las tareas de pruebas figuran entre las aplicaciones en crecimiento, aunque con metodologías de evaluación muy distintas entre estudios.</p>
+
+<h3>2.4 Los modelos de lenguaje aplicados a las pruebas</h3>
+<p>Schäfer et al. (2023) evaluaron empíricamente la generación automática de pruebas unitarias con LLM y reportaron niveles de cobertura competitivos con herramientas tradicionales, aunque condicionados por la calidad de las instrucciones y por la verificación de lo generado. Wang et al. (2024) presentaron un panorama de la literatura sobre pruebas con LLM y concluyeron que la mayor parte de los trabajos se concentra en pruebas unitarias y en generación de entradas, mientras que la generación de pruebas funcionales a partir de requisitos en lenguaje natural recibe menos atención y se evalúa, en general, con conjuntos de datos pequeños o ficticios.</p>
+
+<h3>2.5 El contexto de los pagos digitales</h3>
+<p>Los sistemas de cobro y pagos en línea concentran reglas de negocio de alto impacto: validación de montos, vigencias, estados de un cobro, autenticación del pagador, reintentos y notificaciones entre sistemas. Un error de interpretación en estas reglas puede traducirse en cobros duplicados, pagos sin registrar o clientes bloqueados. Por esa razón, la cobertura de escenarios negativos y de borde es especialmente valiosa, y es precisamente donde el diseño manual suele quedarse corto cuando el tiempo es limitado.</p>
+
+<h2>3. Planteamiento del problema</h2>
+
+<h3>3.1 Situación que se desea investigar</h3>
+<p>Los equipos de aseguramiento de la calidad dedican una parte considerable de su tiempo a convertir historias de usuario en casos de prueba. Este trabajo es manual, depende de la experiencia de cada analista y se repite en cada ciclo de desarrollo. Al mismo tiempo, los LLM permiten generar en segundos un conjunto de casos a partir del texto de una historia. La situación a investigar es la brecha entre esa posibilidad técnica y la confianza que un equipo puede depositar en los casos generados: no se sabe con precisión cuántos de ellos son correctos, cuántos escenarios relevantes omiten ni cuánto esfuerzo de revisión humana requieren.</p>
+
+<h3>3.2 Contexto</h3>
+<p>La investigación se ubica en el desarrollo de plataformas de pagos digitales gestionadas con metodologías ágiles, en las que las historias de usuario y sus criterios de aceptación son el principal insumo de las pruebas funcionales. Es un contexto de reglas de negocio densas, con escenarios positivos y negativos que deben cubrirse de forma sistemática y con exigencia de trazabilidad entre requisito y prueba.</p>
+
+<h3>3.3 Necesidad y vacío de conocimiento</h3>
+<p>La literatura revisada muestra que existe evidencia sobre la generación de pruebas unitarias con LLM, pero es escasa la evidencia comparativa sobre pruebas funcionales derivadas de historias de usuario en lenguaje natural, especialmente en dominios con reglas de negocio de pagos. Faltan, en concreto:</p>
+<ul>
+<li>Mediciones de la <b>cobertura de los criterios de aceptación</b> y de los <b>escenarios negativos</b> que logran los casos generados frente a los diseñados por analistas.</li>
+<li>Información sobre la <b>tasa de casos incorrectos o inventados</b> (por ejemplo, reglas que no están en la historia) y el esfuerzo de revisión que implican.</li>
+<li>Criterios prácticos sobre la <b>forma de redactar las instrucciones</b> (por ejemplo, el formato de la historia o el uso de ejemplos) que mejoran el resultado.</li>
+</ul>
+<p>Sin esta evidencia, la adopción de estas herramientas se decide por intuición, con el riesgo de confiar en pruebas incompletas o de descartar una mejora real en productividad y cobertura.</p>
+
+<h3>3.4 Formulación del problema</h3>
+<p><b>Pregunta general.</b> ¿En qué medida los casos de prueba funcionales generados por modelos de lenguaje a partir de historias de usuario y criterios de aceptación igualan a los diseñados manualmente por analistas de QA en cobertura, corrección y esfuerzo, dentro del contexto de plataformas de pagos digitales?</p>
+<p><b>Preguntas específicas.</b></p>
+<ul>
+<li>¿Qué proporción de los criterios de aceptación queda cubierta por los casos generados, en comparación con los casos manuales?</li>
+<li>¿Qué proporción de escenarios negativos y de borde identifican unos y otros?</li>
+<li>¿Qué porcentaje de los casos generados contiene errores, reglas inexistentes o información ambigua, y cuánto tiempo toma corregirlos?</li>
+<li>¿Qué características de las instrucciones y de la redacción de la historia influyen en la calidad del resultado?</li>
+</ul>
+
+<h3>3.5 Justificación breve</h3>
+<p>Responder estas preguntas aporta evidencia a los equipos de calidad para decidir cuándo y con qué controles incorporar los LLM al diseño de pruebas, y contribuye a la literatura con datos sobre un tipo de prueba poco estudiado. Los resultados no dependen de información confidencial, porque el estudio puede apoyarse en historias de usuario ficticias o públicas que representen reglas típicas de pagos.</p>
+
+<h2>Referencias</h2>
+<div class="ref">
+<p>Bertolino, A. (2007). Software testing research: Achievements, challenges, dreams. <i>Future of Software Engineering (FOSE '07), IEEE Computer Society</i>.</p>
+<p>Boehm, B. W. (1981). <i>Software engineering economics</i>. Prentice Hall.</p>
+<p>Brown, T. B., et al. (2020). Language models are few-shot learners. <i>Advances in Neural Information Processing Systems, 33</i>.</p>
+<p>Chen, M., et al. (2021). Evaluating large language models trained on code. <i>arXiv</i>.</p>
+<p>Cohn, M. (2004). <i>User stories applied: For agile software development</i>. Addison-Wesley.</p>
+<p>Hou, X., et al. (2024). Large language models for software engineering: A systematic literature review. <i>ACM Transactions on Software Engineering and Methodology</i>.</p>
+<p>ISO/IEC/IEEE. (2022). <i>ISO/IEC/IEEE 29119 Software and systems engineering — Software testing</i>.</p>
+<p>Myers, G. J., Sandler, C., &amp; Badgett, T. (2011). <i>The art of software testing</i> (3.ª ed.). Wiley.</p>
+<p>North, D. (2006). Introducing BDD. <i>Better Software</i>.</p>
+<p>Schäfer, M., Nadi, S., Eghbali, A., &amp; Tip, F. (2024). An empirical evaluation of using large language models for automated unit test generation. <i>IEEE Transactions on Software Engineering</i>.</p>
+<p>Vaswani, A., et al. (2017). Attention is all you need. <i>Advances in Neural Information Processing Systems, 30</i>.</p>
+<p>Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., &amp; Wang, Q. (2024). Software testing with large language models: Survey, landscape, and vision. <i>IEEE Transactions on Software Engineering</i>.</p>
+</div>
+</body></html>
