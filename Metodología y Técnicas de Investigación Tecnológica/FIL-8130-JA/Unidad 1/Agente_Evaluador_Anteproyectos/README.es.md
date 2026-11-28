@@ -198,7 +198,7 @@ Sobre la evaluación con IA:
 python -m pytest -q tests       # o bien: python start.py --test
 ```
 
-Las 31 pruebas cubren las reglas APA y la estructura en ambos idiomas, la configuración de idioma, los informes y la evaluación con IA mediante un cliente simulado (sin costo ni clave).
+Las 33 pruebas cubren las reglas APA y la estructura en ambos idiomas, la configuración de idioma, los informes y la evaluación con IA mediante un cliente simulado (sin costo ni clave).
 
 `examples/` genera cuatro anteproyectos, uno correcto y uno con errores en cada idioma:
 

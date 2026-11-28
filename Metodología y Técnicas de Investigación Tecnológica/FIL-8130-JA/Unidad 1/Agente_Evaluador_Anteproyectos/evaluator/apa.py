@@ -72,6 +72,22 @@ class APAResult:
 
 # --- Reference list ---------------------------------------------------------------
 
+def _author_segments(authors: str) -> list[str]:
+    """Names in an author list: «Capgemini, Sogeti, y OpenText» → 3 group authors."""
+    return [x for x in re.split(rf",\s(?:{AND}\s)?|\s{AND}\s", authors.strip().rstrip(".")) if x.strip()]
+
+
+def _count_authors(authors: str) -> int:
+    individuals = len(SINGLE_AUTHOR.findall(authors))
+    return individuals or len(_author_segments(authors))   # without initials: group authors
+
+
+def _full_first_name(authors: str) -> bool:
+    """«Tinto, Vincent»: surname and first name in pairs, with no initials (group authors are not pairs)."""
+    return (not SINGLE_AUTHOR.search(authors) and len(_author_segments(authors)) % 2 == 0
+            and bool(FULL_FIRST_NAME.match(authors)))
+
+
 def _first_surname(authors: str) -> str:
     return normalize(re.split(rf",\s|\s{AND}\s", authors.strip().rstrip("."), maxsplit=1)[0])
 
@@ -90,7 +106,7 @@ def extract_references(doc: Document, sections: dict[str, Section]) -> list[Refe
         if m:
             r.authors, r.year = m["authors"].strip(), m["year"].lower().replace(" ", "")
             r.first_surname = _first_surname(r.authors)
-            r.n_authors = len(SINGLE_AUTHOR.findall(r.authors)) or 1   # 1 = group author
+            r.n_authors = _count_authors(r.authors)
         refs.append(r)
     return refs
 
@@ -109,7 +125,7 @@ class ReferenceRule:
 
 REFERENCE_RULES = (
     ReferenceRule("et_al_in_reference", "error", lambda r, _: bool(re.search(r"\bet al\.", r.authors))),
-    ReferenceRule("full_first_name", "warning", lambda r, _: bool(FULL_FIRST_NAME.match(r.authors))),
+    ReferenceRule("full_first_name", "warning", lambda r, _: _full_first_name(r.authors)),
     ReferenceRule("connector_es", "suggestion", lambda r, lang: lang == "es" and "&" in r.authors),
     ReferenceRule("connector_en", "warning", lambda r, lang: lang == "en" and bool(re.search(r",?\sand\s[A-Z]", r.authors))),
     ReferenceRule("doi_format", "error", lambda r, _: bool(re.search(r"\bdoi:\s?10\.|dx\.doi\.org", r.text, re.I)) and "https://doi.org/" not in r.text),

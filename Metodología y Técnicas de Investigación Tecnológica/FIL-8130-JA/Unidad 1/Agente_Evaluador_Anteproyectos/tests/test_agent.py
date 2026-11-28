@@ -270,3 +270,17 @@ def test_title_on_uasd_style_cover(tmp_path, doc_lang):
     r = agent.evaluate(path, use_ai=False)
     s = r.sections["title"]
     assert s.found and r.document.paragraphs_in(s.paragraphs)[0].text == title
+
+
+def test_several_group_authors_use_et_al(tmp_path):
+    """Three group authors: «(Capgemini et al., 2023)» is correct and they are not «surname, first name»."""
+    body = "Industry reports show growing AI adoption in testing (Capgemini et al., 2023)."
+    refs = "Capgemini, Sogeti, & OpenText. (2023). World Quality Report 2023-24 (15th ed.). https://www.capgemini.com/"
+    r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs))
+    assert r.apa_result.references[0].n_authors == 3
+    assert not {"et_al_two_authors", "full_first_name", "citation_without_reference"} & rules(r)
+
+
+def test_full_first_name_still_detected(tmp_path):
+    r = evaluate_text(tmp_path, DOC.format(body="Dropout theory (Tinto, 1975).", refs="Tinto, Vincent (1975). Dropout from higher education. Review."))
+    assert "full_first_name" in rules(r)
