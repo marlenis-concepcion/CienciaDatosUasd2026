@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 from docx.enum.section import WD_SECTION
-from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_LINE_SPACING, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -215,6 +215,12 @@ def portada(d):
     def linea(texto, tam=12, antes=0):
         centrado(d, texto, tam, True, antes=antes, fuente="Times New Roman")
 
+    if LOGO.exists():                                  # el escudo va arriba, sobre el nombre de la universidad
+        p = d.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        p.paragraph_format.space_after = Pt(8)
+        p.add_run().add_picture(str(LOGO), width=Cm(3.0))
     if NOMBRE_GOTICO.exists():
         p = d.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -224,32 +230,24 @@ def portada(d):
         linea("Universidad Autónoma de Santo Domingo", 16)
     linea("Primada de América")
     linea("Fundada el 28 de octubre de 1538")
-    linea("Facultad de Ciencias", antes=34)
+    linea("Facultad de Ciencias", antes=26)
     linea("Escuela de Informática")
-    linea("Vicerrectoría de Investigación y Posgrado", antes=34)
+    linea("Vicerrectoría de Investigación y Posgrado", antes=26)
     for i, parte in enumerate(tema1.TITULO.split(": ", 1)):
-        linea(parte[0].upper() + parte[1:] + (":" if i == 0 else ""), antes=34 if i == 0 else 0)
-    linea("Anteproyecto de tesis para optar por el título de:", antes=34)
+        linea(parte[0].upper() + parte[1:] + (":" if i == 0 else ""), antes=26 if i == 0 else 0)
+    linea("Anteproyecto de tesis para optar por el título de:", antes=26)
     linea("Magíster en Ciencia de Datos")
-    linea("Sustentante:", antes=34)
+    linea("Sustentante:", antes=26)
     linea(AUTORA)
-    linea("Asesor:", antes=28)
+    linea("Asesor:", antes=22)
     linea(ASESOR)
 
-    # Escudo al centro y nota de responsabilidad a la derecha, en una tabla sin bordes.
-    t = d.add_table(rows=1, cols=3)
-    t.alignment, t.autofit = WD_TABLE_ALIGNMENT.CENTER, False
-    for celda, ancho in zip(t.rows[0].cells, (5.0, 6.5, 5.0)):
-        celda.width = Cm(ancho)
-        celda.paragraphs[0].paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
-    escudo = t.rows[0].cells[1].paragraphs[0]
-    escudo.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    escudo.paragraph_format.space_before = Pt(14)
-    if LOGO.exists():
-        escudo.add_run().add_picture(str(LOGO), width=Cm(3.2))
-    nota = t.rows[0].cells[2]
-    nota.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.BOTTOM
-    r = nota.paragraphs[0].add_run(NOTA_RESPONSABILIDAD)
+    # Nota de responsabilidad en un recuadro, abajo a la derecha.
+    nota = d.add_paragraph()
+    nota.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    nota.paragraph_format.space_before = Pt(26)
+    nota.paragraph_format.left_indent, nota.paragraph_format.right_indent = Cm(11.0), Cm(0.2)
+    r = nota.add_run(NOTA_RESPONSABILIDAD)
     r.font.name, r.font.size = "Arial", Pt(8)
     marco = OxmlElement("w:pBdr")                     # recuadro solo alrededor del texto
     for lado in ("top", "left", "bottom", "right"):
@@ -257,10 +255,9 @@ def portada(d):
         for k, v in (("w:val", "single"), ("w:sz", "6"), ("w:space", "4"), ("w:color", "000000")):
             el.set(qn(k), v)
         marco.append(el)
-    nota.paragraphs[0]._p.get_or_add_pPr().append(marco)
-    nota.paragraphs[0].paragraph_format.left_indent = nota.paragraphs[0].paragraph_format.right_indent = Cm(0.25)
+    nota._p.get_or_add_pPr().append(marco)
 
-    linea("Santo Domingo, D. N., República Dominicana", antes=30)
+    linea("Santo Domingo, D. N., República Dominicana", antes=24)
     linea(MES_ANIO)
     nueva_seccion(d, "lowerRoman", 2)     # la portada cuenta como «i», pero no lleva número
 
