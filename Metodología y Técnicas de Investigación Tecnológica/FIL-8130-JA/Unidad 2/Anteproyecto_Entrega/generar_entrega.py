@@ -14,8 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_LINE_SPACING, WD_TAB_ALIGNMENT, WD_TAB_LEADER
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
@@ -27,7 +28,10 @@ import contenido as tema1  # noqa: E402  (tema 1 con alcance global)
 
 ASESOR = "Mtro. José Ml. Amado"
 ASIGNATURA = "FIL-8130-JA · Metodología y Técnicas de Investigación Tecnológica"
-FECHA = "29 de noviembre de 2026"
+MES_ANIO = "Noviembre 2026"
+NOMBRE_GOTICO = AQUI / "recursos" / "uasd_nombre_gotico.png"   # UnifrakturMaguntia (licencia OFL), convertida en imagen
+NOTA_RESPONSABILIDAD = ("Los conceptos emitidos en el presente anteproyecto son de la exclusiva responsabilidad de la "
+                        "sustentante.")
 SALIDA = AQUI / "Anteproyecto_Tesis_Marlenis_Concepcion.docx"
 
 
@@ -59,14 +63,15 @@ RESUMEN = (
     "piden perfiles que dominen varias funciones y la inteligencia artificial. Este anteproyecto propone "
     "analizar cómo la inteligencia artificial está transformando el aseguramiento y el control de la calidad del software, en "
     "particular el ciclo de pruebas y los roles de los profesionales de QA como empleados de organizaciones de distintos "
-    "países, en el período 2026-2027. La "
+    "países, en el período 2025-2027, en comparación con la etapa anterior a la pandemia y con la pandemia. La "
     "investigación tendrá un enfoque mixto, de alcance exploratorio y descriptivo con un componente correlacional, y combinará "
     "una revisión sistemática de la literatura, una encuesta a profesionales de QA y entrevistas a líderes de equipo y gerentes "
     "de calidad. Se espera mostrar, fase por fase, qué tareas de prueba automatiza la inteligencia artificial, cuáles cambian y "
     "cuáles aparecen; describir los cambios en las funciones, las competencias y la carga de trabajo, y formular "
     "recomendaciones para organizar los roles de QA dentro de la organización sin perder calidad ni supervisión humana.")
 PALABRAS_CLAVE = ("inteligencia artificial, aseguramiento de la calidad, control de la calidad, pruebas de software, "
-                  "roles de QA, DevOps")
+                  "ciclo de vida del desarrollo de software (SDLC), ciclo de vida de las pruebas (STLC), Scrum, DevOps, "
+                  "roles de QA, pandemia de COVID-19")
 
 ALCANCES = [
     ("h2", "Alcances"),
@@ -92,6 +97,8 @@ ALCANCES = [
 OPERACIONALIZACION = [
     ("p", "Las variables se derivan de la hipótesis de trabajo:"),
     HIPOTESIS,
+    ("p", "La Tabla 2 define cada variable y muestra sus indicadores y el instrumento con que se medirán."),
+    ("leyenda", "Operacionalización de las variables"),
     ("tabla4", [
         ["Variable", "Definición conceptual", "Indicadores", "Instrumento"],
         ["Independiente: nivel de adopción de inteligencia artificial en la automatización de pruebas",
@@ -113,14 +120,42 @@ OPERACIONALIZACION = [
          "Tamaño de la empresa; sector; años de experiencia; metodología de desarrollo (ágil o tradicional).",
          "Preguntas de perfil de la encuesta."],
     ]),
-    ("p", "Además de la encuesta y las entrevistas, los indicadores se completarán con las siguientes fuentes de datos "
-          "secundarios."),
+    ("p", "Además de la encuesta y las entrevistas, los indicadores se completarán con las fuentes de datos secundarios de "
+          "la Tabla 3."),
+    ("leyenda", "Fuentes de datos secundarios"),
     FUENTES,
 ]
 
 # (título del índice y del documento, nivel, bloques). Nivel 1 empieza en página nueva.
+ABSTRACT = (
+    "Software companies are adding generative artificial intelligence tools to testing and, to cut costs, many merge the QA "
+    "role with others in a single position: automation, development, DevOps, business analysis or project management. Job "
+    "postings already ask for profiles that master several functions and artificial intelligence. This thesis proposal aims to "
+    "analyze how artificial intelligence is transforming software quality assurance and quality control, particularly the "
+    "testing life cycle and the roles of QA professionals as employees of organizations in different countries, in the "
+    "2025-2027 period, compared with the stage before the pandemic and with the pandemic itself. The research will follow a mixed-methods approach, exploratory and descriptive in scope with a "
+    "correlational component, combining a systematic literature review, a survey of QA professionals and interviews with team "
+    "leads and quality managers. It is expected to show, phase by phase, which testing tasks artificial intelligence automates, "
+    "which ones change and which ones emerge; to describe the changes in functions, skills and workload; and to make "
+    "recommendations for organizing QA roles within the organization without losing quality or human oversight.")
+KEYWORDS = ("artificial intelligence, quality assurance, quality control, software testing, software development life cycle "
+            "(SDLC), software testing life cycle (STLC), Scrum, DevOps, QA roles, COVID-19 pandemic")
+
+INTRODUCCION = [
+    ("p", "La inteligencia artificial está cambiando la forma en que las organizaciones aseguran y controlan la calidad del "
+          "software, y con ella las tareas que se esperan de quienes trabajan en QA. Este anteproyecto propone estudiar ese "
+          "cambio desde dos ángulos: las fases del ciclo de pruebas y los roles que desempeña el profesional de QA como "
+          "empleado dentro de una organización."),
+    ("p", "El documento sigue el modelo de anteproyecto de tesis de la asignatura. La sección I plantea el problema, con sus "
+          "orígenes y su descripción; la sección II formula las interrogantes a responder; la sección III presenta el "
+          "objetivo general y los específicos; la sección IV expone el contexto y la importancia de la investigación; la "
+          "sección V define sus alcances y límites, y la sección VI operacionaliza las variables a partir de la hipótesis de "
+          "trabajo. Al final se presentan las referencias. El marco teórico, la metodología, el esquema temático, el "
+          "cronograma y el presupuesto se desarrollarán en los avances siguientes."),
+]
+
 SECCIONES = [
-    ("Tema", 1, [("p", tema1.TITULO)]),
+    ("Introducción", 1, INTRODUCCION),
     ("I. Planteamiento del problema", 1, planteamiento),
     ("II. Formulación del problema: interrogantes a responder", 1, preguntas),
     ("III. Objetivos de la investigación", 1, bloques_de("Objetivos")),
@@ -145,25 +180,70 @@ def salto(d):
 
 
 def portada(d):
-    if LOGO.exists():
+    """Portada de tesis UASD (como las de la Escuela de Informática): Times New Roman en negrita y el nombre en letra gótica."""
+    def linea(texto, tam=12, antes=0):
+        centrado(d, texto, tam, True, antes=antes, fuente="Times New Roman")
+
+    if NOMBRE_GOTICO.exists():
         p = d.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
-        p.add_run().add_picture(str(LOGO), width=Cm(3.17))
-    centrado(d, "UNIVERSIDAD AUTÓNOMA DE SANTO DOMINGO", 15, True, antes=6)
-    centrado(d, "UASD", 14, True)
-    centrado(d, "Primada de América", 11, despues=6)
-    centrado(d, "Vicerrectoría de Investigación y Posgrado", 11)
-    centrado(d, "Maestría en Ciencia de Datos", 11, despues=30)
-    centrado(d, "ANTEPROYECTO DE TESIS", 20, True, despues=4)
-    centrado(d, "para optar por el título de Magíster en Ciencia de Datos", 11, despues=18)
-    centrado(d, tema1.TITULO, 16, True, despues=36)
-    for etiqueta, valor in (("Sustentante", AUTORA), ("Asesor", ASESOR), ("Asignatura", ASIGNATURA)):
-        centrado(d, etiqueta, 11, True)
-        centrado(d, valor, 12, despues=14)
-    centrado(d, "Santo Domingo, D. N., República Dominicana", 11, antes=30)
-    centrado(d, FECHA, 11)
+        p.add_run().add_picture(str(NOMBRE_GOTICO), width=Cm(10.5))
+    else:
+        linea("Universidad Autónoma de Santo Domingo", 16)
+    linea("Primada de América")
+    linea("Fundada el 28 de octubre de 1538")
+    linea("Facultad de Ciencias", antes=34)
+    linea("Escuela de Informática")
+    linea("Vicerrectoría de Investigación y Posgrado", antes=34)
+    for i, parte in enumerate(tema1.TITULO.split(": ", 1)):
+        linea(parte[0].upper() + parte[1:] + (":" if i == 0 else ""), antes=34 if i == 0 else 0)
+    linea("Anteproyecto de tesis para optar por el título de:", antes=34)
+    linea("Magíster en Ciencia de Datos")
+    linea("Sustentante:", antes=34)
+    linea(AUTORA)
+    linea("Asesor:", antes=28)
+    linea(ASESOR)
+
+    # Escudo al centro y nota de responsabilidad a la derecha, en una tabla sin bordes.
+    t = d.add_table(rows=1, cols=3)
+    t.alignment, t.autofit = WD_TABLE_ALIGNMENT.CENTER, False
+    for celda, ancho in zip(t.rows[0].cells, (5.0, 6.5, 5.0)):
+        celda.width = Cm(ancho)
+        celda.paragraphs[0].paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    escudo = t.rows[0].cells[1].paragraphs[0]
+    escudo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    escudo.paragraph_format.space_before = Pt(14)
+    if LOGO.exists():
+        escudo.add_run().add_picture(str(LOGO), width=Cm(3.2))
+    nota = t.rows[0].cells[2]
+    nota.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.BOTTOM
+    r = nota.paragraphs[0].add_run(NOTA_RESPONSABILIDAD)
+    r.font.name, r.font.size = "Arial", Pt(8)
+    marco = OxmlElement("w:pBdr")                     # recuadro solo alrededor del texto
+    for lado in ("top", "left", "bottom", "right"):
+        el = OxmlElement(f"w:{lado}")
+        for k, v in (("w:val", "single"), ("w:sz", "6"), ("w:space", "4"), ("w:color", "000000")):
+            el.set(qn(k), v)
+        marco.append(el)
+    nota.paragraphs[0]._p.get_or_add_pPr().append(marco)
+    nota.paragraphs[0].paragraph_format.left_indent = nota.paragraphs[0].paragraph_format.right_indent = Cm(0.25)
+
+    linea("Santo Domingo, D. N., República Dominicana", antes=30)
+    linea(MES_ANIO)
     salto(d)
+
+
+def bordes(propiedades, etiqueta, lados):
+    """Línea sencilla en los lados indicados (tablas APA: solo líneas horizontales)."""
+    caja = OxmlElement(etiqueta)
+    for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement(f"w:{lado}")
+        el.set(qn("w:val"), "single" if lado in lados else "nil")
+        el.set(qn("w:sz"), "6")
+        el.set(qn("w:color"), "000000")
+        caja.append(el)
+    propiedades.append(caja)
 
 
 def titulo(d, texto, nivel):
@@ -185,38 +265,88 @@ def indice(d, paginas: dict):
 
 def entradas():
     yield "Resumen", 1
+    yield "Abstract", 1
     for texto, nivel, bloques in SECCIONES:
         yield texto, nivel
         yield from ((v, 2) for tipo, v in bloques if tipo == "h2")
     yield "Referencias", 1
 
 
+def leyenda(d, numero: int, texto: str):
+    """Número de tabla en negrita y título en cursiva, encima de la tabla (APA 7, 7.10)."""
+    for contenido, negrita, cursiva in ((f"Tabla {numero}", True, False), (texto, False, True)):
+        p = d.add_paragraph()
+        p.paragraph_format.keep_with_next = True
+        r = p.add_run(contenido)
+        r.bold, r.italic = negrita, cursiva
+
+
 def tabla(d, filas, anchos):
     t = d.add_table(rows=0, cols=len(anchos))
-    t.style, t.alignment, t.autofit = "Table Grid", WD_TABLE_ALIGNMENT.CENTER, False
+    t.alignment, t.autofit = WD_TABLE_ALIGNMENT.CENTER, False
+    bordes(t._tbl.tblPr, "w:tblBorders", ("top", "bottom"))
     for r, fila in enumerate(filas):
-        celdas = t.add_row().cells
+        fila_xml = t.add_row()
+        fila_xml._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))   # ninguna fila se parte entre dos páginas
+        celdas = fila_xml.cells
         for i, v in enumerate(fila):
             celdas[i].text, celdas[i].width = v, Cm(anchos[i])
             for p in celdas[i].paragraphs:
                 p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+                p.paragraph_format.keep_with_next = r == 0
                 for run in p.runs:
                     run.font.size, run.bold = Pt(10), r == 0
+        if r == 0:                                      # línea bajo los encabezados
+            for celda in celdas:
+                bordes(celda._tc.get_or_add_tcPr(), "w:tcBorders", ("bottom",))
     d.add_paragraph()
 
 
-def bloques(d, lista):
+def cursiva(p, texto: str):
+    """«*texto*» marca la parte en cursiva (títulos de obras y de revistas, APA 7)."""
+    for i, trozo in enumerate(texto.split("*")):
+        if trozo:
+            p.add_run(trozo).italic = i % 2 == 1
+
+
+def bloques(d, lista, tablas: list):
     for tipo, valor in lista:
-        if tipo == "h2":
+        if tipo == "leyenda":
+            tablas.append(valor)
+            leyenda(d, len(tablas), valor)
+        elif tipo == "h2":
             titulo(d, valor, 2)
         elif tipo == "p":
-            d.add_paragraph(valor).paragraph_format.first_line_indent = Cm(1.27)
+            p = d.add_paragraph()
+            p.paragraph_format.first_line_indent = Cm(1.27)
+            cursiva(p, valor)
         elif tipo == "li":
             d.add_paragraph(valor, style="List Bullet")
         elif tipo == "tabla":
             tabla(d, valor, (5.5, 11))
+        elif tipo == "tabla3":
+            tabla(d, valor, (3.6, 6.8, 6.1))
         elif tipo == "tabla4":
             tabla(d, valor, (3.6, 4.6, 5.0, 3.3))
+
+
+def pagina_del_tema(d):
+    """Como en el modelo de tesis UASD: «Tema» y el título, centrados a media página."""
+    for _ in range(9):                                # LibreOffice ignora el espacio anterior al inicio de página
+        d.add_paragraph()
+    titulo(d, "Tema", 1)
+    d.add_paragraph(tema1.TITULO).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    salto(d)
+
+
+def resumen(d, encabezado, texto, etiqueta, palabras):
+    """Resumen APA 7: un párrafo sin sangría y, debajo, las palabras clave con sangría y la etiqueta en cursiva."""
+    titulo(d, encabezado, 1)
+    d.add_paragraph(texto)
+    p = d.add_paragraph()
+    p.paragraph_format.first_line_indent = Cm(1.27)
+    p.add_run(etiqueta).italic = True
+    p.add_run(palabras)
 
 
 def construir(paginas: dict):
@@ -224,25 +354,22 @@ def construir(paginas: dict):
     cp = d.core_properties
     cp.author, cp.last_modified_by, cp.title = AUTORA, "", tema1.TITULO
     portada(d)
+    pagina_del_tema(d)
     indice(d, paginas)
-    titulo(d, "Resumen", 1)
-    d.add_paragraph(RESUMEN)
-    p = d.add_paragraph()
-    p.paragraph_format.first_line_indent = Cm(1.27)
-    p.add_run("Palabras clave: ").italic = True
-    p.add_run(PALABRAS_CLAVE)
+    resumen(d, "Resumen", RESUMEN, "Palabras clave: ", PALABRAS_CLAVE)
+    salto(d)
+    resumen(d, "Abstract", ABSTRACT, "Keywords: ", KEYWORDS)
+    tablas = []
     for texto, nivel, lista in SECCIONES:
         salto(d)
         titulo(d, texto, nivel)
-        bloques(d, lista)
+        bloques(d, lista, tablas)
     salto(d)
     titulo(d, "Referencias", 1)
     for ref in tema1.REFERENCIAS:
         p = d.add_paragraph()
         p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1.27), Cm(-1.27)
-        for i, trozo in enumerate(ref.split("*")):
-            if trozo:
-                p.add_run(trozo).italic = i % 2 == 1
+        cursiva(p, ref)
     d.save(str(SALIDA))
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(AQUI), str(SALIDA)],
                    check=True, capture_output=True)
@@ -255,7 +382,7 @@ def buscar_paginas(pdf: Path) -> dict:
 
     with pymupdf.open(pdf) as doc:
         textos = [" ".join(pg.get_text().split()) for pg in doc]
-    paginas, desde = {}, 2
+    paginas, desde = {}, 3                     # portada, tema e índice no cuentan
     for texto, _ in entradas():
         for n in range(desde, len(textos)):
             if " ".join(texto.split()) in textos[n]:

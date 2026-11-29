@@ -357,3 +357,24 @@ def test_citation_prefixes_abbreviations_and_republished_works(tmp_path):
             "Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.\n")
     r = evaluate_text(tmp_path, text, "es")
     assert [c.text for c in r.apa_result.citations if c.reference is None] == []
+
+
+def test_lists_and_centered_lines_do_not_need_first_line_indent(tmp_path):
+    """APA 7 indents body paragraphs; bullet lists, centered cover lines and the abstract have no indent."""
+    import docx
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Cm
+
+    d = docx.Document()
+    long = "Este párrafo del cuerpo tiene bastantes palabras para contar como texto normal del documento evaluado aquí."
+    d.add_paragraph("Universidad Autónoma de Santo Domingo, Facultad de Ciencias, Escuela de Informática, Maestría en Ciencia de Datos"
+                    ).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    d.add_heading("I. Planteamiento del problema", 1)
+    for _ in range(2):
+        d.add_paragraph(long).paragraph_format.first_line_indent = Cm(1.27)
+    for _ in range(4):
+        d.add_paragraph("Un objetivo específico redactado como viñeta, sin sangría de primera línea, como pide la norma APA.",
+                        style="List Bullet")
+    d.save(tmp_path / "lists.docx")
+    r = agent.evaluate(tmp_path / "lists.docx", load_rubric(), use_ai=False, lang="es")
+    assert "paragraph_indent" not in [f.rule for f in r.findings]

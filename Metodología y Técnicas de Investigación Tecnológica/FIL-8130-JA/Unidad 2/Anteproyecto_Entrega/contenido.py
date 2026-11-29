@@ -6,10 +6,13 @@ TITULO = ('Aseguramiento y control de la calidad del software con inteligencia a
 CUERPO = [('h1', 'Planteamiento del problema'),
  ('h2', 'Orígenes'),
  ('p',
-  'Las pruebas de software son una de las etapas más costosas y decisivas del ciclo de vida del software, porque de ellas '
-  'depende detectar los defectos antes de que lleguen a los usuarios (Myers et al., 2011). Las normas internacionales organizan '
-  'esta actividad como un proceso con fases definidas, desde la planificación y el diseño de las pruebas hasta su ejecución, la '
-  'evaluación de los resultados y el cierre (International Organization for Standardization, 2022). Tradicionalmente, ese '
+  'Las pruebas de software son una de las etapas más costosas y decisivas del ciclo de vida del desarrollo de software (SDLC, '
+  'por sus siglas en inglés), porque de ellas depende detectar los defectos antes de que lleguen a los usuarios (Myers et al., '
+  '2011). Las normas internacionales organizan esta actividad como un ciclo de vida propio, el ciclo de vida de las pruebas de '
+  'software (STLC), con fases definidas: la planificación y el diseño de las pruebas, su ejecución, la evaluación de los '
+  'resultados y el cierre (International Organization for Standardization, 2022). En los equipos ágiles que trabajan con '
+  'Scrum, esas fases se repiten en cada sprint y las pruebas forman parte de la definición de terminado del incremento '
+  '(Schwaber y Sutherland, 2020). Tradicionalmente, ese '
   'trabajo se repartía entre dos perfiles: el analista de QA manual, que diseña y ejecuta pruebas desde la perspectiva del '
   'usuario, y el ingeniero de QA de automatización, que programa pruebas repetibles. Decidir qué automatizar y cuándo hacerlo ya '
   'era un desafío para los equipos antes de la inteligencia artificial (Garousi y Mäntylä, 2016).'),
@@ -28,6 +31,30 @@ CUERPO = [('h1', 'Planteamiento del problema'),
   '(Brynjolfsson et al., 2023) y obligan a las empresas a renovar las habilidades de su personal (World Economic Forum, 2023). '
   'Así como la pandemia de COVID-19 transformó las operaciones de las empresas de tecnología y la forma de trabajar, la '
   'inteligencia artificial está redefiniendo hoy los puestos de QA.'),
+ ('p',
+  'Para entender el cambio actual conviene compararlo con las etapas anteriores. En una investigación previa sobre empresas TIC '
+  'internacionales en la pospandemia (2022-2024), la autora encontró que la pandemia aceleró la transformación digital: el '
+  'trabajo híbrido y remoto (81 %) y la automatización de procesos (57.8 %) fueron las principales estrategias de innovación, '
+  'y el 17 % de los encuestados señaló despidos masivos entre las medidas que tomaron las empresas (Concepción Cuevas, 2024). '
+  'Este estudio continúa esa línea en el período 2025-2027, cuando la inteligencia artificial generativa añade un nuevo cambio. '
+  'La Tabla 1 resume las cuatro etapas.'),
+ ('leyenda', 'Trabajo y roles de QA antes, durante y después de la pandemia, y con la inteligencia artificial generativa'),
+ ('tabla3',
+  [['Etapa', 'Organización del trabajo', 'Roles de QA'],
+   ['Antes de la pandemia (hasta 2019)',
+    'Trabajo mayormente presencial; equipos ágiles con Scrum; la automatización se centra en las pruebas de regresión (Garousi '
+    'y Mäntylä, 2016).',
+    'Roles separados: QA manual, QA de automatización y SDET (Page et al., 2008; Whittaker et al., 2012).'],
+   ['Pandemia (2020-2021)',
+    'Trabajo remoto obligado y transformación digital acelerada (Concepción Cuevas, 2024).',
+    'Pruebas y coordinación a distancia; más automatización para sostener las entregas.'],
+   ['Pospandemia (2022-2024)',
+    'Trabajo híbrido y remoto, automatización de procesos y olas de despidos en el sector (Concepción Cuevas, 2024; Lee, s.f.).',
+    'Reasignación de tareas, nuevos perfiles y primeras fusiones de roles.'],
+   ['Inteligencia artificial generativa (2025-2027)',
+    'Adopción de la inteligencia artificial en el desarrollo y en las pruebas (Microsoft y LinkedIn, 2024; Stack Overflow, 2024).',
+    'Fusión del rol de QA con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos; objeto de este '
+    'estudio.']]),
  ('p',
   'La forma de contratar también cambió. Desde 2022, los registros públicos de despidos en el sector tecnológico, como '
   'Layoffs.fyi, documentan olas de recortes en empresas de tecnología de todo el mundo (Lee, s.f.), y las organizaciones '
@@ -78,7 +105,8 @@ CUERPO = [('h1', 'Planteamiento del problema'),
   'análisis de negocios o gestión de proyectos) que trabajan en '
   'empresas de software y departamentos de tecnología de distintos países, con participación a distancia mediante una encuesta '
   'en línea y entrevistas virtuales; a las herramientas de inteligencia artificial generativa disponibles entre 2023 y 2026, y '
-  'al período 2026-2027.'),
+  'al período 2025-2027, que se comparará con la etapa anterior a la pandemia (hasta 2019) y con la pandemia y la pospandemia '
+  '(2020-2024).'),
  ('h1', 'Preguntas de investigación'),
  ('h2', 'Pregunta general'),
  ('p',
@@ -88,7 +116,8 @@ CUERPO = [('h1', 'Planteamiento del problema'),
  ('li', '¿Qué técnicas y herramientas de inteligencia artificial se aplican en cada fase del ciclo de pruebas?'),
  ('li',
   '¿Cómo han cambiado las funciones, las competencias y la carga de trabajo de los profesionales de QA cuando su puesto se '
-  'combina con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos?'),
+  'combina con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos, en comparación con la etapa '
+  'anterior a la pandemia y con la pandemia?'),
  ('li', '¿Qué factores organizacionales, entre ellos la reducción de costos, impulsan la fusión del rol de QA con otros roles?'),
  ('li',
   '¿Qué efectos perciben los profesionales y los líderes de equipo de la fusión de roles en el ciclo de pruebas y en la calidad '
@@ -101,14 +130,15 @@ CUERPO = [('h1', 'Planteamiento del problema'),
  ('p',
   'Analizar cómo la inteligencia artificial está transformando el aseguramiento y el control de la calidad del software, en '
   'particular el ciclo de pruebas y los roles de los profesionales de QA como empleados de organizaciones de distintos países, '
-  'en el período 2026-2027.'),
+  'en el período 2025-2027.'),
  ('h2', 'Objetivos específicos'),
  ('li',
   'Identificar las técnicas y herramientas de inteligencia artificial aplicadas en cada fase del ciclo de pruebas mediante una '
   'revisión sistemática de la literatura.'),
  ('li',
   'Describir los cambios en las funciones, las competencias y la carga de trabajo de los profesionales de QA cuando su puesto '
-  'se combina con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos.'),
+  'se combina con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos, en comparación con la etapa '
+  'anterior a la pandemia y con la pandemia.'),
  ('li',
   'Determinar los factores organizacionales, entre ellos la reducción de costos, que impulsan la fusión del rol de QA con otros roles.'),
  ('li',
@@ -144,9 +174,21 @@ CUERPO = [('h1', 'Planteamiento del problema'),
  ('h2', 'Motivos'),
  ('p',
   'La autora trabaja en el área de QA manual y de automatización, y vive de primera mano la fusión de roles que describe este '
-  'estudio. Su tesis de la Maestría en Negocios y Relaciones Económicas Internacionales analizó cómo la innovación cambió las '
-  'operaciones de las empresas de tecnología después de la pandemia; esta investigación continúa esa línea, ahora centrada en el '
-  'efecto de la inteligencia artificial en los puestos de QA.'),
+  'estudio.'),
+ ('p',
+  'En noviembre de 2024 presentó en la Escuela de Economía de la Facultad de Ciencias Económicas y Sociales de la Universidad '
+  'Autónoma de Santo Domingo su tesis de la Maestría en Negocios y Relaciones Económicas Internacionales, titulada *Análisis del '
+  'efecto de la innovación en los cambios operativos de las empresas de Tecnología de Información y Comunicación (TIC) '
+  'internacionales postpandemia, período 2022-2024* (Concepción Cuevas, 2024). Ese estudio analizó, mediante una encuesta a '
+  'profesionales de empresas TIC internacionales, cómo la pandemia de COVID-19 aceleró la transformación digital y obligó a '
+  'las empresas a cambiar su forma de operar. Concluyó que las empresas que invirtieron en innovación ganaron agilidad '
+  'operativa y capacidad de respuesta, que el trabajo híbrido y remoto y la automatización de procesos fueron sus principales '
+  'estrategias, y que la inteligencia artificial, el aprendizaje automático y la nube ganaban terreno para optimizar los '
+  'procesos. También advirtió que la fuerza laboral necesita nuevas competencias digitales para aprovechar esas innovaciones.'),
+ ('p',
+  'Esta investigación continúa esa línea: pasa de las operaciones de la empresa a los puestos de trabajo, y del período '
+  '2022-2024 al período 2025-2027, en el que la inteligencia artificial generativa transforma el aseguramiento y el control de '
+  'la calidad del software y los roles de QA.'),
  ('h1', 'Tipo de investigación'),
  ('p',
   'La investigación tiene un enfoque mixto, que combina datos cuantitativos y cualitativos (Hernández-Sampieri y Mendoza Torres, '
@@ -221,6 +263,9 @@ REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Arti
  'Economic Research. https://doi.org/10.3386/w31161',
  'Capgemini, Sogeti, y OpenText. (2023). *World Quality Report 2023-24* (15.ª ed.). '
  'https://www.capgemini.com/insights/research-library/world-quality-report-2023-24/',
+ 'Concepción Cuevas, M. J. (2024). *Análisis del efecto de la innovación en los cambios operativos de las empresas de Tecnología '
+ 'de Información y Comunicación (TIC) internacionales postpandemia, período 2022-2024* [Tesis de maestría no publicada]. '
+ 'Universidad Autónoma de Santo Domingo.',
  'Eloundou, T., Manning, S., Mishkin, P., y Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. *Science, '
  '384*(6702), 1306–1308. https://doi.org/10.1126/science.adj0998',
  'Fan, A., Gokkaya, B., Harman, M., Lyubarskiy, M., Sengupta, S., Yoo, S., y Zhang, J. M. (2023). Large language models for '
@@ -262,6 +307,8 @@ REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Arti
  'project management* (7.ª ed.).',
  'Schäfer, M., Nadi, S., Eghbali, A., y Tip, F. (2024). An empirical evaluation of using large language models for automated '
  'unit test generation. *IEEE Transactions on Software Engineering, 50*(1), 85–105. https://doi.org/10.1109/TSE.2023.3334955',
+ 'Schwaber, K., y Sutherland, J. (2020). *The Scrum guide: The definitive guide to Scrum: The rules of the game*. '
+ 'https://scrumguides.org/scrum-guide.html',
  'Stack Overflow. (2024). *2024 Developer Survey*. https://survey.stackoverflow.co/2024/',
  'U.S. Bureau of Labor Statistics. (s.f.). Software developers, quality assurance analysts, and testers. En *Occupational '
  'outlook handbook*. Recuperado el 28 de noviembre de 2026, de '

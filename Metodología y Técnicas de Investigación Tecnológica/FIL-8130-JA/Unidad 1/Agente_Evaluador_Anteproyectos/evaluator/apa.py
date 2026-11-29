@@ -325,7 +325,11 @@ def check_format(doc: Document, sections: dict[str, Section], lang: str) -> tupl
     used = ", ".join(sorted({f"{f or '?'} {s or ''}".strip() for f, s in fonts})[:3])
     check(ok_font >= 0.8, "font", "warning", found=used)
     check(share(lambda p: p.line_spacing is not None and p.line_spacing >= 1.95) >= 0.8, "line_spacing", "warning")
-    check(share(lambda p: p.first_indent_cm is not None and 1.1 <= p.first_indent_cm <= 1.4) >= 0.6, "paragraph_indent", "suggestion")
+    # APA 7 indents body paragraphs only: lists, centered lines (cover, titles) and the abstract go without an indent.
+    abstract = set(sections["summary"].paragraphs) if sections.get("summary") else set()
+    indented = [p for p in body if "list" not in p.style.lower() and p.alignment != "center" and p.number not in abstract]
+    check(not indented or sum(1 for p in indented if p.first_indent_cm is not None and 1.1 <= p.first_indent_cm <= 1.4)
+          / len(indented) >= 0.6, "paragraph_indent", "suggestion")
     m = doc.format.margins_cm
     check(all(v is not None and abs(v - 2.54) <= 0.15 for v in m.values()), "margins", "warning",
           detail=", ".join(f"{k} {v} cm" for k, v in m.items()))
