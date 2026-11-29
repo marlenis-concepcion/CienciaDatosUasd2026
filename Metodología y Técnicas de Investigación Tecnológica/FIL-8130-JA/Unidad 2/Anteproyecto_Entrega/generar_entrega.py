@@ -6,7 +6,7 @@ Requiere python-docx, pymupdf y LibreOffice (soffice).
 Toma el contenido de contenido.py (el tema 1, con alcance global) y lo ordena así: portada, índice,
 resumen, tema, I. Planteamiento del problema, II. Formulación del problema, III. Objetivos,
 IV. Contexto e importancia, V. Alcances y límites, VI. Operacionalización de las variables y referencias.
-El marco teórico, la metodología, el esquema temático, el cronograma y el presupuesto son de los avances siguientes.
+Llega hasta VIII. Hipótesis, como pidió el Prof. Amado; los capítulos IX a XII y XIV aparecen con la nota «En proceso».
 
 El índice se calcula: se genera el PDF, se buscan las páginas de cada título y se genera de nuevo con esos números.
 """
@@ -96,8 +96,7 @@ ALCANCES = [
 ]
 
 OPERACIONALIZACION = [
-    ("p", "Las variables se derivan de la hipótesis de trabajo:"),
-    HIPOTESIS,
+    ("p", "Las variables se derivan de la hipótesis de trabajo, que se presenta en la sección VIII."),
     ("p", "La Tabla 2 define cada variable y muestra sus indicadores y el instrumento con que se medirán."),
     ("leyenda", "Operacionalización de las variables"),
     ("tabla4", [
@@ -151,8 +150,10 @@ INTRODUCCION = [
           "orígenes y su descripción; la sección II formula las interrogantes a responder; la sección III presenta el "
           "objetivo general y los específicos; la sección IV expone el contexto y la importancia de la investigación; la "
           "sección V define sus alcances y límites, y la sección VI operacionaliza las variables a partir de la hipótesis de "
-          "trabajo. Al final se presentan las referencias. El marco teórico, la metodología, el esquema temático, el "
-          "cronograma y el presupuesto se desarrollarán en los avances siguientes."),
+          "trabajo; la sección VII presenta el marco teórico de referencia, con los antecedentes y el marco conceptual, y la "
+          "sección VIII, la hipótesis. La sección XIII reúne las referencias. Las secciones IX a XII y XIV están marcadas "
+          "«En proceso»: la metodología, el esquema temático, el "
+          "cronograma, el presupuesto y los anexos se desarrollarán en los avances siguientes."),
 ]
 
 SECCIONES = [
@@ -163,7 +164,12 @@ SECCIONES = [
     ("IV. Contexto e importancia de la investigación", 1, bloques_de("Justificación")),
     ("V. Alcances y límites", 1, ALCANCES),
     ("VI. Operacionalización de las variables", 1, OPERACIONALIZACION),
+    ("VII. Marco teórico de referencia", 1, tema1.MARCO_TEORICO),
+    ("VIII. Hipótesis", 1, tema1.HIPOTESIS_SECCION),
+    *((capitulo, 1, [("en_proceso", contenido)]) for capitulo, contenido in tema1.EN_PROCESO.items() if "Anexos" not in capitulo),
 ]
+REFERENCIAS = "XIII. Referencias"     # «Bibliografía preliminar» en el modelo; APA 7 la titula «Referencias»
+ANEXOS = "XIV. Anexos"
 
 
 def centrado(d, texto, tam=12, negrita=False, antes=0, despues=0, fuente="Arial"):
@@ -282,7 +288,7 @@ def indice(d, paginas: dict):
     for texto, nivel in entradas():
         p = d.add_paragraph()
         p.paragraph_format.left_indent = Cm(0 if nivel == 1 else 1.0)
-        p.paragraph_format.line_spacing = 1.5          # el índice cabe en una página
+        p.paragraph_format.line_spacing = 1.15         # el índice cabe en una página
         p.paragraph_format.tab_stops.add_tab_stop(Cm(16.5), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
         n = paginas.get(texto)
         visible = numero_visible(n, paginas["Introducción"]) if n else ""
@@ -293,10 +299,12 @@ def indice(d, paginas: dict):
 def entradas():
     yield "Resumen", 1
     yield "Abstract", 1
+    yield "Tema", 1
     for texto, nivel, bloques in SECCIONES:
         yield texto, nivel
         yield from ((v, 2) for tipo, v in bloques if tipo == "h2")
-    yield "Referencias", 1
+    yield REFERENCIAS, 1
+    yield ANEXOS, 1
 
 
 def leyenda(d, numero: int, texto: str):
@@ -343,6 +351,16 @@ def bloques(d, lista, tablas: list):
             leyenda(d, len(tablas), valor)
         elif tipo == "h2":
             titulo(d, valor, 2)
+        elif tipo == "h3":                              # APA 7, nivel 3: negrita cursiva, alineado a la izquierda
+            p = d.add_paragraph()
+            p.paragraph_format.keep_with_next = True
+            r = p.add_run(valor)
+            r.bold = r.italic = True
+        elif tipo == "en_proceso":
+            p = d.add_paragraph()
+            p.paragraph_format.first_line_indent = Cm(1.27)
+            p.add_run("En proceso. ").bold = True
+            p.add_run(f"Esta sección se desarrollará en el próximo avance e incluirá {valor}.")
         elif tipo == "p":
             p = d.add_paragraph()
             p.paragraph_format.first_line_indent = Cm(1.27)
@@ -363,7 +381,6 @@ def pagina_del_tema(d):
         d.add_paragraph()
     titulo(d, "Tema", 1)
     d.add_paragraph(tema1.TITULO).alignment = WD_ALIGN_PARAGRAPH.CENTER
-    salto(d)
 
 
 def resumen(d, encabezado, texto, etiqueta, palabras):
@@ -380,12 +397,13 @@ def construir(paginas: dict):
     d = documento_base()
     cp = d.core_properties
     cp.author, cp.last_modified_by, cp.title = AUTORA, "", tema1.TITULO
-    portada(d)
-    pagina_del_tema(d)
+    portada(d)                    # orden del modelo de Amado: portada, resumen, tema y los capítulos
     indice(d, paginas)
     resumen(d, "Resumen", RESUMEN, "Palabras clave: ", PALABRAS_CLAVE)
     salto(d)
     resumen(d, "Abstract", ABSTRACT, "Keywords: ", KEYWORDS)
+    salto(d)
+    pagina_del_tema(d)
     tablas = []
     for texto, nivel, lista in SECCIONES:
         if texto == "Introducción":
@@ -395,11 +413,14 @@ def construir(paginas: dict):
         titulo(d, texto, nivel)
         bloques(d, lista, tablas)
     salto(d)
-    titulo(d, "Referencias", 1)
+    titulo(d, REFERENCIAS, 1)
     for ref in tema1.REFERENCIAS:
         p = d.add_paragraph()
         p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1.27), Cm(-1.27)
         cursiva(p, ref)
+    salto(d)
+    titulo(d, ANEXOS, 1)
+    bloques(d, [("en_proceso", tema1.EN_PROCESO[ANEXOS])], tablas)
     for i, seccion in enumerate(d.sections):      # solo la primera página de la portada va sin número
         seccion.different_first_page_header_footer = i == 0
     d.save(str(SALIDA))
@@ -414,7 +435,7 @@ def buscar_paginas(pdf: Path) -> dict:
 
     with pymupdf.open(pdf) as doc:
         textos = [" ".join(pg.get_text().split()) for pg in doc]
-    paginas, desde = {}, 3                     # portada, tema e índice no cuentan
+    paginas, desde = {}, 2                     # la portada y el índice no cuentan
     for texto, _ in entradas():
         for n in range(desde, len(textos)):
             if " ".join(texto.split()) in textos[n]:

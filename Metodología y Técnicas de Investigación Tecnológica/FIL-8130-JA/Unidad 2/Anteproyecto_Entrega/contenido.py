@@ -248,6 +248,119 @@ CUERPO = [('h1', 'Planteamiento del problema'),
     'Board, 2023)',
     'Definiciones de aseguramiento de la calidad, control de la calidad y pruebas. Marco conceptual de los roles.']])]
 
+MARCO_TEORICO = [
+ ('h2', 'Antecedentes'),
+ ('p',
+  'Los antecedentes de esta investigación se agrupan en tres líneas: la inteligencia artificial aplicada a las pruebas de '
+  'software, el efecto de la inteligencia artificial en el empleo y en los roles, y la transformación de las empresas de '
+  'tecnología después de la pandemia.'),
+ ('h3', 'La inteligencia artificial en las pruebas de software'),
+ ('p',
+  'Antes de los modelos de lenguaje, Garousi y Mäntylä (2016) revisaron la literatura académica y la literatura gris sobre '
+  'cuándo y qué automatizar en las pruebas, y concluyeron que la decisión depende de factores del sistema bajo prueba, de las '
+  'propias pruebas, de las herramientas y de las personas y la organización. Con la llegada de los grandes modelos de '
+  'lenguaje, Fan et al. (2023) y Hou et al. (2024) revisaron su uso en la ingeniería de software y señalaron las pruebas como '
+  'una de sus áreas de aplicación más activas, junto con problemas abiertos como las respuestas incorrectas. Wang et al. '
+  '(2024) se centraron en las pruebas y clasificaron los estudios según la tarea: la generación de pruebas unitarias, de '
+  'entradas y de oráculos de prueba, la depuración y la reparación de programas.'),
+ ('p',
+  'Los estudios empíricos muestran resultados prometedores, pero con límites. Schäfer et al. (2024) generaron pruebas '
+  'unitarias para paquetes de JavaScript con un modelo de lenguaje y obtuvieron una cobertura competitiva con la de las '
+  'herramientas tradicionales; Lemieux et al. (2023) usaron un modelo de lenguaje para que una herramienta de generación de '
+  'pruebas saliera de las mesetas de cobertura, y Alshahwan et al. (2024) aplicaron en Meta una herramienta que mejora pruebas '
+  'existentes con modelos de lenguaje, descarta las que no compilan o no aumentan la cobertura y deja la decisión final a los '
+  'ingenieros. En los tres casos la revisión humana sigue siendo necesaria.'),
+ ('h3', 'La inteligencia artificial, el empleo y los roles'),
+ ('p',
+  'Acemoglu y Restrepo (2019) explicaron la automatización como un proceso que desplaza unas tareas y crea otras, lo que '
+  'cambia el contenido de cada puesto. Con datos de vacantes en línea, Acemoglu et al. (2022) observaron que las empresas '
+  'expuestas a la inteligencia artificial cambian las habilidades que piden, y Eloundou et al. (2024) estimaron que una parte '
+  'importante de las tareas de las ocupaciones de información y programación está expuesta a los modelos de lenguaje. '
+  'Brynjolfsson et al. (2023) midieron en un centro de atención al cliente que un asistente de inteligencia artificial '
+  'generativa aumentó la productividad, sobre todo la de los trabajadores con menos experiencia, mientras que Brynjolfsson et '
+  'al. (2025) y Hosseini Maasoum y Lichtinger (2025) encontraron que la contratación de jóvenes y de personal junior se '
+  'reduce en las ocupaciones y las empresas más expuestas.'),
+ ('h3', 'La transformación de las empresas de tecnología después de la pandemia'),
+ ('p',
+  'El antecedente más cercano es la tesis de maestría de Concepción Cuevas (2024), que analizó, mediante una encuesta a '
+  'profesionales de empresas TIC internacionales, el efecto de la innovación en sus cambios operativos en la pospandemia '
+  '(2022-2024). Encontró que el trabajo híbrido y remoto y la automatización de procesos fueron las principales estrategias '
+  'de innovación, que la inteligencia artificial, el aprendizaje automático y la nube ganaban terreno para optimizar los '
+  'procesos, y que la fuerza laboral necesita nuevas competencias digitales. Esta investigación parte de esos hallazgos y se '
+  'concentra en los puestos de QA.'),
+ ('h2', 'Marco conceptual'),
+ ('p',
+  '*Aseguramiento de la calidad (QA).* Parte de la gestión de la calidad orientada a proporcionar confianza en que se '
+  'cumplirán los requisitos de la calidad (International Organization for Standardization, 2015). En el software abarca los '
+  'procesos de todo el ciclo de desarrollo, no solo las pruebas (International Software Testing Qualifications Board, 2023).'),
+ ('p',
+  '*Control de la calidad (QC).* Parte de la gestión de la calidad orientada al cumplimiento de los requisitos de la calidad '
+  '(International Organization for Standardization, 2015). En el software se realiza sobre todo mediante pruebas que '
+  'verifican el producto.'),
+ ('p',
+  '*Ciclo de vida del desarrollo de software (SDLC).* Conjunto de procesos por los que pasa un sistema de software desde su '
+  'concepción hasta su retiro, como los requisitos, el diseño, la construcción, las pruebas, el despliegue y el '
+  'mantenimiento (International Organization for Standardization, 2017).'),
+ ('p',
+  '*Ciclo de vida de las pruebas de software (STLC).* Proceso de pruebas con fases propias: la planificación, el análisis y '
+  'el diseño, la implementación y la ejecución, la evaluación de los resultados y el cierre (International Organization for '
+  'Standardization, 2022; International Software Testing Qualifications Board, 2023).'),
+ ('p',
+  '*Automatización de pruebas.* Uso de herramientas de software para ejecutar pruebas, comparar los resultados obtenidos con '
+  'los esperados e informar de ellos con menos intervención manual (International Software Testing Qualifications Board, '
+  '2023).'),
+ ('p',
+  '*Inteligencia artificial generativa y modelos de lenguaje.* Sistemas entrenados con grandes volúmenes de texto y de código '
+  'que generan contenido nuevo a partir de instrucciones; en la ingeniería de software producen código, pruebas y '
+  'documentación (Fan et al., 2023; Hou et al., 2024).'),
+ ('p',
+  '*Scrum.* Marco de trabajo ágil en el que un equipo entrega valor en ciclos cortos llamados sprints, con tres '
+  'responsabilidades: el dueño del producto, el Scrum Master y los desarrolladores (Schwaber y Sutherland, 2020).'),
+ ('p',
+  '*DevOps.* Conjunto de prácticas técnicas, de gestión y culturales que unen el desarrollo y las operaciones para entregar '
+  'software con frecuencia y de forma confiable, mediante la integración y la entrega continuas (Forsgren et al., 2018).'),
+ ('p',
+  '*Ingeniero de desarrollo en pruebas (SDET).* Profesional que combina la programación y las pruebas: diseña y construye '
+  'pruebas automatizadas y herramientas para probar (Page et al., 2008; Whittaker et al., 2012).'),
+ ('p',
+  '*Análisis de negocios.* Práctica de habilitar el cambio en una organización definiendo sus necesidades y recomendando '
+  'soluciones que aporten valor (International Institute of Business Analysis, 2015).'),
+ ('p',
+  '*Gestión de proyectos.* Aplicación de conocimientos, habilidades, herramientas y técnicas a las actividades de un proyecto '
+  'para cumplir sus requisitos (Project Management Institute, 2021).'),
+ ('p',
+  '*Fusión de roles.* En este estudio, asignación a un mismo puesto de las tareas de dos o más roles que antes estaban '
+  'separados, como QA y automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos. Se interpreta como '
+  'una reorganización de tareas en el sentido de Acemoglu y Restrepo (2019).'),
+]
+
+HIPOTESIS_SECCION = [
+ ('p',
+  'Como el estudio tiene un componente correlacional, se plantea una hipótesis de trabajo sobre la relación entre la adopción '
+  'de la inteligencia artificial y la transformación de los roles de QA, y su hipótesis nula (Hernández-Sampieri y Mendoza '
+  'Torres, 2018).'),
+ ('p',
+  'H1: En las empresas de software, un mayor nivel de adopción de inteligencia artificial en la automatización de pruebas se '
+  'asocia con la fusión del rol de QA con otros roles (automatización, desarrollo, DevOps, análisis de negocios o gestión de '
+  'proyectos), y con un aumento de la carga de trabajo y de las competencias exigidas a cada profesional.'),
+ ('p',
+  'H0: En las empresas de software, el nivel de adopción de inteligencia artificial en la automatización de pruebas no se '
+  'asocia con la fusión del rol de QA con otros roles ni con cambios en la carga de trabajo y en las competencias exigidas a '
+  'cada profesional.'),
+ ('p', 'Las variables de la hipótesis se operacionalizan en la sección VI (Tabla 2).'),
+]
+
+# Capítulos del modelo que se desarrollarán en los avances siguientes.
+EN_PROCESO = {
+ 'IX. Metodología y técnicas de investigación':
+  'el enfoque, el alcance y el diseño de la investigación; la población y la muestra; las técnicas e instrumentos (revisión '
+  'sistemática de la literatura, encuesta y entrevistas); el plan de análisis de los datos y las consideraciones éticas',
+ 'X. Esquema temático (índice tentativo)': 'el índice tentativo de la tesis, organizado en capítulos a partir de los objetivos',
+ 'XI. Cronograma': 'las actividades de cada etapa de la investigación y su duración',
+ 'XII. Presupuesto': 'los recursos humanos, técnicos y materiales, sus costos y la fuente de financiamiento',
+ 'XIV. Anexos': 'el cuestionario de la encuesta, la guía de entrevista y los demás instrumentos',
+}
+
 REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Artificial intelligence and jobs: Evidence from online vacancies. '
  '*Journal of Labor Economics, 40*(S1), S293–S340. https://doi.org/10.1086/718327',
  'Acemoglu, D., y Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. *Journal of '
@@ -286,6 +399,8 @@ REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Arti
  'ed.).',
  'International Organization for Standardization. (2015). *Quality management systems — Fundamentals and vocabulary* (ISO '
  '9000:2015).',
+ 'International Organization for Standardization. (2017). *Systems and software engineering — Software life cycle processes* '
+ '(ISO/IEC/IEEE 12207:2017).',
  'International Organization for Standardization. (2022). *Software and systems engineering — Software testing — Part 1: General '
  'concepts* (ISO/IEC/IEEE 29119-1:2022).',
  'International Software Testing Qualifications Board. (2023). *Certified Tester Foundation Level syllabus* (versión 4.0). '
