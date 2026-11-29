@@ -161,10 +161,26 @@ with tab_guide:          # one short page per topic, like a carousel: no long sc
     for page, box in zip(pages, st.tabs(labels)):
         box.markdown(page)
 
+def start_over() -> None:
+    """Forget the evaluation and the references, and empty the file boxes (a new key gives a new, empty uploader)."""
+    for key in ("eval", "eval_key", "bib"):
+        st.session_state.pop(key, None)
+    st.session_state["round"] = st.session_state.get("round", 0) + 1
+
+
+def clear_references() -> None:
+    st.session_state.pop("bib", None)
+    st.session_state["zotero_round"] = st.session_state.get("zotero_round", 0) + 1
+
+
 with tab_eval:
-    uploaded = st.file_uploader(t("app.upload", L), type=["docx", "pdf", "txt", "md"])
+    uploaded = st.file_uploader(t("app.upload", L), type=["docx", "pdf", "txt", "md"], key=f"proposal_{st.session_state.get('round', 0)}")
     result = evaluation(uploaded, rubric_file, use_ai, L) if uploaded else None
     if result:
+        new, again, _ = st.columns([1, 1, 2])
+        new.button(t("app.new", L), icon="🧹", on_click=start_over, help=t("app.new_help", L), width="stretch")
+        again.button(t("app.again", L), icon="🔄", on_click=lambda: st.session_state.pop("eval_key", None),
+                     help=t("app.again_help", L), width="stretch")
         show_evaluation(*result, uploaded.name, L)
     elif not uploaded:
         st.info(t("app.start", L))
@@ -182,10 +198,12 @@ with tab_refs:
         elif not result:
             st.info(t("bib.need_proposal", L))
     with right:
-        zotero = st.file_uploader(t("bib.zotero", L), type=["json"], key="zotero")
+        zotero = st.file_uploader(t("bib.zotero", L), type=["json"], key=f"zotero_{st.session_state.get('zotero_round', 0)}")
         if zotero:
             try:
                 st.session_state["bib"] = bibliography.from_zotero(zotero.getvalue(), L)
             except (json.JSONDecodeError, TypeError, AttributeError) as e:
                 st.error(t("bib.zotero_bad", L, e=e))
+    if st.session_state.get("bib"):
+        st.button(t("bib.clear", L), icon="🧹", on_click=clear_references)
     show_references(st.session_state.get("bib"), L, Path(uploaded.name).stem if uploaded else "zotero")

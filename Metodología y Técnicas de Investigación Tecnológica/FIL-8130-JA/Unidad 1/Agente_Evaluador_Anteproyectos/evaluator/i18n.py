@@ -263,6 +263,7 @@ TEXTS = {
 2. In the **🔍 Evaluate** tab, upload the proposal. A **.docx** file gives the full review; a PDF does not show the format, so those checks are skipped.
 3. Read the results: score, APA 7 score, errors, warnings and suggestions. **P12** means paragraph 12 of your document.
 4. Download the report in **Word**, **HTML** or **JSON** with the buttons.
+5. **🧹 New evaluation** clears everything to start with another proposal; **🔄 Evaluate again** repeats the review of the same file (for example, after turning on the AI).
 
 **What the colors mean.** An **error** breaks an APA or outline rule and should be fixed. A **warning** is a likely problem worth checking. A **suggestion** is a recommended improvement.
 
@@ -290,6 +291,7 @@ TEXTS = {
 2. En la pestaña **🔍 Evaluar**, suba el anteproyecto. Un archivo **.docx** permite la revisión completa; un PDF no muestra el formato, así que esas comprobaciones se omiten.
 3. Lea los resultados: nota, puntaje APA 7, errores, advertencias y sugerencias. **P12** significa el párrafo 12 de su documento.
 4. Descargue el informe en **Word**, **HTML** o **JSON** con los botones.
+5. **🧹 Nueva evaluación** borra todo para empezar con otro anteproyecto; **🔄 Volver a evaluar** repite la revisión del mismo archivo (por ejemplo, después de activar la IA).
 
 **Qué significa cada tipo.** Un **error** incumple una regla de APA o del esquema y conviene corregirlo. Una **advertencia** es un problema probable que vale la pena revisar. Una **sugerencia** es una mejora recomendada.
 
@@ -336,6 +338,13 @@ TEXTS = {
     "app.name": {"en": "HIPATIA", "es": "HIPATIA"},
     "app.name_meaning": {"en": "Intelligent tool for the pre-evaluation of thesis proposals with AI and APA 7 · named after Hypatia of Alexandria, mathematician, astronomer and teacher (c. 370–415)",
                          "es": "Herramienta Inteligente de Preevaluación de Anteproyectos de Tesis con IA y APA 7 · en honor a Hipatia de Alejandría, matemática, astrónoma y maestra (c. 370–415)"},
+    "app.new": {"en": "New evaluation", "es": "Nueva evaluación"},
+    "app.new_help": {"en": "Clears the result and the uploaded file to start with another proposal.",
+                     "es": "Borra el resultado y el archivo subido para empezar con otro anteproyecto."},
+    "app.again": {"en": "Evaluate again", "es": "Volver a evaluar"},
+    "app.again_help": {"en": "Evaluates the same file again, for example after turning on the AI or changing the rubric.",
+                       "es": "Evalúa de nuevo el mismo archivo, por ejemplo después de activar la IA o cambiar la rúbrica."},
+    "bib.clear": {"en": "Clear references", "es": "Limpiar referencias"},
     "app.tab_guide": {"en": "📘 Guide", "es": "📘 Guía"},
     "app.tab_evaluate": {"en": "🔍 Evaluate", "es": "🔍 Evaluar"},
     "app.tab_summary": {"en": "Summary", "es": "Resumen"},
