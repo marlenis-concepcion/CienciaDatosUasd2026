@@ -131,6 +131,10 @@ Default: English. The **report language** (your choice) is independent of the **
 
 All the texts live in [`evaluator/i18n.py`](evaluator/i18n.py); adding a language is adding its translations there.
 
+## Institutional look
+
+The web app uses the UASD crest and the university's blue (`#203090`, taken from the crest), with a header for the Vice-Rectorate for Research and Graduate Studies. The theme is in [`.streamlit/config.toml`](.streamlit/config.toml) and the logos in [`assets/`](assets/README.md). To show the Vice-Rectorate's logo next to the crest, save it as `assets/vrip_logo.png`. The app states that it is a student project, not an official UASD service.
+
 ## What it checks in APA 7
 
 | Area | Rules |

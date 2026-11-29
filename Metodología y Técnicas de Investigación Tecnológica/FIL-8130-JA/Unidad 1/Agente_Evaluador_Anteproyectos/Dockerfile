@@ -6,5 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY evaluator/ evaluator/
 COPY examples/ examples/
 COPY app.py .
+COPY assets/ assets/
+COPY .streamlit/ .streamlit/
 EXPOSE ####
 CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=####", "--browser.gatherUsageStats=false"]

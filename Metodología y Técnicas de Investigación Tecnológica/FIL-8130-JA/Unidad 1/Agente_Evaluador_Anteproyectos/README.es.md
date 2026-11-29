@@ -130,6 +130,10 @@ Por defecto: inglés. El **idioma del informe** (lo elige usted) es independient
 
 Todos los textos están en [`evaluator/i18n.py`](evaluator/i18n.py); para agregar un idioma basta con añadir sus traducciones ahí.
 
+## Aspecto institucional
+
+La aplicación web usa el escudo de la UASD y el azul de la universidad (`#203090`, tomado del escudo), con un encabezado de la Vicerrectoría de Investigación y Posgrado. El tema está en [`.streamlit/config.toml`](.streamlit/config.toml) y los logos en [`assets/`](assets/README.md). Para mostrar el logo de la Vicerrectoría junto al escudo, guárdelo como `assets/vrip_logo.png`. La aplicación indica que es un proyecto estudiantil y no un servicio oficial de la UASD.
+
 ## Qué revisa de APA 7
 
 | Área | Reglas |

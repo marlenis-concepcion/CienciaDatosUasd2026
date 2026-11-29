@@ -1,0 +1,14 @@
+# Institutional look: UASD blue taken from the university crest.
+[theme]
+base = "light"
+primaryColor = "#203090"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF1FA"
+textColor = "#14214F"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"   # hides the «Deploy» button

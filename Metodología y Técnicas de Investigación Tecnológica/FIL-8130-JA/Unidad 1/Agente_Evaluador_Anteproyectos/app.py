@@ -2,8 +2,10 @@
 
     streamlit run app.py
 """
+import base64
 import json
 import tempfile
+from html import escape
 from pathlib import Path
 
 import streamlit as st
@@ -13,7 +15,40 @@ from evaluator import agent, ai, report
 from evaluator.i18n import LANGUAGES, default_language, t
 from evaluator.models import load_rubric, validate_rubric
 
-st.set_page_config(page_title="Proposal evaluator · APA 7", page_icon="📑", layout="wide")
+ASSETS = Path(__file__).resolve().parent / "assets"
+UASD_LOGO = ASSETS / "uasd_logo.png"
+VRIP_LOGO = ASSETS / "vrip_logo.png"        # optional: add the file to show it next to the crest
+
+st.set_page_config(page_title="Proposal evaluator · APA 7", page_icon=str(UASD_LOGO) if UASD_LOGO.exists() else "📑",
+                   layout="wide")
+
+
+def _img(path: Path, height: int) -> str:
+    data = base64.b64encode(path.read_bytes()).decode()
+    return f'<img src="data:image/png;base64,{data}" style="height:{height}px;width:auto" alt="">'
+
+
+def institutional_header(lang: str) -> None:
+    """Blue band with the UASD crest (and the VRIP logo, if present) and the institutional names."""
+    logos = "".join(_img(p, 76) for p in (UASD_LOGO, VRIP_LOGO) if p.exists())
+    st.markdown(f"""
+<style>
+.uasd-band{{display:flex;align-items:center;gap:20px;background:linear-gradient(90deg,#14214F 0%,#203090 70%,#2C44B8 100%);
+  color:#fff;border-radius:12px;padding:16px 22px;margin:0 0 18px}}
+.uasd-band .logos{{display:flex;gap:14px;background:#fff;border-radius:10px;padding:6px 10px}}
+.uasd-band .u{{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin:0}}
+.uasd-band .v{{font-size:22px;font-weight:700;margin:2px 0}}
+.uasd-band .p{{font-size:14px;opacity:.9;margin:0}}
+@media (max-width:640px){{.uasd-band{{flex-direction:column;text-align:center}}}}
+</style>
+<div class="uasd-band"><div class="logos">{logos}</div><div>
+<p class="u">{escape(t("app.university", lang))}</p>
+<p class="v">{escape(t("app.vrip", lang))}</p>
+<p class="p">{escape(t("app.program", lang))}</p></div></div>""", unsafe_allow_html=True)
+
+
+if UASD_LOGO.exists():
+    st.logo(str(UASD_LOGO), size="large")
 
 with st.sidebar:
     codes = list(LANGUAGES)
@@ -24,7 +59,10 @@ with st.sidebar:
         st.warning(t("app.no_key", L))
     rubric_file = st.file_uploader(t("app.rubric", L), type=["json"], help=t("app.rubric_help", L))
     st.markdown(t("app.checks", L))
+    st.divider()
+    st.caption(t("app.disclaimer", L))
 
+institutional_header(L)
 st.title(t("app.title", L))
 st.caption(t("app.caption", L))
 uploaded = st.file_uploader(t("app.upload", L), type=["docx", "pdf", "txt", "md"])
