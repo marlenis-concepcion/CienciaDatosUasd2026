@@ -11,10 +11,12 @@ Sigue el modelo de anteproyecto del Mtro. Amado con todos sus capítulos: portad
 
 | Archivo | Contenido |
 |---|---|
-| [Anteproyecto_Tesis_Marlenis_Concepcion.pdf](Anteproyecto_Tesis_Marlenis_Concepcion.pdf) | Documento para enviar |
+| [Avance2_Anteproyecto_Marlenis_Concepcion.pdf](Avance2_Anteproyecto_Marlenis_Concepcion.pdf) | **Entregable del avance 2 en UASDVirtual:** nota de entrega con el resultado de HIPATIA y los enlaces al agente, seguida del anteproyecto |
+| [Anteproyecto_Tesis_Marlenis_Concepcion.pdf](Anteproyecto_Tesis_Marlenis_Concepcion.pdf) | Anteproyecto solo, para imprimir |
 | [Anteproyecto_Tesis_Marlenis_Concepcion.docx](Anteproyecto_Tesis_Marlenis_Concepcion.docx) | Versión en Word |
 | [contenido.py](contenido.py) | Texto del anteproyecto y referencias |
-| [generar_entrega.py](generar_entrega.py) | Genera los dos archivos |
+| [generar_entrega.py](generar_entrega.py) | Genera el anteproyecto en Word y PDF |
+| [generar_avance2.py](generar_avance2.py) | Evalúa el anteproyecto con HIPATIA y arma el entregable del avance 2 |
 
 Formato de impresión según el modelo de tesis UASD (portada con el nombre en letra gótica, página del tema, índice, resumen y *abstract*) y APA 7 (Times New Roman 12, doble espacio, márgenes de 2.54 cm; portada sin número, páginas preliminares en romanos y numeración arábiga desde la introducción; tablas numeradas con título en cursiva y solo líneas horizontales). El período de estudio es 2025-2027, comparado con la etapa anterior a la pandemia, la pandemia y la pospandemia, y cita la tesis de maestría de la autora (Concepción Cuevas, 2024).
 
