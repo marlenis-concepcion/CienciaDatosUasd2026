@@ -1,0 +1,266 @@
+[
+  {
+    "id": "item1",
+    "type": "journal-article",
+    "title": "When and what to automate in software testing? A multi-vocal literature review",
+    "container-title": "Information and Software Technology",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6590-7576",
+        "authenticated-orcid": false,
+        "given": "Vahid",
+        "family": "Garousi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mika V.",
+        "family": "Mäntylä",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016,
+          8
+        ]
+      ]
+    },
+    "volume": "76",
+    "page": "92-117",
+    "publisher": "Elsevier BV",
+    "DOI": "10.1016/j.infsof.2016.04.015"
+  },
+  {
+    "id": "item2",
+    "type": "proceedings-article",
+    "title": "Benefits and limitations of automated software testing: Systematic literature review and practitioner survey",
+    "container-title": "2012 7th International Workshop on Automation of Software Test (AST)",
+    "author": [
+      {
+        "family": "Rafi",
+        "given": "Dudekula Mohammad"
+      },
+      {
+        "family": "Moses",
+        "given": "Katam Reddy Kiran"
+      },
+      {
+        "family": "Petersen",
+        "given": "Kai"
+      },
+      {
+        "family": "Mäntylä",
+        "given": "Mika V."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012,
+          6
+        ]
+      ]
+    },
+    "page": "36-42",
+    "publisher": "IEEE",
+    "DOI": "10.1109/iwast.2012.6228988"
+  },
+  {
+    "id": "item3",
+    "type": "journal-article",
+    "title": "Deep learning",
+    "container-title": "Nature",
+    "author": [
+      {
+        "given": "Yann",
+        "family": "LeCun",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yoshua",
+        "family": "Bengio",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Geoffrey",
+        "family": "Hinton",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          5,
+          27
+        ]
+      ]
+    },
+    "volume": "521",
+    "issue": "7553",
+    "page": "436-444",
+    "publisher": "Springer Science and Business Media LLC",
+    "DOI": "10.1038/nature14539"
+  },
+  {
+    "id": "item4",
+    "type": "journal-article",
+    "title": "Random Forests",
+    "container-title": "Machine Learning",
+    "author": [
+      {
+        "given": "Leo",
+        "family": "Breiman",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          10
+        ]
+      ]
+    },
+    "volume": "45",
+    "issue": "1",
+    "page": "5-32",
+    "publisher": "Springer Science and Business Media LLC",
+    "DOI": "10.1023/a:1010933404324"
+  },
+  {
+    "id": "item5",
+    "type": "journal-article",
+    "title": "Dropout from Higher Education: A Theoretical Synthesis of Recent Research",
+    "container-title": "Review of Educational Research",
+    "author": [
+      {
+        "given": "Vincent",
+        "family": "Tinto",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Teachers College Columbia University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975,
+          3
+        ]
+      ]
+    },
+    "volume": "45",
+    "issue": "1",
+    "page": "89-125",
+    "publisher": "American Educational Research Association (AERA)",
+    "DOI": "10.3102/00346543045001089"
+  },
+  {
+    "id": "item6",
+    "type": "book",
+    "title": "Publication manual of the American Psychological Association (7th ed.).",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "publisher": "American Psychological Association",
+    "DOI": "10.1037/0000165-000"
+  },
+  {
+    "id": "item7",
+    "type": "book",
+    "title": "Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta",
+    "author": [
+      {
+        "family": "Hernández-Sampieri",
+        "given": "Roberto"
+      },
+      {
+        "family": "Mendoza Torres",
+        "given": "Christian Paulina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "publisher": "McGraw-Hill Interamericana"
+  },
+  {
+    "id": "item8",
+    "type": "report",
+    "title": "The future of jobs report 2025",
+    "author": [
+      {
+        "literal": "World Economic Forum"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
+  }
+]
