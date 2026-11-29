@@ -249,12 +249,61 @@ TEXTS = {
                     "es": "Maestría en Ciencia de Datos · Metodología y Técnicas de Investigación Tecnológica (FIL-8130-JA)"},
     "app.disclaimer": {"en": "Student project for the FIL-8130-JA course. It is not an official UASD service; the institutional logos only identify the course.",
                        "es": "Proyecto estudiantil de la asignatura FIL-8130-JA. No es un servicio oficial de la UASD; los logos institucionales solo identifican la asignatura."},
+    "guide.title": {"en": "📘 About this tool · read before using it", "es": "📘 Guía de uso · léala antes de empezar"},
+    "guide.body": {
+        "en": """**What it does.** It reviews a thesis proposal and returns a report with:
+- **Structure:** whether the outline's sections are present (problem statement, questions, objectives, justification, framework, methodology, timeline, references) and whether the objectives start with a measurable infinitive verb.
+- **APA 7th edition:** reference list, in-text citations and, in Word files, the format (font, spacing, margins, indents, italics, page number).
+- **AI review (optional):** Claude scores each rubric criterion from 1 to 4, quoting evidence from the document, and assesses the coherence between problem, questions, objectives and methodology.
+
+**How to use it**
+1. Choose the **language** of the report in the sidebar (English or Español).
+2. Upload the proposal. A **.docx** file gives the full review; a PDF does not show the format, so those checks are skipped.
+3. Read the results: score, APA 7 score, errors, warnings and suggestions. **P12** means paragraph 12 of your document.
+4. Download the report in **Word**, **HTML** or **JSON** with the buttons.
+
+**What the colors mean.** An **error** breaks an APA or outline rule and should be fixed. A **warning** is a likely problem worth checking. A **suggestion** is a recommended improvement.
+
+**AI evaluation and the API key.** The «AI evaluation (Claude)» switch needs an Anthropic API key. Without one, the yellow notice «No API key is configured» appears and the agent uses only the structure and APA rules; it still works. To turn on the AI review:
+1. Create a key at console.anthropic.com (each evaluation has a small usage cost).
+2. Close the app (Ctrl+C in the terminal), set the key **in the same terminal** and start it again:
+   - macOS / Linux: `export ANTHROPIC_API_KEY="your-key"`
+   - Windows PowerShell: `$env:ANTHROPIC_API_KEY="your-key"`
+3. The key is read from the environment and is never saved in the project.
+
+**Privacy.** The document stays on your computer. It is sent to the Anthropic API only when the AI review is on.
+
+**Keep in mind.** The score is formative: it helps improve the proposal before handing it in and does not replace the instructor's assessment. The automatic rules recognize the usual APA 7 forms; check any finding that looks wrong.""",
+        "es": """**Qué hace.** Revisa un anteproyecto de tesis y devuelve un informe con:
+- **Estructura:** si están las secciones del esquema (planteamiento, preguntas, objetivos, justificación, marco teórico, metodología, cronograma y referencias) y si los objetivos empiezan con un verbo en infinitivo medible.
+- **Normas APA 7.ª edición:** lista de referencias, citas en el texto y, en archivos Word, el formato (fuente, interlineado, márgenes, sangrías, cursiva y número de página).
+- **Revisión con IA (opcional):** Claude califica cada criterio de la rúbrica de 1 a 4, citando evidencia del documento, y valora la coherencia entre problema, preguntas, objetivos y metodología.
+
+**Cómo usarlo**
+1. Elija el **idioma** del informe en la barra lateral (Español o English).
+2. Suba el anteproyecto. Un archivo **.docx** permite la revisión completa; un PDF no muestra el formato, así que esas comprobaciones se omiten.
+3. Lea los resultados: nota, puntaje APA 7, errores, advertencias y sugerencias. **P12** significa el párrafo 12 de su documento.
+4. Descargue el informe en **Word**, **HTML** o **JSON** con los botones.
+
+**Qué significa cada tipo.** Un **error** incumple una regla de APA o del esquema y conviene corregirlo. Una **advertencia** es un problema probable que vale la pena revisar. Una **sugerencia** es una mejora recomendada.
+
+**Evaluación con IA y la clave de API.** El interruptor «Evaluación con IA (Claude)» necesita una clave de la API de Anthropic. Sin ella aparece el aviso amarillo «No hay una clave de API configurada» y el agente usa solo las reglas de estructura y APA; funciona igual. Para activar la revisión con IA:
+1. Cree una clave en console.anthropic.com (cada evaluación tiene un pequeño costo de uso).
+2. Cierre la aplicación (Ctrl+C en la terminal), configure la clave **en la misma terminal** y vuelva a iniciarla:
+   - macOS / Linux: `export ANTHROPIC_API_KEY="su-clave"`
+   - Windows PowerShell: `$env:ANTHROPIC_API_KEY="su-clave"`
+3. La clave se lee del entorno y nunca se guarda en el proyecto.
+
+**Privacidad.** El documento se queda en su computadora. Solo se envía a la API de Anthropic cuando la revisión con IA está activada.
+
+**Tenga en cuenta.** La nota es formativa: sirve para mejorar el anteproyecto antes de entregarlo y no sustituye la evaluación del docente. Las reglas automáticas reconocen las formas habituales de APA 7; revise cualquier hallazgo que le parezca incorrecto."""},
     "app.settings": {"en": "Settings", "es": "Configuración"},
     "app.language": {"en": "Language", "es": "Idioma"},
     "app.use_ai": {"en": "AI evaluation (Claude)", "es": "Evaluación con IA (Claude)"},
     "app.use_ai_help": {"en": "Requires the ANTHROPIC_API_KEY environment variable. Without AI only the structure and APA rules run.",
                         "es": "Requiere la variable de entorno ANTHROPIC_API_KEY. Sin IA se aplican solo las reglas de estructura y APA."},
-    "app.no_key": {"en": "No API key is configured: the evaluation will use rules only.", "es": "No hay una clave de API configurada: se evaluará solo con reglas."},
+    "app.no_key": {"en": "No API key is configured: the evaluation will use rules only. See «About this tool» to turn on the AI review.",
+                   "es": "No hay una clave de API configurada: se evaluará solo con reglas. Vea la «Guía de uso» para activar la IA."},
     "app.rubric": {"en": "Custom rubric (JSON, optional)", "es": "Rúbrica personalizada (JSON, opcional)"},
     "app.rubric_help": {"en": "Same format as evaluator/rubric.json. Weights must add up to 100.", "es": "Use el formato de evaluator/rubric.json. Los pesos deben sumar 100."},
     "app.checks": {"en": "**APA 7 checks**\n- Author-date order, DOI, «et al.», initials, italics, alphabetical order\n- Every citation has a reference and every reference is cited\n- Quotations with page numbers; block quotes from 40 words\n- In Word: font, spacing, margins, indents and page number",

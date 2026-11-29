@@ -65,7 +65,11 @@ with st.sidebar:
 institutional_header(L)
 st.title(t("app.title", L))
 st.caption(t("app.caption", L))
+guide = st.expander(t("guide.title", L), expanded="guide_seen" not in st.session_state)
+guide.markdown(t("guide.body", L))
 uploaded = st.file_uploader(t("app.upload", L), type=["docx", "pdf", "txt", "md"])
+if uploaded:
+    st.session_state["guide_seen"] = True     # once a file is uploaded, the guide starts closed
 
 if not uploaded:
     st.info(t("app.start", L))
