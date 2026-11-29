@@ -1,0 +1,588 @@
+[
+  {
+    "id": "qa1",
+    "type": "journal-article",
+    "title": "Software Testing With Large Language Models: Survey, Landscape, and Vision",
+    "container-title": "IEEE Transactions on Software Engineering",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-9941-6713",
+        "authenticated-orcid": false,
+        "given": "Junjie",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "State Key Laboratory of Intelligent Game, Institute of Software Chinese Academy of Sciences, University of Chinese Academy of Sciences, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1026-9516",
+        "authenticated-orcid": false,
+        "given": "Yuchao",
+        "family": "Huang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "State Key Laboratory of Intelligent Game, Institute of Software Chinese Academy of Sciences, University of Chinese Academy of Sciences, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2011-9618",
+        "authenticated-orcid": false,
+        "given": "Chunyang",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Technical University of Munich, Munich, Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9709-8275",
+        "authenticated-orcid": false,
+        "given": "Zhe",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "State Key Laboratory of Intelligent Game, Institute of Software Chinese Academy of Sciences, University of Chinese Academy of Sciences, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0531-5717",
+        "authenticated-orcid": false,
+        "given": "Song",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "York University, Toronto, ON, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2618-5694",
+        "authenticated-orcid": false,
+        "given": "Qing",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "State Key Laboratory of Intelligent Game, Institute of Software Chinese Academy of Sciences, University of Chinese Academy of Sciences, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          4
+        ]
+      ]
+    },
+    "volume": "50",
+    "issue": "4",
+    "page": "911-936",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "DOI": "10.1109/tse.2024.3368208"
+  },
+  {
+    "id": "qa2",
+    "type": "journal-article",
+    "title": "Large Language Models for Software Engineering: A Systematic Literature Review",
+    "container-title": "ACM Transactions on Software Engineering and Methodology",
+    "author": [
+      {
+        "given": "Xinyi",
+        "family": "Hou",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yanjie",
+        "family": "Zhao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yue",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Monash University, Melbourne, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Zhou",
+        "family": "Yang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Singapore Management University, Singapore"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kailong",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Li",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Beihang University, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xiapu",
+        "family": "Luo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "The Hong Kong Polytechnic University, Hong Kong, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "David",
+        "family": "Lo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Singapore Management University, Singapore"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "John",
+        "family": "Grundy",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Monash University, Melbourne, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Haoyu",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          30
+        ]
+      ]
+    },
+    "volume": "33",
+    "issue": "8",
+    "page": "1-79",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "DOI": "10.1145/3695988"
+  },
+  {
+    "id": "qa3",
+    "type": "proceedings-article",
+    "title": "Large Language Models for Software Engineering: Survey and Open Problems",
+    "container-title": "2023 IEEE/ACM International Conference on Software Engineering: Future of Software Engineering (ICSE-FoSE)",
+    "author": [
+      {
+        "given": "Angela",
+        "family": "Fan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Generative AI Team Meta Platforms Inc.,New York,NY,USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Beliz",
+        "family": "Gokkaya",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "PyTorch Team Meta Platforms Inc.,Menlo Park,CA,USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mark",
+        "family": "Harman",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Instagram Product Foundation Meta Platforms Inc.,London,UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mitya",
+        "family": "Lyubarskiy",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Developer Infrastructure Meta Platforms Inc.,London,UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shubho",
+        "family": "Sengupta",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "FAIR Meta Platforms Inc.,Menlo Park,CA,USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shin",
+        "family": "Yoo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Computing KAIST,Daejeon,Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jie M.",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "King&#x0027;s College London,Department of Informatics,London,UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          14
+        ]
+      ]
+    },
+    "page": "31-53",
+    "publisher": "IEEE",
+    "DOI": "10.1109/icse-fose59343.2023.00008"
+  },
+  {
+    "id": "qa4",
+    "type": "journal-article",
+    "title": "Worlds Apart: Industrial and Academic Focus Areas in Software Testing",
+    "container-title": "IEEE Software",
+    "author": [
+      {
+        "given": "Vahid",
+        "family": "Garousi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael",
+        "family": "Felderer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "volume": "34",
+    "issue": "5",
+    "page": "38-45",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "DOI": "10.1109/ms.2017.3641116"
+  },
+  {
+    "id": "qa5",
+    "type": "journal-article",
+    "title": "When and what to automate in software testing? A multi-vocal literature review",
+    "container-title": "Information and Software Technology",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6590-7576",
+        "authenticated-orcid": false,
+        "given": "Vahid",
+        "family": "Garousi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mika V.",
+        "family": "Mäntylä",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016,
+          8
+        ]
+      ]
+    },
+    "volume": "76",
+    "page": "92-117",
+    "publisher": "Elsevier BV",
+    "DOI": "10.1016/j.infsof.2016.04.015"
+  },
+  {
+    "id": "qa6",
+    "type": "proceedings-article",
+    "title": "Benefits and limitations of automated software testing: Systematic literature review and practitioner survey",
+    "container-title": "2012 7th International Workshop on Automation of Software Test (AST)",
+    "author": [
+      {
+        "family": "Rafi",
+        "given": "Dudekula Mohammad"
+      },
+      {
+        "family": "Moses",
+        "given": "Katam Reddy Kiran"
+      },
+      {
+        "family": "Petersen",
+        "given": "Kai"
+      },
+      {
+        "family": "Mäntylä",
+        "given": "Mika V."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012,
+          6
+        ]
+      ]
+    },
+    "page": "36-42",
+    "publisher": "IEEE",
+    "DOI": "10.1109/iwast.2012.6228988"
+  },
+  {
+    "id": "qa7",
+    "type": "report",
+    "title": "The future of jobs report 2025",
+    "author": [
+      {
+        "literal": "World Economic Forum"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
+  }
+]
