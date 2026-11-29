@@ -117,8 +117,8 @@ def extract_references(doc: Document, sections: dict[str, Section]) -> list[Refe
     refs = []
     for p in doc.paragraphs_in(s.paragraphs):
       for text in split_merged_references(p.text.strip()):
-        if len(text) < 15:
-            continue
+        if len(text) < 15 or (len(text.split()) <= 6 and not re.search(r"\d{4}|s\.\s?f\.|n\.d\.", text)):
+            continue                    # subheadings such as «Libros» or «Sitios web» inside the list
         m = REFERENCE.match(text)
         r = Reference(number=len(refs) + 1, paragraph=p.number, text=text, valid=bool(m), italics=p.has_italics)
         if m:

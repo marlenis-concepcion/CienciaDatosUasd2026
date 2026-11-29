@@ -4,3 +4,6 @@ reports/
 informes/
 __pycache__/
 .pytest_cache/
+
+# Real theses used to try HIPATIA: other people's work and personal documents, never published.
+examples/tesis_reales/

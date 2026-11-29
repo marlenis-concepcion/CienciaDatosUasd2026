@@ -252,7 +252,8 @@
       },
       "aliases": [
         "introduction",
-        "introduccion"
+        "introduccion",
+        "marco introductorio"
       ]
     },
     {
@@ -331,7 +332,10 @@
         "contexto e importancia",
         "importancia de la investigacion",
         "context and importance of the research",
-        "context and significance"
+        "context and significance",
+        "importancia",
+        "importancia y justificacion",
+        "justificacion de la investigacion"
       ]
     },
     {
@@ -350,7 +354,11 @@
         "delimitacion y limitaciones",
         "scope and limitations",
         "scope and limits",
-        "delimitations"
+        "delimitations",
+        "alcance",
+        "limitaciones",
+        "limitaciones del estudio",
+        "delimitacion del estudio"
       ]
     },
     {
@@ -366,7 +374,10 @@
         "variables",
         "operationalization of variables",
         "operationalization of the variables",
-        "variables and indicators"
+        "variables and indicators",
+        "cuadro de operacionalizacion de variables",
+        "cuadro de operacionalizacion",
+        "operacionalizacion de variables e indicadores"
       ]
     },
     {

@@ -8,6 +8,7 @@ from .models import Finding, Section, localized, normalize
 from .reader import Document
 
 NUMBERING = re.compile(r"^(?:(?:cap[ií]tulo|chapter)\s+[ivxlc\d]+[.:\-–]?\s*|[ivxlc]+[.)]\s+|\d+(?:\.\d+)*[.)]?\s+|[a-z][.)]\s+)", re.I)
+TABLE_OF_CONTENTS = re.compile(r"(?:\.\s?){4,}\s*\d*\s*$|…{2,}\s*\d*\s*$")   # «Introducción ........ 12»
 BULLET = re.compile(r"^\s*(?:[-•*·▪●–]|\d+[.)]|[a-z][.)])\s*")
 VAGUE_VERBS = {
     "es": {"conocer", "saber", "entender", "comprender", "ver", "creer", "pensar", "aprender", "estudiar", "investigar"},
@@ -42,6 +43,8 @@ def detect_sections(doc: Document, rubric: dict, lang: str) -> dict[str, Section
     current: str | None = None
     first_section = None          # number of the first outline heading: the cover page ends there
     for p in doc.paragraphs:
+        if TABLE_OF_CONTENTS.search(p.text):
+            continue                    # a line of the table of contents is not the section itself
         sid = section_of(p)
         if sid and sid != "title" and first_section is None:
             first_section = p.number

@@ -320,3 +320,11 @@ def test_amado_model_headings_are_all_recognized(tmp_path):
     r = evaluate_text(tmp_path, text, "es")
     assert [s.id for s in r.sections.values() if not s.found] == ["introduction"]
     assert "missing_section" not in rules(r)
+
+
+def test_table_of_contents_and_reference_subheadings_are_ignored(tmp_path):
+    text = ("Universidad Autónoma de Santo Domingo\n\nÍndice\n\nReferencias ........................ 45\n\n"
+            "# Planteamiento del problema\n\nTexto del problema con una cita (Tinto, 1975).\n\n"
+            "# Referencias\n\nLibros\n\nTinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.\n\nSitios web\n")
+    r = evaluate_text(tmp_path, text, "es")
+    assert [x.text[:6] for x in r.apa_result.references] == ["Tinto,"]
