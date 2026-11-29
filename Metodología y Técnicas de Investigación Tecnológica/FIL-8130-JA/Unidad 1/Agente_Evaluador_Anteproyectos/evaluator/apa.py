@@ -19,7 +19,7 @@ from .i18n import finding, t
 from .models import Finding, Section, normalize
 from .reader import Document
 
-YEAR = r"(?:\d{4}[a-z]?|s\.\s?f\.|n\.\s?d\.|en prensa|in press)"
+YEAR = r"(?:\d{4}[a-z]?(?:/\d{4}[a-z]?)?|(?:s\.\s?f\.|n\.\s?d\.)(?:-[a-z])?|en prensa|in press)"   # 1623/1995 = original/republished
 AND = r"(?:y|&|and)"
 REFERENCE = re.compile(rf"^(?P<authors>.+?)\s?\((?P<year>{YEAR})(?:,\s*[^)]+)?\)\.\s*(?P<rest>.+)$", re.I)
 SINGLE_AUTHOR = re.compile(r"[A-ZÁÉÍÓÚÑÜ][\wÁÉÍÓÚÑÜáéíóúñü'’\-]+(?:\s[A-ZÁÉÍÓÚÑÜ][\wÁÉÍÓÚÑÜáéíóúñü'’\-]+)*,\s(?:[A-ZÁÉÍÓÚÑÜ]\.(?:\s?-?[A-ZÁÉÍÓÚÑÜ]\.)*)")
@@ -202,7 +202,9 @@ def check_references(refs: list[Reference], section: Section | None, rules: dict
 # --- In-text citations ------------------------------------------------------------
 
 def _citation_surname(authors: str) -> tuple[str, bool, int]:
-    authors = re.sub(r"^(?:véase|vease|ver|see|cf\.|p\.\s?ej\.,?|e\.\s?g\.,?|como señalan?)\s+", "", authors.strip(), flags=re.I)
+    authors = re.sub(r"^(?:(?:véase|vease|ver|see|cf\.|p\.\s?ej\.|e\.\s?g\.|i\.\s?e\.|es decir|como señalan?|también|also|as cited in|citado en|en)(?=[\s,]),?\s*)+",
+                     "", authors.strip(), flags=re.I)
+    authors = re.sub(r"\s*\[[^\]]+\]", "", authors)          # «American Psychological Association [APA]»
     et_al = bool(re.search(r"\bet al\.?", authors))
     clean = re.sub(r"\s*\bet al\.?", "", authors).strip().rstrip(",")
     parts = [x for x in re.split(rf",\s|\s{AND}\s", clean) if x.strip()]
@@ -261,9 +263,13 @@ def check_citations(doc: Document, citations: list[Citation], refs: list[Referen
             index.setdefault((r.first_surname, r.year), r)
             index.setdefault((r.first_surname, r.year[:4]), r)
 
+    # Group author abbreviated after the first citation: «(American Psychological Association [APA], 2020)» → «(APA, 2020)»
+    abbreviations = {normalize(m.group(2)): normalize(re.sub(r"^.*[(;]\s*", "", m.group(1)).strip())
+                     for m in re.finditer(r"([A-ZÁÉÍÓÚÑ][^\[\]]{2,80}?)\s*\[([A-ZÁÉÍÓÚÑ][\w.&]{1,15})\]", doc.text)}
     for c in citations:
         loc = t("loc.paragraph", lang, n=c.paragraph)
-        r = index.get((c.surname, c.year)) or index.get((c.surname, c.year[:4]))
+        surname, year = abbreviations.get(c.surname, c.surname), c.year.split("/")[-1]   # 1623/1995 → reference of 1995
+        r = index.get((surname, year)) or index.get((surname, year[:4]))
         if r is None:
             out.append(finding("citations", "citation_without_reference", "error", lang, loc, c.text))
             continue

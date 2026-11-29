@@ -328,3 +328,16 @@ def test_table_of_contents_and_reference_subheadings_are_ignored(tmp_path):
             "# Referencias\n\nLibros\n\nTinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.\n\nSitios web\n")
     r = evaluate_text(tmp_path, text, "es")
     assert [x.text[:6] for x in r.apa_result.references] == ["Tinto,"]
+
+
+def test_citation_prefixes_abbreviations_and_republished_works(tmp_path):
+    text = ("# Planteamiento del problema\n\nEl manual lo explica (American Psychological Association [APA], 2020). "
+            "Luego se abrevia (APA, 2020, p. 32). Otra obra lo confirma (i.e., Owen, 2012; see also Tinto, 1975). "
+            "Un clásico (Shakespeare, 1623/1995). Dos obras sin fecha (Carlisle, n.d.-a).\n\n# Referencias\n\n"
+            "American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). https://doi.org/10.1037/0000165-000\n\n"
+            "Carlisle, M. A. (n.d.-a). Perfect pitch. Journal of Music, 24(8), 3–6.\n\n"
+            "Owen, R. (2012). Responsible innovation. Science and Public Policy, 39(6), 751–760.\n\n"
+            "Shakespeare, W. (1995). Twelfth night (Original work published 1623). Washington Square Press.\n\n"
+            "Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.\n")
+    r = evaluate_text(tmp_path, text, "es")
+    assert [c.text for c in r.apa_result.citations if c.reference is None] == []
