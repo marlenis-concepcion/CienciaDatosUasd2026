@@ -330,6 +330,22 @@ def test_table_of_contents_and_reference_subheadings_are_ignored(tmp_path):
     assert [x.text[:6] for x in r.apa_result.references] == ["Tinto,"]
 
 
+def test_table_of_contents_with_tab_leaders_is_not_a_section(tmp_path):
+    """Word draws the dots of a tab leader itself: the paragraph text is only «Title⇥page»."""
+    import docx
+
+    d = docx.Document()
+    for text in ("Universidad Autónoma de Santo Domingo", "Índice", "I. Planteamiento del problema\t5", "Referencias\t9"):
+        d.add_paragraph(text)
+    d.add_heading("I. Planteamiento del problema", 1)
+    d.add_paragraph("Texto del problema con una cita (Tinto, 1975).")
+    d.add_heading("Referencias", 1)
+    d.add_paragraph("Tinto, V. (1975). Dropout from higher education. Review of Educational Research, 45(1), 89–125.")
+    d.save(tmp_path / "toc.docx")
+    r = agent.evaluate(tmp_path / "toc.docx", load_rubric(), use_ai=False, lang="es")
+    assert r.sections["problem"].heading == "I. Planteamiento del problema"
+
+
 def test_citation_prefixes_abbreviations_and_republished_works(tmp_path):
     text = ("# Planteamiento del problema\n\nEl manual lo explica (American Psychological Association [APA], 2020). "
             "Luego se abrevia (APA, 2020, p. 32). Otra obra lo confirma (i.e., Owen, 2012; see also Tinto, 1975). "

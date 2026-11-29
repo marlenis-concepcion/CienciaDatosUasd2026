@@ -8,7 +8,7 @@ from .models import Finding, Section, localized, normalize
 from .reader import Document
 
 NUMBERING = re.compile(r"^(?:(?:cap[ií]tulo|chapter)\s+[ivxlc\d]+[.:\-–]?\s*|[ivxlc]+[.)]\s+|\d+(?:\.\d+)*[.)]?\s+|[a-z][.)]\s+)", re.I)
-TABLE_OF_CONTENTS = re.compile(r"(?:\.\s?){4,}\s*\d*\s*$|…{2,}\s*\d*\s*$")   # «Introducción ........ 12»
+TABLE_OF_CONTENTS = re.compile(r"(?:\.\s?){4,}\s*\d*\s*$|…{2,}\s*\d*\s*$|\t\s*\d+\s*$")   # «Introducción ..... 12» or «Introducción⇥12» (Word tab leader)
 BULLET = re.compile(r"^\s*(?:[-•*·▪●–]|\d+[.)]|[a-z][.)])\s*")
 VAGUE_VERBS = {
     "es": {"conocer", "saber", "entender", "comprender", "ver", "creer", "pensar", "aprender", "estudiar", "investigar"},
