@@ -63,14 +63,13 @@ You need **Python 3.10 or later** ([python.org/downloads](https://www.python.org
 | macOS | `python3 start.py` |
 | Linux | `python3 start.py` |
 
-The first run creates a `.venv` environment and installs the dependencies (a minute or two). Then it opens **http://localhost:####** in your browser. Upload the proposal (`.docx` recommended) and download the report as Word, HTML or JSON. To stop it, press **Ctrl+C** in the terminal.
+The first run creates a `.venv` environment and installs the dependencies (a minute or two). Then it opens the app in your browser. Upload the proposal (`.docx` recommended) and download the report as Word, HTML or JSON. To stop it, press **Ctrl+C** in the terminal.
 
 Useful options:
 
 ```sh
 py start.py --lang es      # interface and report in Spanish (python3 on macOS/Linux)
 py start.py --test         # install, run the tests and evaluate the examples, without opening the app
-py start.py --port ####    # use another port if #### is busy
 ```
 
 ### 3. (Optional) Turn on the AI evaluation
@@ -94,7 +93,7 @@ With [Docker Desktop](https://www.docker.com/products/docker-desktop/) open (or 
 | Windows (PowerShell) | `.\open_agent.ps1` | `.\close_agent.ps1` |
 | macOS / Linux | `./open_agent.sh` | `./close_agent.sh` |
 
-The agent opens at **http://localhost:####**. To change the default language: `AGENT_LANG=es ./open_agent.sh` (macOS/Linux) or `$env:AGENT_LANG="es"; .\open_agent.ps1` (Windows).
+The agent opens in your browser. To change the default language: `AGENT_LANG=es ./open_agent.sh` (macOS/Linux) or `$env:AGENT_LANG="es"; .\open_agent.ps1` (Windows).
 
 If Windows blocks the script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
 
@@ -116,7 +115,6 @@ Use the Python inside `.venv` (`.venv\Scripts\python` on Windows, `.venv/bin/pyt
 |---|---|
 | `python` / `py` is not recognized | Install Python 3.10+ and, on Windows, tick «Add python.exe to PATH». |
 | macOS says Python 3.9 | The system Python is old: install 3.12 from python.org and run `python3.12 start.py`. |
-| The port is busy | `start.py --port ####` |
 | «The document could not be read» | Open it in Word, «Save as» `.docx` and upload it again. |
 | PowerShell blocks `.ps1` | `powershell -ExecutionPolicy Bypass -File open_agent.ps1` |
 

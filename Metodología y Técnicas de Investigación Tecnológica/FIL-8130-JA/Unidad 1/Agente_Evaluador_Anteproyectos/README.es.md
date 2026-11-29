@@ -62,13 +62,12 @@ Necesita **Python 3.10 o posterior** ([python.org/downloads](https://www.python.
 | macOS | `python3 start.py --lang es` |
 | Linux | `python3 start.py --lang es` |
 
-La primera vez crea el entorno `.venv` e instala las dependencias (uno o dos minutos). Luego abre **http://localhost:####** en el navegador. Suba el anteproyecto (`.docx` recomendado) y descargue el informe en Word, HTML o JSON. Para detenerlo, pulse **Ctrl+C** en la terminal.
+La primera vez crea el entorno `.venv` e instala las dependencias (uno o dos minutos). Luego abre la aplicación en el navegador. Suba el anteproyecto (`.docx` recomendado) y descargue el informe en Word, HTML o JSON. Para detenerlo, pulse **Ctrl+C** en la terminal.
 
 Opciones útiles:
 
 ```sh
 py start.py --lang es --test   # instala, ejecuta las pruebas y evalúa los ejemplos, sin abrir la aplicación
-py start.py --port ####        # usa otro puerto si el #### está ocupado
 ```
 
 Sin `--lang es`, la interfaz arranca en inglés; también puede cambiar el idioma desde la aplicación.
@@ -94,7 +93,7 @@ Con [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto (o
 | Windows (PowerShell) | `$env:AGENT_LANG="es"; .\open_agent.ps1` | `.\close_agent.ps1` |
 | macOS / Linux | `AGENT_LANG=es ./open_agent.sh` | `./close_agent.sh` |
 
-El agente se abre en **http://localhost:####**. Si Windows bloquea el script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
+El agente se abre en el navegador. Si Windows bloquea el script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
 
 ### Línea de comandos
 
@@ -113,7 +112,6 @@ Use el Python de `.venv` (`.venv\Scripts\python` en Windows, `.venv/bin/python` 
 |---|---|
 | No se reconoce `python` / `py` | Instale Python 3.10+ y, en Windows, marque «Add python.exe to PATH». |
 | macOS dice Python 3.9 | El Python del sistema es antiguo: instale 3.12 desde python.org y ejecute `python3.12 start.py --lang es`. |
-| El puerto está ocupado | `start.py --port ####` |
 | «No se pudo leer el documento» | Ábralo en Word, «Guardar como» `.docx` y vuelva a subirlo. |
 | PowerShell bloquea `.ps1` | `powershell -ExecutionPolicy Bypass -File open_agent.ps1` |
 | Falla la instalación por la red | Vuelva a ejecutar la misma orden: retoma donde quedó. |
