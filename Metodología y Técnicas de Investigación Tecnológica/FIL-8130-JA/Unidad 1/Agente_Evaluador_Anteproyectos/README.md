@@ -1,13 +1,15 @@
-# Thesis proposal evaluator agent · APA 7 + AI
+# HIPATIA · Thesis proposal evaluator agent · APA 7 + AI
 
 **English** · [Español](README.es.md)
 
 **Course:** Research Methodology and Techniques (Metodología y Técnicas de Investigación Tecnológica) · FIL-8130-JA · Master's in Data Science · UASD
 **Unit 1:** Fundamental concepts of scientific research methodology
 
+**HIPATIA** stands for *Herramienta Inteligente de Preevaluación de Anteproyectos de Tesis con IA y APA 7* (Intelligent tool for the pre-evaluation of thesis proposals with AI and APA 7). It is named after Hypatia of Alexandria (c. 370–415), mathematician, astronomer and teacher at the Library of Alexandria.
+
 The agent reviews a thesis proposal and returns a report with an estimated score, a score for each rubric criterion and a list of concrete fixes. It works **in English or Spanish**: you choose the language of the interface and the report, and it recognizes proposals written in either language.
 
-It combines three reviews:
+It combines three reviews and builds the reference list on its own:
 
 1. **Structure:** checks that the outline's sections are present and reviews the objectives (infinitive, measurable verbs and how many there are), the research questions and the title.
 2. **APA 7th edition, with automatic rules:** checks the reference list, the in-text citations and, in Word documents, the format. Every finding gives the paragraph where it is and how to fix it.
@@ -15,6 +17,8 @@ It combines three reviews:
    - scores each criterion from 1 to 4, quoting a sentence from the document as evidence;
    - assesses the coherence between problem, questions, objectives and methodology;
    - flags APA issues that a rule cannot see.
+
+4. **Automatic APA 7 references, like Zotero but with nothing to type:** it looks up each work in Crossref and doi.org and writes the list in APA 7 from the official data (see [APA 7 references, automatically](#apa-7-references-automatically)).
 
 The score is formative: it helps improve the document before handing it in and does not replace the instructor's assessment.
 
@@ -101,6 +105,7 @@ python -m evaluator my_proposal.docx               # with AI if ANTHROPIC_API_KE
 python -m evaluator my_proposal.docx --no-ai       # rules only, no cost
 python -m evaluator my_proposal.docx --lang es     # report in Spanish
 python -m evaluator *.docx --out reports           # several files at once
+python -m evaluator my_proposal.docx --references  # also write the APA 7 reference list (Word)
 ```
 
 Use the Python inside `.venv` (`.venv\Scripts\python` on Windows, `.venv/bin/python` on macOS/Linux) or activate it first.
@@ -133,7 +138,40 @@ All the texts live in [`evaluator/i18n.py`](evaluator/i18n.py); adding a languag
 
 ## Institutional look
 
-The web app uses the UASD crest and the university's blue (`#203090`, taken from the crest), with a header for the Vice-Rectorate for Research and Graduate Studies. The theme is in [`.streamlit/config.toml`](.streamlit/config.toml) and the logos in [`assets/`](assets/README.md). To show the Vice-Rectorate's logo next to the crest, save it as `assets/vrip_logo.png`. The app states that it is a student project, not an official UASD service.
+The web app is organized in three tabs (📘 Guide, 🔍 Evaluate, 📚 APA 7 references), and the guide is split into short pages. The UASD header stays fixed at the top while you scroll. It uses the UASD crest and the university's blue (`#203090`, taken from the crest), with a header for the Vice-Rectorate for Research and Graduate Studies. The theme is in [`.streamlit/config.toml`](.streamlit/config.toml) and the logos in [`assets/`](assets/README.md). To show the Vice-Rectorate's logo next to the crest, save it as `assets/vrip_logo.png`. The app states that it is a student project, not an official UASD service.
+
+## APA 7 references, automatically
+
+Many people use **Zotero** to build their reference list. HIPATIA does the same on its own, so nobody has to type the references:
+
+1. It reads the references and citations of the proposal.
+2. **References with a DOI:** it downloads the official record from doi.org.
+3. **References without a DOI:** it searches **Crossref**, the official DOI registry that Zotero also uses. It only accepts a result if the first author and the year match.
+4. **Citations with no reference:** it suggests the work, marked «suggested: check it».
+5. It writes each reference in APA 7 from the official data and points out what differs from what the student wrote (year, pages, «et al.»).
+
+| Status | Meaning |
+|---|---|
+| ✅ verified by DOI | The DOI written in the proposal leads to the official record |
+| 🔎 found in Crossref | It had no DOI; Crossref found it with the same author and year |
+| 💡 suggested | Cited in the text but missing from the list; confirm it before adding it |
+| ⚠️ not found | Books, laws, web pages and reports often have no DOI; it is kept as written |
+
+The format follows APA 7:
+
+- up to 20 authors, and from 21 the first 19, «. . .» and the last;
+- «&» or «y» according to the language;
+- italics on the journal and volume, or on the book title;
+- «(2nd ed.)» or «(2.ª ed.)» for editions;
+- «In» or «En» plus the editors for chapters;
+- a group author in place of the person when there is none;
+- the DOI as `https://doi.org/…`, with no period after it.
+
+It is downloaded as Word (centered «References» heading, double spacing, 1.27 cm hanging indent) or text. If the official record capitalizes every word of a title, change it to sentence case.
+
+**For Zotero users:** in Zotero, **File → Export library → CSL JSON** and upload the file in the 📚 tab. Each item becomes an APA 7 reference.
+
+**What it needs:** internet, but no AI and no API key, so it costs nothing and never invents a reference. Only the reference text, plus the author, year and a short excerpt for citations without a reference, is sent to Crossref. The code is in [`evaluator/bibliography.py`](evaluator/bibliography.py).
 
 ## What it checks in APA 7
 
@@ -169,8 +207,9 @@ reader.py ──► numbered paragraphs [P1…Pn] + document format + detected l
         │
         ├─► structure.py ─► outline sections, objectives, questions, title
         ├─► apa.py ───────► references, citations ↔ references, format  ─► APA score
-        └─► ai.py ────────► Claude scores each criterion with evidence
-                            (structured output validated with Pydantic)
+        ├─► ai.py ────────► Claude scores each criterion with evidence
+        │                   (structured output validated with Pydantic)
+        └─► bibliography.py ► APA 7 reference list from Crossref / doi.org or Zotero (on request)
         │
         ▼
 agent.py ──► score = Σ weight × level ÷ 4
@@ -191,9 +230,9 @@ About the AI evaluation:
 
 | Principle | How it is applied |
 |---|---|
-| **SOLID · Single responsibility** | Each module does one thing: `reader` reads, `structure` checks sections, `apa` applies APA 7, `ai` calls Claude, `agent` orchestrates, `report` presents and `i18n` holds the texts. |
+| **SOLID · Single responsibility** | Each module does one thing: `reader` reads, `structure` checks sections, `apa` applies APA 7, `ai` calls Claude, `bibliography` writes the reference list, `agent` orchestrates, `report` presents and `i18n` holds the texts. |
 | **SOLID · Open/closed** | The APA reference rules are a table (`REFERENCE_RULES`): a new rule is one more entry, without changing the function that applies them. The rubric, the outline and the texts of each language are data, not code. |
-| **SOLID · Dependency inversion** | `agent.evaluate(..., client=...)` receives the AI client, so the tests use a fake one without calling the API. |
+| **SOLID · Dependency inversion** | `agent.evaluate(..., client=...)` receives the AI client, and `bibliography.from_proposal(..., get=...)` receives the HTTP function, so the tests use fakes without calling the API or the internet. |
 | **DRY** | Severities, categories, rubric validation, level names and every text in both languages are defined once; the web app, the command line and the reports reuse them. |
 | **KISS** | Readable rules with regular expressions and short functions; no databases or extra services; a single AI call with structured output; a quick start that uses only the standard library. Without an API key the agent still works with the rules. |
 
@@ -203,7 +242,7 @@ About the AI evaluation:
 python -m pytest -q tests       # or: python start.py --test
 ```
 
-The 35 tests cover the APA rules and the structure in both languages, the language settings, the reports and the AI evaluation with a fake client (no cost and no key).
+The 44 tests cover the APA rules and the structure in both languages, the language settings, the reports, the AI evaluation with a fake client (no cost and no key) and the automatic references with fake Crossref answers (no internet).
 
 `examples/` creates four proposals, one correct and one with errors in each language:
 

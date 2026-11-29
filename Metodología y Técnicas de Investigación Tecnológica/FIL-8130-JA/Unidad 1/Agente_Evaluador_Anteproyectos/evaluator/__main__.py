@@ -1,19 +1,23 @@
-"""Usage: python -m evaluator PROPOSAL.docx [--lang en|es] [--out reports] [--rubric my_rubric.json] [--no-ai]"""
+"""HIPATIA. Usage: python -m evaluator PROPOSAL.docx [--lang en|es] [--out reports] [--rubric my_rubric.json] [--no-ai] [--references]"""
 import argparse
 import sys
 
-from . import agent, report
+from pathlib import Path
+
+from . import agent, bibliography, report
 from .i18n import LANGUAGES, default_language, t
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(prog="python -m evaluator", description="Evaluate a thesis proposal with the rubric and APA 7 style.")
+    ap = argparse.ArgumentParser(prog="python -m evaluator", description="HIPATIA: evaluate a thesis proposal with the rubric and APA 7 style.")
     ap.add_argument("files", nargs="+", help="Proposals in .docx, .pdf, .txt or .md")
     ap.add_argument("--lang", choices=list(LANGUAGES), default=default_language(),
                     help="Language of the report and the AI feedback (default: AGENT_LANG or en)")
     ap.add_argument("--out", default="reports", help="Folder for the reports (HTML, Word and JSON)")
     ap.add_argument("--rubric", help="Rubric in JSON (default: the included one)")
     ap.add_argument("--no-ai", action="store_true", help="Rules only (structure and APA), no API call")
+    ap.add_argument("--references", action="store_true",
+                    help="Also write the APA 7 reference list from Crossref / doi.org (needs internet, no AI)")
     a = ap.parse_args()
     code = 0
     for path in a.files:
@@ -31,6 +35,10 @@ def main() -> int:
         if r.ai_error:
             print(f"  ! {r.ai_error}")
         print(t("cli.report", a.lang, path=paths["html"]))
+        if a.references:
+            out = Path(a.out) / f"{Path(path).stem}_{t('bib.heading', a.lang).lower()}.docx"
+            bibliography.to_docx(bibliography.from_proposal(r, a.lang), out, a.lang)
+            print(t("cli.bib", a.lang, path=out))
     return code
 
 

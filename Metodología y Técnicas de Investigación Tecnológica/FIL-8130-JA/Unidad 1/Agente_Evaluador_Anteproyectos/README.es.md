@@ -1,13 +1,15 @@
-# Agente evaluador de anteproyectos de tesis · APA 7 + IA
+# HIPATIA · Agente evaluador de anteproyectos de tesis · APA 7 + IA
 
 [English](README.md) · **Español**
 
 **Asignatura:** Metodología y Técnicas de Investigación Tecnológica · FIL-8130-JA · Maestría en Ciencia de Datos · UASD
 **Unidad 1:** Conceptos fundamentales sobre metodología de la investigación científica
 
+**HIPATIA** significa *Herramienta Inteligente de Preevaluación de Anteproyectos de Tesis con IA y APA 7*. Lleva el nombre de Hipatia de Alejandría (c. 370–415), matemática, astrónoma y maestra en la Biblioteca de Alejandría.
+
 El agente revisa un anteproyecto de tesis y devuelve un informe con una nota estimada, la calificación de cada criterio de la rúbrica y una lista de correcciones concretas. Funciona **en español o en inglés**: usted elige el idioma de la interfaz y del informe, y el agente reconoce anteproyectos escritos en cualquiera de los dos.
 
-Combina tres revisiones:
+Combina tres revisiones y arma sola la lista de referencias:
 
 1. **Estructura:** comprueba que estén las secciones del esquema y revisa los objetivos (verbo en infinitivo, verbos medibles y cantidad), las preguntas y el título.
 2. **Normas APA 7.ª edición, con reglas automáticas:** revisa referencias, citas en el texto y, en documentos Word, el formato. Cada hallazgo indica el párrafo donde está y cómo corregirlo.
@@ -15,6 +17,7 @@ Combina tres revisiones:
    - califica cada criterio de 1 a 4 citando una frase del documento como evidencia;
    - valora la coherencia entre problema, preguntas, objetivos y metodología;
    - señala problemas de APA que una regla no puede ver.
+4. **Referencias APA 7 automáticas, como Zotero pero sin escribir nada:** busca cada obra en Crossref y doi.org y redacta la lista en APA 7 con los datos oficiales (vea [Referencias APA 7 automáticas](#referencias-apa-7-automáticas)).
 
 La nota es formativa: sirve para mejorar el documento antes de entregarlo y no sustituye la evaluación del docente.
 
@@ -99,6 +102,7 @@ El agente se abre en **http://localhost:####**. Si Windows bloquea el script: `p
 python -m evaluator mi_anteproyecto.docx --lang es            # con IA si hay ANTHROPIC_API_KEY
 python -m evaluator mi_anteproyecto.docx --lang es --no-ai    # solo reglas, sin costo
 python -m evaluator *.docx --lang es --out informes           # varios archivos a la vez
+python -m evaluator mi_anteproyecto.docx --lang es --references   # además, la lista de referencias APA 7 (Word)
 ```
 
 Use el Python de `.venv` (`.venv\Scripts\python` en Windows, `.venv/bin/python` en macOS/Linux) o actívelo antes.
@@ -132,7 +136,40 @@ Todos los textos están en [`evaluator/i18n.py`](evaluator/i18n.py); para agrega
 
 ## Aspecto institucional
 
-La aplicación web usa el escudo de la UASD y el azul de la universidad (`#203090`, tomado del escudo), con un encabezado de la Vicerrectoría de Investigación y Posgrado. El tema está en [`.streamlit/config.toml`](.streamlit/config.toml) y los logos en [`assets/`](assets/README.md). Para mostrar el logo de la Vicerrectoría junto al escudo, guárdelo como `assets/vrip_logo.png`. La aplicación indica que es un proyecto estudiantil y no un servicio oficial de la UASD.
+La aplicación web se organiza en tres pestañas (📘 Guía, 🔍 Evaluar y 📚 Referencias APA 7), y la guía está dividida en páginas cortas. El encabezado de la UASD queda fijo arriba aunque se baje en la página. Usa el escudo de la UASD y el azul de la universidad (`#203090`, tomado del escudo), con un encabezado de la Vicerrectoría de Investigación y Posgrado. El tema está en [`.streamlit/config.toml`](.streamlit/config.toml) y los logos en [`assets/`](assets/README.md). Para mostrar el logo de la Vicerrectoría junto al escudo, guárdelo como `assets/vrip_logo.png`. La aplicación indica que es un proyecto estudiantil y no un servicio oficial de la UASD.
+
+## Referencias APA 7 automáticas
+
+Mucha gente usa **Zotero** para armar las referencias. HIPATIA lo hace sola, sin que nadie tenga que escribirlas:
+
+1. Lee las referencias y las citas del anteproyecto.
+2. **Referencias con DOI:** descarga el registro oficial de doi.org.
+3. **Referencias sin DOI:** las busca en **Crossref**, el registro oficial de los DOI que también usa Zotero. Solo acepta un resultado si coinciden el primer autor y el año.
+4. **Citas sin referencia:** sugiere la obra, marcada «sugerida: verifíquela».
+5. Redacta cada referencia en APA 7 con los datos oficiales y señala lo que no coincide con lo que escribió el estudiante (año, páginas, «et al.»).
+
+| Estado | Significado |
+|---|---|
+| ✅ verificada por DOI | El DOI escrito en el anteproyecto lleva al registro oficial |
+| 🔎 encontrada en Crossref | No tenía DOI; Crossref la encontró con el mismo autor y año |
+| 💡 sugerida | Está citada en el texto pero falta en la lista; confírmela antes de añadirla |
+| ⚠️ no encontrada | Los libros, leyes, páginas web e informes a menudo no tienen DOI; se deja como está escrita |
+
+El formato sigue APA 7:
+
+- hasta 20 autores, y desde 21 los primeros 19, «. . .» y el último;
+- «y» o «&» según el idioma;
+- cursiva en la revista y el volumen, o en el título del libro;
+- «(2.ª ed.)» para las ediciones;
+- «En» más los editores para los capítulos;
+- autor institucional cuando no hay autor personal;
+- el DOI como `https://doi.org/…`, sin punto final.
+
+Se descarga en Word (título «Referencias» centrado, doble espacio y sangría francesa de 1.27 cm) o en texto. Si el registro oficial pone mayúscula en todas las palabras de un título, cámbielo a mayúscula solo al inicio.
+
+**Para quienes usan Zotero:** en Zotero, **Archivo → Exportar biblioteca → CSL JSON**, y suba el archivo en la pestaña 📚. Cada elemento se convierte en una referencia APA 7.
+
+**Qué necesita:** internet, pero no IA ni clave de API, así que no cuesta nada y nunca inventa una referencia. A Crossref solo se envía el texto de cada referencia y, para las citas sin referencia, el autor, el año y un fragmento breve del párrafo. El código está en [`evaluator/bibliography.py`](evaluator/bibliography.py).
 
 ## Qué revisa de APA 7
 
@@ -168,8 +205,9 @@ reader.py ──► párrafos numerados [P1…Pn] + formato del documento + idio
         │
         ├─► structure.py ─► secciones del esquema, objetivos, preguntas, título
         ├─► apa.py ───────► referencias, citas ↔ referencias, formato  ─► puntaje APA
-        └─► ai.py ────────► Claude califica cada criterio con evidencia
-                            (salida estructurada y validada con Pydantic)
+        ├─► ai.py ────────► Claude califica cada criterio con evidencia
+        │                   (salida estructurada y validada con Pydantic)
+        └─► bibliography.py ► lista de referencias APA 7 desde Crossref / doi.org o Zotero (a pedido)
         │
         ▼
 agent.py ──► nota = Σ peso × nivel ÷ 4
@@ -190,9 +228,9 @@ Sobre la evaluación con IA:
 
 | Principio | Cómo se aplica |
 |---|---|
-| **SOLID · Responsabilidad única** | Cada módulo hace una cosa: `reader` lee, `structure` revisa secciones, `apa` aplica APA 7, `ai` llama a Claude, `agent` orquesta, `report` presenta e `i18n` guarda los textos. |
+| **SOLID · Responsabilidad única** | Cada módulo hace una cosa: `reader` lee, `structure` revisa secciones, `apa` aplica APA 7, `ai` llama a Claude, `bibliography` arma la lista de referencias, `agent` orquesta, `report` presenta e `i18n` guarda los textos. |
 | **SOLID · Abierto/cerrado** | Las reglas de referencias APA son una tabla (`REFERENCE_RULES`): una regla nueva es una entrada más, sin modificar la función que las aplica. La rúbrica, el esquema y los textos de cada idioma son datos, no código. |
-| **SOLID · Inversión de dependencias** | `agent.evaluate(..., client=...)` recibe el cliente de IA, así que las pruebas usan uno simulado sin llamar a la API. |
+| **SOLID · Inversión de dependencias** | `agent.evaluate(..., client=...)` recibe el cliente de IA, y `bibliography.from_proposal(..., get=...)` recibe la función HTTP, así que las pruebas usan simulaciones sin llamar a la API ni a internet. |
 | **DRY** | Severidades, categorías, validación de la rúbrica, nombres de nivel y todos los textos en ambos idiomas se definen una sola vez; la aplicación web, la línea de comandos y los informes los reutilizan. |
 | **KISS** | Reglas legibles con expresiones regulares y funciones cortas; sin bases de datos ni servicios extra; una sola llamada a la IA con salida estructurada; un inicio rápido que solo usa la biblioteca estándar. Sin clave de API el agente sigue funcionando con las reglas. |
 
@@ -202,7 +240,7 @@ Sobre la evaluación con IA:
 python -m pytest -q tests       # o bien: python start.py --test
 ```
 
-Las 35 pruebas cubren las reglas APA y la estructura en ambos idiomas, la configuración de idioma, los informes y la evaluación con IA mediante un cliente simulado (sin costo ni clave).
+Las 44 pruebas cubren las reglas APA y la estructura en ambos idiomas, la configuración de idioma, los informes, la evaluación con IA mediante un cliente simulado (sin costo ni clave) y las referencias automáticas con respuestas simuladas de Crossref (sin internet).
 
 `examples/` genera cuatro anteproyectos, uno correcto y uno con errores en cada idioma:
 

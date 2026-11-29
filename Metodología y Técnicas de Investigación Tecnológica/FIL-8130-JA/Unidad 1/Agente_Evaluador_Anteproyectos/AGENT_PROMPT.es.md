@@ -1,4 +1,4 @@
-# Agente evaluador de anteproyectos · versión en instrucciones
+# HIPATIA · Agente evaluador de anteproyectos · versión en instrucciones
 
 [English](AGENT_PROMPT.md) · **Español**
 

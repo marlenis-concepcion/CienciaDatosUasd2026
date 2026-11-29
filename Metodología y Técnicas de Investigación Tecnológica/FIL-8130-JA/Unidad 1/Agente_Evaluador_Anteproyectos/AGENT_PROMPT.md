@@ -1,4 +1,4 @@
-# Thesis proposal evaluator agent · prompt version
+# HIPATIA · Thesis proposal evaluator agent · prompt version
 
 **English** · [Español](AGENT_PROMPT.es.md)
 

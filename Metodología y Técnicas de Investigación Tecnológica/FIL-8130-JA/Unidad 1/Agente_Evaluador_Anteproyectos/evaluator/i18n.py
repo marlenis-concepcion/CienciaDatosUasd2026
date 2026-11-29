@@ -240,7 +240,7 @@ TEXTS = {
     "cli.no_ai": {"en": "no AI", "es": "sin IA"},
     "cli.report": {"en": "  Report: {path}", "es": "  Informe: {path}"},
     # Web app
-    "app.title": {"en": "Thesis proposal evaluator agent", "es": "Agente evaluador de anteproyectos"},
+    "app.title": {"en": "HIPATIA · Thesis proposal evaluator", "es": "HIPATIA · Evaluador de anteproyectos"},
     "app.caption": {"en": "Research Methodology and Techniques · FIL-8130-JA · UASD — Checks the structure, APA 7 style and, with AI, the quality and coherence of a thesis proposal.",
                     "es": "Metodología y Técnicas de Investigación Tecnológica · FIL-8130-JA · UASD — Revisa la estructura, las normas APA 7 y, con IA, la calidad y coherencia del anteproyecto."},
     "app.university": {"en": "Universidad Autónoma de Santo Domingo · UASD", "es": "Universidad Autónoma de Santo Domingo · UASD"},
@@ -251,14 +251,16 @@ TEXTS = {
                        "es": "Proyecto estudiantil de la asignatura FIL-8130-JA. No es un servicio oficial de la UASD; los logos institucionales solo identifican la asignatura."},
     "guide.title": {"en": "📘 About this tool · read before using it", "es": "📘 Guía de uso · léala antes de empezar"},
     "guide.body": {
-        "en": """**What it does.** It reviews a thesis proposal and returns a report with:
+        "en": """**HIPATIA** (Intelligent tool for the pre-evaluation of thesis proposals with AI and APA 7) is named after Hypatia of Alexandria, mathematician, astronomer and teacher.
+
+**What it does.** It reviews a thesis proposal and returns a report with:
 - **Structure:** whether the outline's sections are present (problem statement, questions, objectives, justification, framework, methodology, timeline, references) and whether the objectives start with a measurable infinitive verb.
 - **APA 7th edition:** reference list, in-text citations and, in Word files, the format (font, spacing, margins, indents, italics, page number).
 - **AI review (optional):** Claude scores each rubric criterion from 1 to 4, quoting evidence from the document, and assesses the coherence between problem, questions, objectives and methodology.
 
 **How to use it**
 1. Choose the **language** of the report in the sidebar (English or Español).
-2. Upload the proposal. A **.docx** file gives the full review; a PDF does not show the format, so those checks are skipped.
+2. In the **🔍 Evaluate** tab, upload the proposal. A **.docx** file gives the full review; a PDF does not show the format, so those checks are skipped.
 3. Read the results: score, APA 7 score, errors, warnings and suggestions. **P12** means paragraph 12 of your document.
 4. Download the report in **Word**, **HTML** or **JSON** with the buttons.
 
@@ -271,17 +273,21 @@ TEXTS = {
    - Windows PowerShell: `$env:ANTHROPIC_API_KEY="your-key"`
 3. The key is read from the environment and is never saved in the project.
 
-**Privacy.** The document stays on your computer. It is sent to the Anthropic API only when the AI review is on.
+**APA 7 references, automatically (📚 tab).** After evaluating, press «Generate the references of this proposal». HIPATIA looks up each work by its DOI or in Crossref, the official DOI registry that Zotero also uses, and rewrites the list in APA 7 from the official data. It also suggests works for citations that have no reference. You download it as Word, ready to paste. If you use Zotero, upload its CSL JSON export instead. This needs internet but no AI and no API key.
+
+**Privacy.** The document stays on your computer. It is sent to the Anthropic API only when the AI review is on. To build the references, only the text of each reference and, for citations without a reference, the author, the year and a short excerpt of the paragraph are sent to Crossref.
 
 **Keep in mind.** The score is formative: it helps improve the proposal before handing it in and does not replace the instructor's assessment. The automatic rules recognize the usual APA 7 forms; check any finding that looks wrong.""",
-        "es": """**Qué hace.** Revisa un anteproyecto de tesis y devuelve un informe con:
+        "es": """**HIPATIA** (Herramienta Inteligente de Preevaluación de Anteproyectos de Tesis con IA y APA 7) lleva el nombre de Hipatia de Alejandría, matemática, astrónoma y maestra.
+
+**Qué hace.** Revisa un anteproyecto de tesis y devuelve un informe con:
 - **Estructura:** si están las secciones del esquema (planteamiento, preguntas, objetivos, justificación, marco teórico, metodología, cronograma y referencias) y si los objetivos empiezan con un verbo en infinitivo medible.
 - **Normas APA 7.ª edición:** lista de referencias, citas en el texto y, en archivos Word, el formato (fuente, interlineado, márgenes, sangrías, cursiva y número de página).
 - **Revisión con IA (opcional):** Claude califica cada criterio de la rúbrica de 1 a 4, citando evidencia del documento, y valora la coherencia entre problema, preguntas, objetivos y metodología.
 
 **Cómo usarlo**
 1. Elija el **idioma** del informe en la barra lateral (Español o English).
-2. Suba el anteproyecto. Un archivo **.docx** permite la revisión completa; un PDF no muestra el formato, así que esas comprobaciones se omiten.
+2. En la pestaña **🔍 Evaluar**, suba el anteproyecto. Un archivo **.docx** permite la revisión completa; un PDF no muestra el formato, así que esas comprobaciones se omiten.
 3. Lea los resultados: nota, puntaje APA 7, errores, advertencias y sugerencias. **P12** significa el párrafo 12 de su documento.
 4. Descargue el informe en **Word**, **HTML** o **JSON** con los botones.
 
@@ -294,7 +300,9 @@ TEXTS = {
    - Windows PowerShell: `$env:ANTHROPIC_API_KEY="su-clave"`
 3. La clave se lee del entorno y nunca se guarda en el proyecto.
 
-**Privacidad.** El documento se queda en su computadora. Solo se envía a la API de Anthropic cuando la revisión con IA está activada.
+**Referencias APA 7 automáticas (pestaña 📚).** Después de evaluar, pulse «Generar las referencias de este anteproyecto». HIPATIA busca cada obra por su DOI o en Crossref, el registro oficial de los DOI que también usa Zotero, y reescribe la lista en APA 7 con los datos oficiales. También sugiere obras para las citas que no tienen referencia. Se descarga en Word, lista para pegar. Si usa Zotero, puede subir su exportación CSL JSON. Necesita internet, pero no usa IA ni clave de API.
+
+**Privacidad.** El documento se queda en su computadora. Solo se envía a la API de Anthropic cuando la revisión con IA está activada. Para armar las referencias, a Crossref solo se envía el texto de cada referencia y, para las citas sin referencia, el autor, el año y un fragmento breve del párrafo.
 
 **Tenga en cuenta.** La nota es formativa: sirve para mejorar el anteproyecto antes de entregarlo y no sustituye la evaluación del docente. Las reglas automáticas reconocen las formas habituales de APA 7; revise cualquier hallazgo que le parezca incorrecto."""},
     "app.settings": {"en": "Settings", "es": "Configuración"},
@@ -325,6 +333,48 @@ TEXTS = {
     "app.download_json": {"en": "Download data (JSON)", "es": "Descargar datos (JSON)"},
     "app.start": {"en": "Upload a thesis proposal to evaluate it. You can try the files in the «examples» folder.",
                   "es": "Suba un anteproyecto para evaluarlo. Puede probar con los archivos de la carpeta «examples»."},
+    "app.name": {"en": "HIPATIA", "es": "HIPATIA"},
+    "app.name_meaning": {"en": "Intelligent tool for the pre-evaluation of thesis proposals with AI and APA 7 · named after Hypatia of Alexandria, mathematician, astronomer and teacher (c. 370–415)",
+                         "es": "Herramienta Inteligente de Preevaluación de Anteproyectos de Tesis con IA y APA 7 · en honor a Hipatia de Alejandría, matemática, astrónoma y maestra (c. 370–415)"},
+    "app.tab_guide": {"en": "📘 Guide", "es": "📘 Guía"},
+    "app.tab_evaluate": {"en": "🔍 Evaluate", "es": "🔍 Evaluar"},
+    "app.tab_summary": {"en": "Summary", "es": "Resumen"},
+    "app.tab_report": {"en": "Full report", "es": "Informe completo"},
+    "app.tab_references": {"en": "📚 APA 7 references", "es": "📚 Referencias APA 7"},
+    # Automatic reference list (bibliography.py)
+    "bib.heading": {"en": "References", "es": "Referencias"},
+    "bib.intro": {"en": "HIPATIA writes the reference list on its own. It looks up each work by its DOI or in **Crossref**, the official DOI registry that Zotero also uses, checks that the author and the year match, and writes the reference in APA 7 from the official data. It uses no AI and no API key, and it never invents a reference.",
+                  "es": "HIPATIA arma sola la lista de referencias. Busca cada obra por su DOI o en **Crossref**, el registro oficial de los DOI que también usa Zotero, comprueba que coincidan el autor y el año, y redacta la referencia en APA 7 con los datos oficiales. No usa IA ni clave de API, y nunca inventa una referencia."},
+    "bib.from_proposal": {"en": "Generate the references of this proposal", "es": "Generar las referencias de este anteproyecto"},
+    "bib.need_proposal": {"en": "Upload a proposal in the «Evaluate» tab to generate its references.",
+                          "es": "Suba un anteproyecto en la pestaña «Evaluar» para generar sus referencias."},
+    "bib.zotero": {"en": "Do you use Zotero? Upload its export (File → Export library → CSL JSON)",
+                   "es": "¿Usa Zotero? Suba su exportación (Archivo → Exportar biblioteca → CSL JSON)"},
+    "bib.zotero_bad": {"en": "The file is not a valid CSL JSON export: {e}", "es": "El archivo no es una exportación CSL JSON válida: {e}"},
+    "bib.searching": {"en": "Looking up the references in Crossref…", "es": "Buscando las referencias en Crossref…"},
+    "bib.offline": {"en": "Crossref could not be reached. Check the internet connection and try again.",
+                    "es": "No se pudo conectar con Crossref. Revise la conexión a internet e inténtelo de nuevo."},
+    "bib.result": {"en": "{n} references: {verified} verified by DOI, {found} found in Crossref, {suggested} suggested for citations without a reference and {missing} not found.",
+                   "es": "{n} referencias: {verified} verificadas por DOI, {found} encontradas en Crossref, {suggested} sugeridas para citas sin referencia y {missing} no encontradas."},
+    "bib.check_caps": {"en": "Check before handing it in: in APA 7, article and book titles go in sentence case (only the first word and proper nouns capitalized); the official records sometimes capitalize every word.",
+                       "es": "Revise antes de entregar: en APA 7 los títulos de artículos y libros van en minúscula salvo la primera palabra y los nombres propios; a veces los registros oficiales ponen mayúscula en todas las palabras."},
+    "bib.download_docx": {"en": "Download references (Word)", "es": "Descargar referencias (Word)"},
+    "bib.download_txt": {"en": "Download references (text)", "es": "Descargar referencias (texto)"},
+    "bib.status.verified": {"en": "✅ verified by DOI", "es": "✅ verificada por DOI"},
+    "bib.status.found": {"en": "🔎 found in Crossref", "es": "🔎 encontrada en Crossref"},
+    "bib.status.suggested": {"en": "💡 suggested: check it", "es": "💡 sugerida: verifíquela"},
+    "bib.status.zotero": {"en": "📥 from Zotero", "es": "📥 de Zotero"},
+    "bib.status.not_found": {"en": "⚠️ not found", "es": "⚠️ no encontrada"},
+    "bib.original": {"en": "In the proposal: {text}", "es": "En el anteproyecto: {text}"},
+    "bib.not_found": {"en": "It has no DOI in Crossref (books, laws, web pages and reports often don't): it is kept as written; check it by hand.",
+                      "es": "No tiene DOI en Crossref (suele pasar con libros, leyes, páginas web e informes): se deja como está escrita; revísela a mano."},
+    "bib.suggested": {"en": "Cited in the text but missing from the list. Confirm that this is the work you cited before adding it.",
+                      "es": "Está citada en el texto pero falta en la lista. Confirme que es la obra que citó antes de añadirla."},
+    "bib.diff_year": {"en": "The proposal says {written}; the official record says {official}.", "es": "El anteproyecto dice {written}; el registro oficial dice {official}."},
+    "bib.diff_pages": {"en": "Pages: the proposal says {written}; the official record says {official}.", "es": "Páginas: el anteproyecto dice {written}; el registro oficial dice {official}."},
+    "bib.et_al": {"en": "The proposal used «et al.»; APA 7 lists up to 20 authors in the reference (this work has {n}).",
+                  "es": "El anteproyecto usó «et al.»; en APA 7 la referencia lleva hasta 20 autores (esta obra tiene {n})."},
+    "cli.bib": {"en": "  References (APA 7): {path}", "es": "  Referencias (APA 7): {path}"},
 }
 
 
