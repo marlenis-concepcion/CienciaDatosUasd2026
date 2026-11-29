@@ -3,7 +3,7 @@
 Uso, desde esta carpeta:  python generar_entrega.py
 Requiere python-docx, pymupdf y LibreOffice (soffice).
 
-Toma el tema 1 de ../Anteproyectos_Tres_Temas/contenido/tema1.py y lo ordena así: portada, índice,
+Toma el contenido de contenido.py (el tema 1, con alcance global) y lo ordena así: portada, índice,
 resumen, tema, I. Planteamiento del problema, II. Formulación del problema, III. Objetivos,
 IV. Contexto e importancia, V. Alcances y límites, VI. Operacionalización de las variables y referencias.
 El marco teórico, la metodología, el esquema temático, el cronograma y el presupuesto son de los avances siguientes.
@@ -21,9 +21,9 @@ from docx.shared import Cm, Pt
 
 AQUI = Path(__file__).resolve().parent
 TRES_TEMAS = AQUI.parent / "Anteproyectos_Tres_Temas"
-sys.path[:0] = [str(TRES_TEMAS), str(TRES_TEMAS / "contenido")]
+sys.path[:0] = [str(TRES_TEMAS), str(AQUI)]
 from generar_anteproyectos import AUTORA, LOGO, documento_base  # noqa: E402
-import tema1  # noqa: E402
+import contenido as tema1  # noqa: E402  (tema 1 con alcance global)
 
 ASESOR = "Mtro. José Ml. Amado"
 ASIGNATURA = "FIL-8130-JA · Metodología y Técnicas de Investigación Tecnológica"
@@ -54,9 +54,10 @@ FUENTES = bloques_de("Fuentes de información")[1]
 
 RESUMEN = (
     "Las empresas de software incorporan herramientas de inteligencia artificial generativa en las pruebas y, para reducir "
-    "costos, muchas fusionan los roles de QA manual y de QA de automatización en un solo perfil. Este anteproyecto propone "
+    "costos, muchas fusionan los roles de QA manual y de QA de automatización en un solo perfil; las ofertas de empleo ya "
+    "piden perfiles que dominen ambas funciones y la inteligencia artificial. Este anteproyecto propone "
     "analizar cómo la automatización de pruebas basada en inteligencia artificial está transformando el ciclo de pruebas de "
-    "software y los roles de los profesionales de QA en Santo Domingo, República Dominicana, en el período 2026-2027. La "
+    "software y los roles de los profesionales de QA en empresas de software de distintos países, en el período 2026-2027. La "
     "investigación tendrá un enfoque mixto, de alcance exploratorio y descriptivo con un componente correlacional, y combinará "
     "una revisión sistemática de la literatura, una encuesta a profesionales de QA y entrevistas a líderes de equipo y gerentes "
     "de calidad. Se espera mostrar, fase por fase, qué tareas de prueba automatiza la inteligencia artificial, cuáles cambian y "
@@ -76,7 +77,9 @@ ALCANCES = [
     ("li", "No se evaluará el desempeño técnico de herramientas concretas de inteligencia artificial: el estudio se centra en "
            "las personas y en la organización del trabajo."),
     ("li", "La muestra será no probabilística, por lo que los resultados describirán a los participantes y no podrán "
-           "generalizarse a todo el país."),
+           "generalizarse a todos los países ni a todas las empresas."),
+    ("li", "La participación dependerá del acceso a internet y del alcance de las redes profesionales, por lo que algunos países "
+           "y sectores pueden quedar menos representados que otros."),
     ("li", "Parte de los datos serán percepciones de los profesionales y de los líderes de equipo, que pueden tener sesgos; se "
            "contrastarán con las ofertas de empleo y con las fuentes secundarias."),
     ("li", "Las herramientas de inteligencia artificial cambian con rapidez, por lo que los resultados reflejarán la situación "

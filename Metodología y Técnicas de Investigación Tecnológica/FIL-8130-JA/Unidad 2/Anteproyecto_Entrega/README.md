@@ -5,12 +5,15 @@
 
 **Tema:** Automatización de software con inteligencia artificial: implicaciones para el ciclo de pruebas y los roles de QA.
 
+El estudio tiene alcance global (profesionales de QA de distintos países) y se apoya en la evidencia del mercado laboral: despidos (Layoffs.fyi), ofertas de empleo y perfiles de LinkedIn, AI Index y estudios con vacantes, nóminas y currículos.
+
 Sigue el orden del modelo de anteproyecto del Prof. Amado hasta la parte pedida: portada, índice, resumen, tema, I. Planteamiento del problema, II. Formulación del problema (interrogantes a responder), III. Objetivos, IV. Contexto e importancia, V. Alcances y límites, VI. Operacionalización de las variables y referencias en APA 7. El marco teórico, la metodología, el esquema temático, el cronograma y el presupuesto corresponden a los avances siguientes.
 
 | Archivo | Contenido |
 |---|---|
 | [Anteproyecto_Tesis_Marlenis_Concepcion.pdf](Anteproyecto_Tesis_Marlenis_Concepcion.pdf) | Documento para enviar |
 | [Anteproyecto_Tesis_Marlenis_Concepcion.docx](Anteproyecto_Tesis_Marlenis_Concepcion.docx) | Versión en Word |
-| [generar_entrega.py](generar_entrega.py) | Genera los dos archivos a partir del contenido del tema 1 |
+| [contenido.py](contenido.py) | Texto del anteproyecto y referencias |
+| [generar_entrega.py](generar_entrega.py) | Genera los dos archivos |
 
 Evaluado con [HIPATIA](../../Unidad%201/Agente_Evaluador_Anteproyectos/README.es.md): APA 7 96.7/100, sin errores de citas ni referencias.
