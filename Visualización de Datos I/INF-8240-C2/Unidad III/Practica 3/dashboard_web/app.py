@@ -6,7 +6,7 @@ informe. Los filtros de la barra lateral cumplen la función de los
 segmentadores de Power BI o los filtros de Tableau.
 
 Ejecutar con Docker (desde la carpeta Practica 3):
-    docker compose up --build
+    DASHBOARD_PORT=#### docker compose up --build   (#### = el puerto que quiera usar)
 y abrir en el navegador la dirección que muestra la terminal.
 """
 import sys

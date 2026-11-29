@@ -3,5 +3,7 @@ services:
     build: .
     image: industrias-caribe-dashboard
     container_name: industrias-caribe-dashboard
-    ports:
-      - "####:####"
+    ports:   # DASHBOARD_PORT=#### : el puerto que usted elija
+      - "${DASHBOARD_PORT:?Defina DASHBOARD_PORT=#### (el puerto que quiera usar)}:${DASHBOARD_PORT}"
+    environment:
+      - DASHBOARD_PORT

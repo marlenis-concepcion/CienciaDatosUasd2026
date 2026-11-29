@@ -4,7 +4,8 @@ $ContainerName = if ($env:CONTAINER_NAME) { $env:CONTAINER_NAME } else { "sakila
 $MysqlImage = if ($env:MYSQL_IMAGE) { $env:MYSQL_IMAGE } else { "mysql:8.0" }
 $MysqlRootPassword = if ($env:MYSQL_ROOT_PASSWORD) { $env:MYSQL_ROOT_PASSWORD } else { "sakila123" }
 $MysqlDatabase = if ($env:MYSQL_DATABASE) { $env:MYSQL_DATABASE } else { "sakila" }
-$MysqlPort = if ($env:MYSQL_PORT) { $env:MYSQL_PORT } else { "####" }
+$MysqlPort = $env:MYSQL_PORT
+if (-not $MysqlPort) { Write-Host 'Defina el puerto primero, por ejemplo:  $env:MYSQL_PORT="####"'; exit 1 }
 $SakilaUrl = "https://downloads.mysql.com/docs/sakila-db.zip"
 $SakilaZip = Join-Path $env:TEMP "sakila-db.zip"
 $SakilaDir = Join-Path $env:TEMP "sakila-db"
@@ -46,7 +47,8 @@ if ($ExistingContainer) {
     docker run --name $ContainerName `
         -e MYSQL_ROOT_PASSWORD=$MysqlRootPassword `
         -e MYSQL_DATABASE=$MysqlDatabase `
-        -p "${MysqlPort}:####" `
+        -e MYSQL_TCP_PORT=$MysqlPort `
+        -p "${MysqlPort}:${MysqlPort}" `
         -d $MysqlImage | Out-Null
 }
 

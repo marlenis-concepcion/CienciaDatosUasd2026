@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import os
+from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -12,7 +13,7 @@ class DatabaseConfig:
     user: str = os.getenv("SAKILA_DB_USER", "sakila_app")
     password: str = os.getenv("SAKILA_DB_PASSWORD", "")
     database: str = os.getenv("SAKILA_DB_NAME", "sakila")
-    port: int = int(os.getenv("SAKILA_DB_PORT", "####"))
+    port: Optional[int] = int(os.environ["SAKILA_DB_PORT"]) if os.getenv("SAKILA_DB_PORT") else None   # None: MySQL default
 
 
 DB_CONFIG = DatabaseConfig()

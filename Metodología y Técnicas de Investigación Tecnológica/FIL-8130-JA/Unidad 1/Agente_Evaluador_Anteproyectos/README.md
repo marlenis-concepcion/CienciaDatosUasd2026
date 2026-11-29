@@ -90,10 +90,10 @@ With [Docker Desktop](https://www.docker.com/products/docker-desktop/) open (or 
 
 | System | Start | Stop |
 |---|---|---|
-| Windows (PowerShell) | `.\open_agent.ps1` | `.\close_agent.ps1` |
-| macOS / Linux | `./open_agent.sh` | `./close_agent.sh` |
+| Windows (PowerShell) | `$env:AGENT_PORT="####"; .\open_agent.ps1` | `.\close_agent.ps1` |
+| macOS / Linux | `AGENT_PORT=#### ./open_agent.sh` | `./close_agent.sh` |
 
-The agent opens in your browser. To change the default language: `AGENT_LANG=es ./open_agent.sh` (macOS/Linux) or `$env:AGENT_LANG="es"; .\open_agent.ps1` (Windows).
+Replace `####` with the port you want to use on your computer. The agent opens in your browser. To change the default language: `AGENT_LANG=es ./open_agent.sh` (macOS/Linux) or `$env:AGENT_LANG="es"; .\open_agent.ps1` (Windows).
 
 If Windows blocks the script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
 

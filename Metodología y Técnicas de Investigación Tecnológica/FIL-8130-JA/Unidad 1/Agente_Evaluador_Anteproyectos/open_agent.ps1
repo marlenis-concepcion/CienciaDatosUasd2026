@@ -1,7 +1,11 @@
 # Start the agent in Docker and open it in the browser (Windows, PowerShell).
 # Usage: right click > «Run with PowerShell», or in a terminal:  .\open_agent.ps1
 Set-Location -Path $PSScriptRoot
-$Url = "http://localhost:####"
+if (-not $env:AGENT_PORT) {
+    Write-Host 'Set the port first, for example:  $env:AGENT_PORT="####"; .\open_agent.ps1'
+    exit 1
+}
+$Url = "http://localhost:$($env:AGENT_PORT)"
 
 docker info *> $null
 if ($LASTEXITCODE -ne 0) {

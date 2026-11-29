@@ -31,7 +31,7 @@ class DatabaseConnection:
                     user=self.config.user,
                     password=self.config.password,
                     database=self.config.database,
-                    port=self.config.port,
+                    **({"port": self.config.port} if self.config.port else {}),
                 )
             except Error as exc:
                 raise DatabaseConnectionError(

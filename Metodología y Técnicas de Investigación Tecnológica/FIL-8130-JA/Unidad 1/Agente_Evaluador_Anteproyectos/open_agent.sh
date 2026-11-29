@@ -1,7 +1,8 @@
 #!/bin/sh
 # Start the agent in Docker and open it in the browser (macOS and Linux).
 cd "$(dirname "$0")" || exit 1
-URL=http://localhost:####
+: "${AGENT_PORT:?Set the port first, for example: AGENT_PORT=#### ./open_agent.sh}"
+URL="http://localhost:$AGENT_PORT"
 
 open_url() {
     if command -v open >/dev/null 2>&1; then open "$1"            # macOS

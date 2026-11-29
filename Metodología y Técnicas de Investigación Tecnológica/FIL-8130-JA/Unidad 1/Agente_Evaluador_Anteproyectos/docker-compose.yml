@@ -3,9 +3,10 @@ services:
     build: .
     image: proposal-evaluator
     container_name: proposal-evaluator
-    ports:
-      - "####:####"
+    ports:   # AGENT_PORT=#### : the port you choose, set in the terminal before starting
+      - "${AGENT_PORT:?Set AGENT_PORT=#### (the port you want to use)}:${AGENT_PORT}"
     environment:
+      - AGENT_PORT
       # Taken from your terminal; nothing is stored in the repository.
       - ANTHROPIC_API_KEY          # optional: enables the AI evaluation
       - AGENT_LANG=${AGENT_LANG:-en}   # en | es (default language of the app)

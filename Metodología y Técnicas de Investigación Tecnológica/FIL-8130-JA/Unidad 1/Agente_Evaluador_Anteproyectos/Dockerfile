@@ -8,4 +8,4 @@ COPY examples/ examples/
 COPY app.py .
 COPY assets/ assets/
 COPY .streamlit/ .streamlit/
-CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--browser.gatherUsageStats=false"]
+CMD streamlit run app.py --server.address=0.0.0.0 --server.port="$AGENT_PORT" --browser.gatherUsageStats=false

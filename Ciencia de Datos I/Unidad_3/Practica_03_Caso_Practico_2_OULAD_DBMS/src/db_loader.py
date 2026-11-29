@@ -19,7 +19,7 @@ class PostgreSQLLoader:
     def __init__(
         self,
         host: str = "localhost",
-        port: int = ####,
+        port: Optional[int] = None,
         database: str = "oulad_uasd",
         user: str = "postgres",
         password: str = "",
@@ -504,7 +504,7 @@ class PostgreSQLLoader:
 def load_oulad_to_postgresql(
     oulad_df: pd.DataFrame,
     host: str = "localhost",
-    port: int = ####,
+    port: Optional[int] = None,
     database: str = "oulad_uasd",
     user: str = "postgres",
     password: str = "",

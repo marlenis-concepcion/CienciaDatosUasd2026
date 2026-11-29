@@ -5,7 +5,7 @@ CONTAINER_NAME="${CONTAINER_NAME:-sakila-mysql}"
 MYSQL_IMAGE="${MYSQL_IMAGE:-mysql:8.0}"
 MYSQL_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-sakila123}"
 MYSQL_DATABASE="${MYSQL_DATABASE:-sakila}"
-MYSQL_PORT="${MYSQL_PORT:-####}"
+MYSQL_PORT="${MYSQL_PORT:?Defina el puerto primero, por ejemplo: MYSQL_PORT=#### ./setup_run_sakila_docker.sh}"
 SAKILA_ZIP_URL="${SAKILA_ZIP_URL:-https://downloads.mysql.com/docs/sakila-db.zip}"
 SAKILA_DIR="${SAKILA_DIR:-/tmp/sakila-db}"
 SAKILA_ZIP="${SAKILA_ZIP:-/tmp/sakila-db.zip}"
@@ -40,7 +40,8 @@ else
     --name "$CONTAINER_NAME" \
     -e MYSQL_ROOT_PASSWORD="$MYSQL_ROOT_PASSWORD" \
     -e MYSQL_DATABASE="$MYSQL_DATABASE" \
-    -p "$MYSQL_PORT:####" \
+    -e MYSQL_TCP_PORT="$MYSQL_PORT" \
+    -p "$MYSQL_PORT:$MYSQL_PORT" \
     -d "$MYSQL_IMAGE" >/dev/null
 fi
 

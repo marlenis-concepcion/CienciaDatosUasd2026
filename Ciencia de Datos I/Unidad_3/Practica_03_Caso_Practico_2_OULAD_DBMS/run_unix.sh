@@ -128,7 +128,7 @@ check_postgres() {
         print_success "PostgreSQL $PG_VERSION encontrado"
 
         # Check if server is running
-        if pg_isready -h localhost -p #### &> /dev/null; then
+        if pg_isready -h localhost ${PGPORT:+-p "$PGPORT"} &> /dev/null; then
             print_success "Servidor PostgreSQL está ejecutándose"
             return 0
         else

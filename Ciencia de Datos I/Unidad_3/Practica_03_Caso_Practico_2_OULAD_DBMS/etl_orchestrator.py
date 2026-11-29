@@ -5,8 +5,10 @@ Manages the complete pipeline: data loading, DB population, EDA, and paper gener
 """
 
 import logging
+import os
 import sys
 from pathlib import Path
+from typing import Optional
 
 from src.config import ProjectConfig
 from src.data import OULADRepository
@@ -34,7 +36,7 @@ class OULADETLOrchestrator:
         self,
         root: Path,
         postgres_host: str = "localhost",
-        postgres_port: int = ####,
+        postgres_port: Optional[int] = None,   # None: PostgreSQL default; or set PGPORT=####
         postgres_db: str = "oulad_uasd",
         postgres_user: str = "postgres",
         postgres_password: str = "",
@@ -298,7 +300,7 @@ def main():
     orchestrator = OULADETLOrchestrator(
         root=root,
         postgres_host="localhost",
-        postgres_port=####,
+        postgres_port=int(os.environ["PGPORT"]) if os.getenv("PGPORT") else None,
         postgres_db="oulad_uasd",
         postgres_user="postgres",
         postgres_password="",  # Change as needed

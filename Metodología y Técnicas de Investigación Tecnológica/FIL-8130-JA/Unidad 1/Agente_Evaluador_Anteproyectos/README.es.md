@@ -90,10 +90,10 @@ Con [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto (o
 
 | Sistema | Iniciar | Detener |
 |---|---|---|
-| Windows (PowerShell) | `$env:AGENT_LANG="es"; .\open_agent.ps1` | `.\close_agent.ps1` |
-| macOS / Linux | `AGENT_LANG=es ./open_agent.sh` | `./close_agent.sh` |
+| Windows (PowerShell) | `$env:AGENT_PORT="####"; $env:AGENT_LANG="es"; .\open_agent.ps1` | `.\close_agent.ps1` |
+| macOS / Linux | `AGENT_PORT=#### AGENT_LANG=es ./open_agent.sh` | `./close_agent.sh` |
 
-El agente se abre en el navegador. Si Windows bloquea el script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
+Cambie `####` por el puerto que quiera usar en su computadora. El agente se abre en el navegador. Si Windows bloquea el script: `powershell -ExecutionPolicy Bypass -File open_agent.ps1`.
 
 ### Línea de comandos
 
