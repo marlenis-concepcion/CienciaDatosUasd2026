@@ -191,7 +191,17 @@ El **puntaje APA** combina 40 % referencias bien formadas, 40 % citas emparejada
 
 Los textos pueden ser cadenas simples o `{"en": …, "es": …}`.
 
-Es una rúbrica de partida. Para usar la del curso, copie en ese archivo el «Esquema para el Anteproyecto de Tesis», los «Criterios de Evaluación Anteproyecto» y las líneas de investigación de la maestría. También puede cargar el archivo en la aplicación.
+La rúbrica incluida sigue el **«Modelo para la formulación de anteproyecto de tesis para maestrías en tecnología»** del Mtro. José Ml. Amado. Sus secciones obligatorias son:
+
+- Portada, resumen y tema.
+- I. Planteamiento del problema y II. Formulación del problema (interrogantes a responder).
+- III. Objetivos y IV. Contexto e importancia.
+- V. Alcances y límites y VI. Operacionalización de las variables.
+- VII. Marco teórico de referencia y IX. Metodología y técnicas de investigación.
+- X. Esquema temático, XI. Cronograma y XII. Presupuesto.
+- XIII. Bibliografía preliminar.
+
+VIII. Hipótesis (si se requiere) y XIV. Anexos son opcionales. Los títulos se reconocen con o sin números romanos y en mayúsculas o no. Si el profesor comparte los «Criterios de Evaluación Anteproyecto», copie sus pesos en ese archivo o cargue otra rúbrica en la aplicación.
 
 Cada criterio aporta *peso × nivel ÷ 4* puntos. El criterio APA lo califican las reglas automáticas. Si falta una sección obligatoria, su criterio queda en nivel 1, aunque la IA opine otra cosa.
 
@@ -240,7 +250,7 @@ Sobre la evaluación con IA:
 python -m pytest -q tests       # o bien: python start.py --test
 ```
 
-Las 44 pruebas cubren las reglas APA y la estructura en ambos idiomas, la configuración de idioma, los informes, la evaluación con IA mediante un cliente simulado (sin costo ni clave) y las referencias automáticas con respuestas simuladas de Crossref (sin internet).
+Las 45 pruebas cubren las reglas APA y la estructura en ambos idiomas, la configuración de idioma, los informes, la evaluación con IA mediante un cliente simulado (sin costo ni clave) y las referencias automáticas con respuestas simuladas de Crossref (sin internet).
 
 `examples/` genera cuatro anteproyectos, uno correcto y uno con errores en cada idioma:
 

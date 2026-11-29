@@ -36,31 +36,43 @@ CONTENT = {
         "long_title": "Un estudio exploratorio y comparativo sobre la predicción de la deserción estudiantil en la UASD mediante aprendizaje automático en el contexto dominicano actual",
         "subtitle": "Anteproyecto de tesis · 2026",
         "list_title": ("Referencias", "Bibliografía"),
+        "framework": "Marco teórico de referencia",
+        "drop": "Cronograma",
         "sections": {
+            "Resumen": [
+                "Este anteproyecto propone un modelo de aprendizaje automático para estimar el riesgo de deserción de los estudiantes de primer año de la Facultad de Ciencias de la UASD. Con registros académicos anonimizados de las cohortes 2019 a 2023 se compararán dos algoritmos, se explicarán sus predicciones y se entregará a la universidad una herramienta de alerta temprana para orientar las tutorías."],
             "Planteamiento del problema": [
                 "La deserción estudiantil afecta la eficiencia de las universidades y las trayectorias de los estudiantes. Tinto (1975) la explica como el resultado de una integración académica y social insuficiente, y la minería de datos educativos permite hoy identificar a los estudiantes en riesgo antes de que abandonen (Romero y Ventura, 2020).",
                 "En la Universidad Autónoma de Santo Domingo no existe un sistema que estime el riesgo de abandono a partir de los datos académicos disponibles. Esta investigación se delimita a los estudiantes de grado de la Facultad de Ciencias que ingresaron entre 2019 y 2023."],
-            "Preguntas de investigación": [
+            "Formulación del problema": [
                 "¿Qué variables académicas y sociodemográficas se asocian con la deserción en el primer año?",
                 "¿Qué modelo de aprendizaje automático predice mejor el riesgo de deserción?",
                 "¿Qué factores explican las predicciones del modelo seleccionado?"],
-            "Objetivos": [
+            "Objetivos de la investigación": [
                 "Objetivo general",
                 "Desarrollar un modelo de aprendizaje automático que estime el riesgo de deserción de los estudiantes de primer año de la Facultad de Ciencias de la UASD.",
                 "Objetivos específicos",
                 "Identificar las variables académicas y sociodemográficas asociadas con la deserción.",
                 "Comparar el desempeño de los modelos de bosque aleatorio y XGBoost.",
                 "Explicar las predicciones del mejor modelo mediante valores SHAP."],
-            "Justificación": [
+            "Contexto e importancia de la investigación": [
                 "Un modelo de alerta temprana permitirá a la universidad orientar las tutorías hacia quienes más las necesitan. El estudio es viable porque usa registros académicos anonimizados ya existentes y herramientas de código abierto."],
-            "Marco teórico": [
+            "Alcances y límites": [
+                "El estudio abarca a los estudiantes de grado de primer año de la Facultad de Ciencias, cohortes 2019 a 2023, y usa solo los datos académicos y sociodemográficos que la universidad ya registra. No incluye entrevistas ni otras facultades. Su principal límite es la calidad de los registros históricos, que puede tener datos faltantes."],
+            "Operacionalización de las variables": [
+                "La variable dependiente es la deserción, medida como la ausencia de inscripción en los dos semestres siguientes al primer año (sí o no). Las variables independientes son el índice académico del primer semestre, las asignaturas reprobadas, la edad, la provincia de origen y la modalidad de ingreso, cada una con su indicador y su escala de medición en una tabla del documento."],
+            "Marco teórico de referencia": [
                 "El modelo de integración de Tinto (1975) sigue siendo la base conceptual para estudiar el abandono. En el plano técnico, los bosques aleatorios (Breiman, 2001) y el refuerzo de gradiente (Chen y Guestrin, 2016) ofrecen buen desempeño con datos tabulares, y el desbalance de clases puede tratarse con sobremuestreo sintético (Chawla et al., 2002).",
                 "Para interpretar los modelos se usarán los valores SHAP propuestos por Lundberg y Lee (2017), que asignan a cada variable su contribución a una predicción."],
-            "Metodología": [
+            "Metodología y técnicas de investigación": [
                 "El estudio tiene un enfoque cuantitativo, de alcance predictivo y diseño no experimental longitudinal retrospectivo (Hernández-Sampieri y Mendoza Torres, 2018). La población está formada por los estudiantes que ingresaron entre 2019 y 2023; se usará el censo de registros disponibles.",
                 "Los modelos se entrenarán con scikit-learn (Pedregosa et al., 2011) y se compararán con validación cruzada estratificada usando el área bajo la curva ROC, la sensibilidad y la precisión. El documento sigue las normas de la American Psychological Association (2020)."],
+            "Esquema temático (índice tentativo)": [
+                "Introducción; capítulo uno sobre la deserción estudiantil y sus factores; capítulo dos sobre los modelos de aprendizaje automático para predecirla; capítulo tres con la metodología; capítulo cuatro con los resultados y su discusión; conclusiones, recomendaciones, referencias y anexos."],
             "Cronograma": [
                 "Meses 1 y 2: revisión de literatura y obtención de datos. Meses 3 y 4: limpieza y análisis exploratorio. Meses 5 y 6: modelado y validación. Mes 7: redacción y defensa."],
+            "Presupuesto": [
+                "Los recursos son una computadora personal, software libre (Python y scikit-learn) y acceso a internet. El costo estimado es de RD$ 30,000 para conectividad, impresión y encuadernación, cubierto por la sustentante."],
         },
         "errors": [("Romero y Ventura, 2020", "Romero et al., 2020"), ("Chawla et al., 2002", "Chawla, Bowyer, Hall y Kegelmeyer, 2002"),
                    ("Lundberg y Lee (2017)", "Lundberg y Lee (2018)"), ("Desarrollar un modelo", "Un modelo"),
@@ -75,7 +87,11 @@ CONTENT = {
         "long_title": "An exploratory and comparative study on the prediction of student dropout at UASD by means of machine learning in the current Dominican context",
         "subtitle": "Thesis proposal · 2026",
         "list_title": ("References", "Bibliography"),
+        "framework": "Theoretical framework",
+        "drop": "Timeline",
         "sections": {
+            "Abstract": [
+                "This proposal develops a machine learning model to estimate the dropout risk of first-year students of the Faculty of Sciences at UASD. Using anonymized academic records of the 2019 to 2023 cohorts, it will compare two algorithms, explain their predictions and give the university an early warning tool to direct tutoring."],
             "Problem statement": [
                 "Student dropout reduces university efficiency and harms students' trajectories. Tinto (1975) explains it as the result of insufficient academic and social integration, and educational data mining now makes it possible to identify at-risk students before they leave (Romero & Ventura, 2020).",
                 "The Universidad Autónoma de Santo Domingo has no system that estimates dropout risk from the academic data it already holds. This research is limited to undergraduate students of the Faculty of Sciences who enrolled between 2019 and 2023."],
@@ -90,16 +106,24 @@ CONTENT = {
                 "To identify the academic and sociodemographic variables associated with dropout.",
                 "To compare the performance of random forest and XGBoost models.",
                 "To explain the predictions of the best model with SHAP values."],
-            "Justification": [
+            "Context and importance of the research": [
                 "An early warning model will help the university direct tutoring to the students who need it most. The study is feasible because it uses existing anonymized academic records and open-source tools."],
+            "Scope and limitations": [
+                "The study covers first-year undergraduate students of the Faculty of Sciences, cohorts 2019 to 2023, and uses only the academic and sociodemographic data the university already records. It does not include interviews or other faculties. Its main limitation is the quality of the historical records, which may have missing data."],
+            "Operationalization of variables": [
+                "The dependent variable is dropout, measured as no enrollment in the two semesters after the first year (yes or no). The independent variables are the first-semester grade point average, failed courses, age, province of origin and admission type, each with its indicator and measurement scale in a table of the document."],
             "Theoretical framework": [
                 "Tinto's (1975) integration model remains the conceptual basis for studying dropout. On the technical side, random forests (Breiman, 2001) and gradient boosting (Chen & Guestrin, 2016) perform well on tabular data, and class imbalance can be handled with synthetic oversampling (Chawla et al., 2002).",
                 "To interpret the models, the study will use the SHAP values proposed by Lundberg and Lee (2017), which assign each variable its contribution to a prediction."],
             "Methodology": [
                 "The study follows a quantitative approach with a predictive scope and a non-experimental, retrospective longitudinal design (Hernández-Sampieri & Mendoza Torres, 2018). The population is the students who enrolled between 2019 and 2023; all available records will be used.",
                 "Models will be trained with scikit-learn (Pedregosa et al., 2011) and compared with stratified cross-validation using the area under the ROC curve, recall and precision. The document follows the style of the American Psychological Association (2020)."],
+            "Tentative outline": [
+                "Introduction; chapter one on student dropout and its factors; chapter two on machine learning models to predict it; chapter three with the methodology; chapter four with the results and their discussion; conclusions, recommendations, references and annexes."],
             "Timeline": [
                 "Months 1 and 2: literature review and data collection. Months 3 and 4: cleaning and exploratory analysis. Months 5 and 6: modeling and validation. Month 7: writing and defense."],
+            "Budget": [
+                "The resources are a personal computer, open-source software (Python and scikit-learn) and internet access. The estimated cost is RD$ 30,000 for connectivity, printing and binding, paid by the student."],
         },
         "errors": [("Romero & Ventura, 2020", "Romero et al., 2020"), ("Chawla et al., 2002", "Chawla, Bowyer, Hall & Kegelmeyer, 2002"),
                    ("Lundberg and Lee (2017)", "Lundberg and Lee (2018)"), ("To develop a machine", "A machine"),
@@ -151,13 +175,13 @@ def create(path: Path, lang: str, with_errors: bool):
     d.add_paragraph(c["subtitle"]).alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     sections = list(c["sections"].items())
-    for name, paragraphs in (sections[:-1] if with_errors else sections):   # error: the timeline is missing
+    for name, paragraphs in [x for x in sections if not (with_errors and x[0] == c["drop"])]:   # error: no timeline
         heading(name)
         for i, text in enumerate(paragraphs):
             if with_errors:
                 for old, new in c["errors"]:
                     text = text.replace(old, new)
-                if i == 0 and name == sections[4][0]:          # theoretical framework: quotation without page
+                if i == 0 and name == c["framework"]:          # theoretical framework: quotation without page
                     text += c["quote"]
             p = d.add_paragraph(text)
             if not with_errors and not text.endswith("?") and len(text.split()) > 4 and not text[:1].islower():

@@ -306,3 +306,17 @@ def test_same_author_several_years(tmp_path):
     r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs))
     assert [c.year for c in r.apa_result.citations] == ["2023", "2025"]
     assert "uncited_reference" not in rules(r)
+
+
+def test_amado_model_headings_are_all_recognized(tmp_path):
+    """The outline of «Modelo para la formulación de anteproyecto de tesis para maestrías en tecnología» (FIL-8130-JA)."""
+    headings = ["Resumen", "Tema", "I. PLANTEAMIENTO DEL PROBLEMA", "II. FORMULACIÓN DEL PROBLEMA", "INTERROGANTES A RESPONDER",
+                "III. OBJETIVOS DE LA INVESTIGACIÓN", "OBJETIVO GENERAL", "OBJETIVOS ESPECÍFICOS",
+                "IV. CONTEXTO E IMPORTANCIA DE LA INVESTIGACIÓN", "V. ALCANCES Y LIMITES", "VI. OPERACIONALIZACION DE LAS VARIABLES",
+                "VII. MARCO TEÓRICO DE REFERENCIA", "ANTECEDENTES", "MARCO CONCEPTUAL", "VIII. HIPÓTESIS (Si requeire)",
+                "IX. METODOLOGÍA Y TECNICA DE INVESTIGACION", "X. ESQUEMA TEMÁTICO (INDICE TENTATIVO)", "XI. CRONOGRAMA",
+                "XII. PRESUPUESTO", "XIII. BIBLIOGRAFÍA PRELIMINAR", "XIV. ANEXOS"]
+    text = "Universidad Autónoma de Santo Domingo\n\n" + "\n\n".join(f"# {h}\n\nContenido de la sección con varias palabras para el ejemplo." for h in headings)
+    r = evaluate_text(tmp_path, text, "es")
+    assert [s.id for s in r.sections.values() if not s.found] == ["introduction"]
+    assert "missing_section" not in rules(r)

@@ -62,7 +62,19 @@ def detect_sections(doc: Document, rubric: dict, lang: str) -> dict[str, Section
 
     if "title" in sections:
         _infer_title(doc, sections["title"], first_section)
+    if "cover" in sections:
+        _infer_cover(doc, sections["cover"], first_section)
     return sections
+
+
+def _infer_cover(doc: Document, s: Section, cover_end: int | None) -> None:
+    """A cover page rarely has a «Cover» heading: it counts if the institution is named before the first section."""
+    if s.found:
+        return
+    before = [p for p in doc.paragraphs[:25] if cover_end is None or p.number < cover_end]
+    institutional = [p for p in before if any(normalize(p.text).startswith(k) for k in INSTITUTION)]
+    if institutional:
+        s.found, s.heading, s.paragraphs = True, institutional[0].text, [p.number for p in before]
 
 
 def _infer_title(doc: Document, s: Section, cover_end: int | None) -> None:

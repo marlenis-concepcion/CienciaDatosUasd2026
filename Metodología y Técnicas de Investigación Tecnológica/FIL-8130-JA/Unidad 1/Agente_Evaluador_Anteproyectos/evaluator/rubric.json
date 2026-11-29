@@ -1,0 +1,523 @@
+{
+  "name": {
+    "en": "Thesis proposal model for master's degrees in technology (Prof. José Ml. Amado, FIL-8130-JA)",
+    "es": "Modelo para la formulación de anteproyecto de tesis para maestrías en tecnología (Mtro. José Ml. Amado, FIL-8130-JA)"
+  },
+  "note": {
+    "en": "Starting rubric. Replace it with the course's «Thesis proposal outline» and «Proposal evaluation criteria»: edit this file or upload another one in the app. Texts may be plain strings or {\"en\": ..., \"es\": ...}.",
+    "es": "Rúbrica de partida. Sustitúyala por el «Esquema para el Anteproyecto de Tesis» y los «Criterios de Evaluación Anteproyecto» del curso: edite este archivo o cargue otro en la aplicación. Los textos pueden ser cadenas simples o {\"en\": ..., \"es\": ...}."
+  },
+  "scale": {
+    "4": {
+      "en": "Excellent: fully meets the criterion, with precision and evidence.",
+      "es": "Excelente: cumple el criterio por completo, con precisión y evidencia."
+    },
+    "3": {
+      "en": "Good: meets the criterion with minor details to improve.",
+      "es": "Bueno: cumple el criterio con detalles menores por mejorar."
+    },
+    "2": {
+      "en": "Developing: the criterion is present but incomplete or imprecise.",
+      "es": "En desarrollo: el criterio está presente pero incompleto o impreciso."
+    },
+    "1": {
+      "en": "Insufficient: the criterion is missing or does not meet expectations.",
+      "es": "Insuficiente: el criterio falta o no cumple lo esperado."
+    }
+  },
+  "criteria": [
+    {
+      "id": "title",
+      "weight": 5,
+      "name": {
+        "en": "Title",
+        "es": "Título"
+      },
+      "description": {
+        "en": "Clear and concise (ideally up to 20 words); states the object of study, the variables or phenomenon, the context and, if applicable, the data science technique.",
+        "es": "Claro, conciso (idealmente hasta 20 palabras), indica el objeto de estudio, las variables o el fenómeno, el contexto y, si aplica, la técnica de ciencia de datos."
+      }
+    },
+    {
+      "id": "summary",
+      "weight": 5,
+      "name": {
+        "en": "Abstract",
+        "es": "Resumen"
+      },
+      "description": {
+        "en": "Summarizes the problem, objective, method and expected contribution in one paragraph.",
+        "es": "Resume en un párrafo el problema, el objetivo, el método y el aporte esperado."
+      }
+    },
+    {
+      "id": "problem",
+      "weight": 10,
+      "name": {
+        "en": "Problem statement",
+        "es": "Planteamiento del problema"
+      },
+      "description": {
+        "en": "Describes the problem with data or evidence, its context, causes and consequences, and delimits it in time, place and population.",
+        "es": "Describe la situación problemática con datos o evidencia, el contexto, las causas y consecuencias, y delimita el problema en tiempo, espacio y población."
+      }
+    },
+    {
+      "id": "questions",
+      "weight": 5,
+      "name": {
+        "en": "Research questions",
+        "es": "Preguntas de investigación"
+      },
+      "description": {
+        "en": "Written as questions, derived from the problem, answerable by the study and aligned with the objectives.",
+        "es": "Formuladas como preguntas, derivadas del problema, respondibles con el estudio y alineadas con los objetivos."
+      }
+    },
+    {
+      "id": "objectives",
+      "weight": 10,
+      "name": {
+        "en": "Objectives",
+        "es": "Objetivos"
+      },
+      "description": {
+        "en": "One general objective and 2 to 5 specific ones, written with a measurable infinitive verb, consistent with the problem and achievable.",
+        "es": "Un objetivo general y entre 2 y 5 específicos, redactados con verbo en infinitivo medible, coherentes con el problema y alcanzables."
+      }
+    },
+    {
+      "id": "justification",
+      "weight": 10,
+      "name": {
+        "en": "Context and importance (justification)",
+        "es": "Contexto e importancia (justificación)"
+      },
+      "description": {
+        "en": "Explains the relevance, the theoretical, practical or social contribution, who benefits and the feasibility of the study.",
+        "es": "Explica la relevancia, el aporte teórico, práctico o social, a quién beneficia y la viabilidad del estudio."
+      }
+    },
+    {
+      "id": "scope",
+      "weight": 5,
+      "name": {
+        "en": "Scope and limitations",
+        "es": "Alcances y límites"
+      },
+      "description": {
+        "en": "States what the study covers (population, place, period, variables) and what it does not, and the limitations that may affect it.",
+        "es": "Indica qué abarca el estudio (población, lugar, período y variables), qué queda fuera y las limitaciones que pueden afectarlo."
+      }
+    },
+    {
+      "id": "variables",
+      "weight": 5,
+      "name": {
+        "en": "Operationalization of variables",
+        "es": "Operacionalización de las variables"
+      },
+      "description": {
+        "en": "Defines each variable conceptually and operationally, with dimensions, indicators and how they are measured, consistent with the objectives.",
+        "es": "Define cada variable de forma conceptual y operacional, con dimensiones, indicadores y forma de medición, coherentes con los objetivos."
+      }
+    },
+    {
+      "id": "framework",
+      "weight": 10,
+      "name": {
+        "en": "Theoretical framework and background",
+        "es": "Marco teórico y antecedentes"
+      },
+      "description": {
+        "en": "Presents relevant background and theories with up-to-date academic sources and defines the key concepts.",
+        "es": "Presenta antecedentes y teorías pertinentes, con fuentes académicas actualizadas, y define los conceptos clave."
+      }
+    },
+    {
+      "id": "methodology",
+      "weight": 15,
+      "name": {
+        "en": "Methodology",
+        "es": "Metodología"
+      },
+      "description": {
+        "en": "States approach, scope and design; population and sample; data sources; techniques and instruments; analysis or modeling plan; ethical considerations. It must answer the objectives.",
+        "es": "Indica enfoque, alcance y diseño; población y muestra; fuentes de datos; técnicas e instrumentos; plan de análisis o modelado; consideraciones éticas. Debe responder a los objetivos."
+      }
+    },
+    {
+      "id": "outline",
+      "weight": 3,
+      "name": {
+        "en": "Thematic outline",
+        "es": "Esquema temático"
+      },
+      "description": {
+        "en": "Presents a tentative table of contents of the thesis that follows from the objectives.",
+        "es": "Presenta un índice tentativo de la tesis que se desprende de los objetivos."
+      }
+    },
+    {
+      "id": "timeline",
+      "weight": 4,
+      "name": {
+        "en": "Timeline",
+        "es": "Cronograma"
+      },
+      "description": {
+        "en": "Realistic activities and times covering every stage of the study.",
+        "es": "Actividades y tiempos realistas que cubren todas las etapas del estudio."
+      }
+    },
+    {
+      "id": "budget",
+      "weight": 3,
+      "name": {
+        "en": "Budget",
+        "es": "Presupuesto"
+      },
+      "description": {
+        "en": "Lists the resources (human, technical, materials) with realistic costs and the source of funding.",
+        "es": "Detalla los recursos (humanos, técnicos y materiales) con costos realistas y la fuente de financiamiento."
+      }
+    },
+    {
+      "id": "apa",
+      "weight": 10,
+      "automatic": true,
+      "name": {
+        "en": "APA 7 style",
+        "es": "Normas APA 7"
+      },
+      "description": {
+        "en": "Citations and references following the APA 7th edition and document format. Scored by the agent's automatic rules.",
+        "es": "Citas y referencias según APA 7.ª edición y formato del documento. Se califica con las reglas automáticas del agente."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cover",
+      "required": true,
+      "name": {
+        "en": "Cover page",
+        "es": "Portada"
+      },
+      "aliases": [
+        "portada",
+        "cover page",
+        "title page",
+        "cover"
+      ]
+    },
+    {
+      "id": "summary",
+      "required": true,
+      "name": {
+        "en": "Abstract",
+        "es": "Resumen"
+      },
+      "aliases": [
+        "resumen",
+        "abstract",
+        "summary",
+        "resumen ejecutivo"
+      ]
+    },
+    {
+      "id": "title",
+      "required": true,
+      "name": {
+        "en": "Title",
+        "es": "Título"
+      },
+      "aliases": [
+        "title",
+        "proposal title",
+        "research title",
+        "topic",
+        "titulo",
+        "titulo del anteproyecto",
+        "titulo de la investigacion",
+        "tema"
+      ]
+    },
+    {
+      "id": "introduction",
+      "required": false,
+      "name": {
+        "en": "Introduction",
+        "es": "Introducción"
+      },
+      "aliases": [
+        "introduction",
+        "introduccion"
+      ]
+    },
+    {
+      "id": "problem",
+      "required": true,
+      "name": {
+        "en": "Problem statement",
+        "es": "Planteamiento del problema"
+      },
+      "aliases": [
+        "problem statement",
+        "statement of the problem",
+        "research problem",
+        "problem",
+        "planteamiento del problema",
+        "planteamiento",
+        "problema de investigacion",
+        "descripcion del problema"
+      ]
+    },
+    {
+      "id": "questions",
+      "required": true,
+      "name": {
+        "en": "Research questions",
+        "es": "Preguntas de investigación"
+      },
+      "aliases": [
+        "research questions",
+        "research question",
+        "questions",
+        "preguntas de investigacion",
+        "pregunta de investigacion",
+        "preguntas",
+        "sistematizacion del problema",
+        "formulacion del problema",
+        "interrogantes",
+        "interrogantes a responder",
+        "interrogantes de investigacion",
+        "problem formulation"
+      ]
+    },
+    {
+      "id": "objectives",
+      "required": true,
+      "name": {
+        "en": "Objectives",
+        "es": "Objetivos"
+      },
+      "aliases": [
+        "objectives",
+        "research objectives",
+        "general objective",
+        "specific objectives",
+        "objetivos",
+        "objetivos de la investigacion",
+        "objetivo general",
+        "objetivos especificos"
+      ]
+    },
+    {
+      "id": "justification",
+      "required": true,
+      "name": {
+        "en": "Justification",
+        "es": "Justificación"
+      },
+      "aliases": [
+        "justification",
+        "rationale",
+        "significance of the study",
+        "justificacion",
+        "justificacion e importancia",
+        "importancia del estudio",
+        "contexto e importancia de la investigacion",
+        "contexto e importancia",
+        "importancia de la investigacion",
+        "context and importance of the research",
+        "context and significance"
+      ]
+    },
+    {
+      "id": "scope",
+      "required": true,
+      "name": {
+        "en": "Scope and limitations",
+        "es": "Alcances y límites"
+      },
+      "aliases": [
+        "alcances y limites",
+        "alcance y limites",
+        "alcances y limitaciones",
+        "alcance y limitaciones",
+        "delimitacion",
+        "delimitacion y limitaciones",
+        "scope and limitations",
+        "scope and limits",
+        "delimitations"
+      ]
+    },
+    {
+      "id": "variables",
+      "required": true,
+      "name": {
+        "en": "Operationalization of variables",
+        "es": "Operacionalización de las variables"
+      },
+      "aliases": [
+        "operacionalizacion de las variables",
+        "operacionalizacion de variables",
+        "variables",
+        "operationalization of variables",
+        "operationalization of the variables",
+        "variables and indicators"
+      ]
+    },
+    {
+      "id": "framework",
+      "required": true,
+      "name": {
+        "en": "Theoretical framework",
+        "es": "Marco teórico"
+      },
+      "aliases": [
+        "theoretical framework",
+        "literature review",
+        "background",
+        "state of the art",
+        "conceptual framework",
+        "marco teorico",
+        "marco referencial",
+        "antecedentes",
+        "estado del arte",
+        "marco conceptual",
+        "revision de la literatura",
+        "marco teorico de referencia",
+        "marco teorico referencial"
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "required": false,
+      "name": {
+        "en": "Hypothesis (if required)",
+        "es": "Hipótesis (si se requiere)"
+      },
+      "aliases": [
+        "hypothesis",
+        "hypotheses",
+        "hipotesis",
+        "hipotesis de investigacion"
+      ]
+    },
+    {
+      "id": "methodology",
+      "required": true,
+      "name": {
+        "en": "Methodology",
+        "es": "Metodología"
+      },
+      "aliases": [
+        "methodology",
+        "methods",
+        "research design",
+        "materials and methods",
+        "metodologia",
+        "marco metodologico",
+        "diseno metodologico",
+        "metodo",
+        "materiales y metodos",
+        "metodologia y tecnica de investigacion",
+        "metodologia y tecnicas de investigacion",
+        "research methodology and techniques"
+      ]
+    },
+    {
+      "id": "outline",
+      "required": true,
+      "name": {
+        "en": "Thematic outline (tentative table of contents)",
+        "es": "Esquema temático (índice tentativo)"
+      },
+      "aliases": [
+        "esquema tematico",
+        "indice tentativo",
+        "esquema tentativo",
+        "esquema de contenido",
+        "tentative outline",
+        "thematic outline",
+        "tentative table of contents"
+      ]
+    },
+    {
+      "id": "timeline",
+      "required": true,
+      "name": {
+        "en": "Timeline",
+        "es": "Cronograma"
+      },
+      "aliases": [
+        "timeline",
+        "schedule",
+        "work plan",
+        "cronograma",
+        "cronograma de actividades",
+        "plan de trabajo"
+      ]
+    },
+    {
+      "id": "budget",
+      "required": true,
+      "name": {
+        "en": "Budget",
+        "es": "Presupuesto"
+      },
+      "aliases": [
+        "presupuesto",
+        "budget",
+        "costos",
+        "recursos y presupuesto"
+      ]
+    },
+    {
+      "id": "references",
+      "required": true,
+      "name": {
+        "en": "References",
+        "es": "Referencias"
+      },
+      "aliases": [
+        "references",
+        "reference list",
+        "bibliography",
+        "works cited",
+        "referencias",
+        "referencias bibliograficas",
+        "bibliografia",
+        "lista de referencias",
+        "bibliografia preliminar",
+        "preliminary bibliography"
+      ]
+    },
+    {
+      "id": "annexes",
+      "required": false,
+      "name": {
+        "en": "Annexes",
+        "es": "Anexos"
+      },
+      "aliases": [
+        "anexos",
+        "anexo",
+        "annexes",
+        "appendices",
+        "appendix"
+      ]
+    }
+  ],
+  "rules": {
+    "max_title_words": 20,
+    "min_specific_objectives": 2,
+    "max_specific_objectives": 5,
+    "min_references": 10,
+    "recency_years": 5,
+    "min_recent_percent": 50
+  },
+  "research_lines": []
+}

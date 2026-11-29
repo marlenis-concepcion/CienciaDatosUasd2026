@@ -254,7 +254,7 @@ TEXTS = {
         "en": """**HIPATIA** (Intelligent tool for the pre-evaluation of thesis proposals with AI and APA 7) is named after Hypatia of Alexandria, mathematician, astronomer and teacher.
 
 **What it does.** It reviews a thesis proposal and returns a report with:
-- **Structure:** whether the outline's sections are present (problem statement, questions, objectives, justification, framework, methodology, timeline, references) and whether the objectives start with a measurable infinitive verb.
+- **Structure:** whether the 15 required sections of Prof. José Ml. Amado's model are present (cover, abstract, topic, problem statement and formulation, objectives, context and importance, scope and limitations, operationalization of variables, theoretical framework, methodology, thematic outline, timeline, budget and preliminary bibliography) and whether the objectives start with a measurable infinitive verb.
 - **APA 7th edition:** reference list, in-text citations and, in Word files, the format (font, spacing, margins, indents, italics, page number).
 - **AI review (optional):** Claude scores each rubric criterion from 1 to 4, quoting evidence from the document, and assesses the coherence between problem, questions, objectives and methodology.
 
@@ -281,7 +281,7 @@ TEXTS = {
         "es": """**HIPATIA** (Herramienta Inteligente de Preevaluación de Anteproyectos de Tesis con IA y APA 7) lleva el nombre de Hipatia de Alejandría, matemática, astrónoma y maestra.
 
 **Qué hace.** Revisa un anteproyecto de tesis y devuelve un informe con:
-- **Estructura:** si están las secciones del esquema (planteamiento, preguntas, objetivos, justificación, marco teórico, metodología, cronograma y referencias) y si los objetivos empiezan con un verbo en infinitivo medible.
+- **Estructura:** si están las 15 secciones obligatorias del modelo del Mtro. José Ml. Amado (portada, resumen, tema, planteamiento y formulación del problema, objetivos, contexto e importancia, alcances y límites, operacionalización de las variables, marco teórico, metodología, esquema temático, cronograma, presupuesto y bibliografía preliminar) y si los objetivos empiezan con un verbo en infinitivo medible.
 - **Normas APA 7.ª edición:** lista de referencias, citas en el texto y, en archivos Word, el formato (fuente, interlineado, márgenes, sangrías, cursiva y número de página).
 - **Revisión con IA (opcional):** Claude califica cada criterio de la rúbrica de 1 a 4, citando evidencia del documento, y valora la coherencia entre problema, preguntas, objetivos y metodología.
 

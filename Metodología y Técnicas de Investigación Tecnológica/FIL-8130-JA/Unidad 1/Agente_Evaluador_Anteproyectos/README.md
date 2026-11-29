@@ -193,7 +193,17 @@ The **APA score** combines 40% well-formed references, 40% citations matched to 
 
 Texts may be plain strings or `{"en": …, "es": …}`.
 
-It is a starting rubric. To use the course's own, copy into that file the «Esquema para el Anteproyecto de Tesis» (proposal outline), the «Criterios de Evaluación Anteproyecto» (evaluation criteria) and the master's research lines. You can also upload the file in the app.
+The included rubric follows the course's **«Modelo para la formulación de anteproyecto de tesis para maestrías en tecnología»** (proposal model by Prof. José Ml. Amado). Its required sections are:
+
+- Cover page, abstract and topic.
+- I. Problem statement and II. Problem formulation (questions to answer).
+- III. Objectives and IV. Context and importance.
+- V. Scope and limitations and VI. Operationalization of variables.
+- VII. Theoretical framework and IX. Methodology and techniques.
+- X. Thematic outline, XI. Timeline and XII. Budget.
+- XIII. Preliminary bibliography.
+
+VIII. Hypothesis (if required) and XIV. Annexes are optional. Headings are recognized with or without Roman numerals, in capitals or not. If the instructor shares the «Criterios de Evaluación Anteproyecto», copy their weights into that file, or upload another rubric in the app.
 
 Each criterion contributes *weight × level ÷ 4* points. The automatic rules score the APA criterion. If a required section is missing, its criterion stays at level 1, whatever the AI says.
 
@@ -242,7 +252,7 @@ About the AI evaluation:
 python -m pytest -q tests       # or: python start.py --test
 ```
 
-The 44 tests cover the APA rules and the structure in both languages, the language settings, the reports, the AI evaluation with a fake client (no cost and no key) and the automatic references with fake Crossref answers (no internet).
+The 45 tests cover the APA rules and the structure in both languages, the language settings, the reports, the AI evaluation with a fake client (no cost and no key) and the automatic references with fake Crossref answers (no internet).
 
 `examples/` creates four proposals, one correct and one with errors in each language:
 

@@ -50,19 +50,26 @@ Work in this order and do not skip steps.
 
 Look for these sections. Headings may be in English or Spanish, numbered or not, and with similar names (shown in brackets).
 
-| Section | Required | Alternative names |
+| Section (Prof. José Ml. Amado's model) | Required | Alternative names |
 |---|---|---|
-| Title | Yes | Usually on the cover page, before the first section |
+| Cover page | Yes | Counts if the institution (university, faculty, program) appears before the first section |
+| Abstract | Yes | Summary, Resumen |
+| Topic (title) | Yes | Title, Research title, Tema; usually on the cover page |
 | Introduction | No | Introducción |
-| Problem statement | Yes | Statement of the problem, Research problem, Planteamiento del problema |
-| Research questions | Yes | Preguntas de investigación |
-| Objectives (general and specific) | Yes | Objetivos, Objetivo general, Objetivos específicos |
-| Justification | Yes | Rationale, Significance of the study, Justificación |
-| Theoretical framework | Yes | Literature review, Background, State of the art, Marco teórico, Antecedentes |
-| Hypothesis | No | Hipótesis |
-| Methodology | Yes | Methods, Research design, Metodología, Marco metodológico |
-| Timeline | Yes | Schedule, Work plan, Cronograma |
-| References | Yes | Referencias (a list titled «Bibliography» or «Bibliografía» is flagged in step B) |
+| I. Problem statement | Yes | Statement of the problem, Research problem, Planteamiento del problema |
+| II. Problem formulation · Questions to answer | Yes | Research questions, Formulación del problema, Interrogantes a responder |
+| III. Research objectives (general and specific) | Yes | Objectives, Objetivo general, Objetivos específicos |
+| IV. Context and importance of the research | Yes | Justification, Rationale, Significance of the study, Contexto e importancia de la investigación |
+| V. Scope and limitations | Yes | Scope and limits, Delimitations, Alcances y límites |
+| VI. Operationalization of variables | Yes | Variables and indicators, Operacionalización de las variables |
+| VII. Theoretical framework (background and conceptual framework) | Yes | Literature review, Background, State of the art, Marco teórico de referencia |
+| VIII. Hypothesis | No (if required) | Hipótesis |
+| IX. Research methodology and techniques | Yes | Methodology, Methods, Research design, Metodología y técnicas de investigación |
+| X. Thematic outline (tentative table of contents) | Yes | Tentative outline, Esquema temático, Índice tentativo |
+| XI. Timeline | Yes | Schedule, Work plan, Cronograma |
+| XII. Budget | Yes | Presupuesto |
+| XIII. Preliminary bibliography (references) | Yes | References, Referencias (step B flags that in APA 7 the list is titled «References») |
+| XIV. Annexes | No | Appendices, Anexos |
 
 Report as findings:
 
@@ -144,13 +151,18 @@ Report as findings:
 | Criterion | Weight | What a level 4 looks like |
 |---|---|---|
 | Title | 5 | Clear and concise (up to 20 words); states the object of study, the variables or phenomenon, the context and, if applicable, the data science technique |
-| Problem statement | 15 | Describes the problem with data or evidence, context, causes and consequences; delimits it in time, place and population |
+| Abstract | 5 | Summarizes the problem, objective, method and expected contribution in one paragraph |
+| Problem statement | 10 | Describes the problem with data or evidence, context, causes and consequences; delimits it in time, place and population |
 | Research questions | 5 | Written as questions, derived from the problem, answerable by the study and aligned with the objectives |
-| Objectives | 15 | One general and 2 to 5 specific objectives, with measurable infinitive verbs, consistent with the problem and achievable |
-| Justification | 10 | Relevance, theoretical, practical or social contribution, who benefits and feasibility |
-| Theoretical framework and background | 15 | Relevant background and theories, with up-to-date academic sources; defines the key concepts |
-| Methodology | 20 | Approach, scope and design; population and sample; data sources; techniques and instruments; analysis or modeling plan; ethics. It must answer the objectives |
-| Timeline | 5 | Realistic activities and times covering every stage |
+| Objectives | 10 | One general and 2 to 5 specific objectives, with measurable infinitive verbs, consistent with the problem and achievable |
+| Context and importance (justification) | 10 | Relevance, theoretical, practical or social contribution, who benefits and feasibility |
+| Scope and limitations | 5 | States what the study covers (population, place, period, variables), what it does not, and the limitations that may affect it |
+| Operationalization of variables | 5 | Defines each variable conceptually and operationally, with dimensions, indicators and how they are measured, consistent with the objectives |
+| Theoretical framework and background | 10 | Relevant background and theories, with up-to-date academic sources; defines the key concepts |
+| Methodology | 15 | Approach, scope and design; population and sample; data sources; techniques and instruments; analysis or modeling plan; ethics. It must answer the objectives |
+| Thematic outline | 3 | Presents a tentative table of contents of the thesis that follows from the objectives |
+| Timeline | 4 | Realistic activities and times covering every stage |
+| Budget | 3 | Lists the resources (human, technical, materials) with realistic costs and the source of funding |
 | APA 7 style | 10 | Scored from the APA score (step B), not by judgment |
 
 Scoring rules:

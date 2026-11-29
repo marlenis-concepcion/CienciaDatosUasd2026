@@ -50,19 +50,26 @@ Trabaja en este orden y no omitas pasos.
 
 Busca estas secciones. Los títulos pueden estar en español o en inglés, numerados o no, y con nombres parecidos (entre paréntesis).
 
-| Sección | Obligatoria | Nombres alternativos |
+| Sección (modelo del Mtro. José Ml. Amado) | Obligatoria | Nombres alternativos |
 |---|---|---|
-| Título | Sí | Suele estar en la portada, antes de la primera sección |
+| Portada | Sí | Cuenta si antes de la primera sección aparece la institución (universidad, facultad, maestría) |
+| Resumen | Sí | Abstract, Resumen ejecutivo |
+| Tema (título) | Sí | Título, Título de la investigación; suele estar en la portada |
 | Introducción | No | Introduction |
-| Planteamiento del problema | Sí | Problema de investigación, Descripción del problema, Problem statement |
-| Preguntas de investigación | Sí | Sistematización del problema, Research questions |
-| Objetivos (general y específicos) | Sí | Objetivo general, Objetivos específicos, Objectives |
-| Justificación | Sí | Justificación e importancia, Importancia del estudio, Rationale |
-| Marco teórico | Sí | Marco referencial, Antecedentes, Estado del arte, Literature review |
-| Hipótesis | No | Hypothesis |
-| Metodología | Sí | Marco metodológico, Diseño metodológico, Methodology |
-| Cronograma | Sí | Cronograma de actividades, Plan de trabajo, Timeline |
-| Referencias | Sí | References (una lista titulada «Bibliografía» o «Bibliography» se señala en el paso B) |
+| I. Planteamiento del problema | Sí | Problema de investigación, Descripción del problema, Problem statement |
+| II. Formulación del problema · Interrogantes a responder | Sí | Preguntas de investigación, Sistematización del problema, Research questions |
+| III. Objetivos de la investigación (general y específicos) | Sí | Objetivo general, Objetivos específicos, Objectives |
+| IV. Contexto e importancia de la investigación | Sí | Justificación, Justificación e importancia, Importancia del estudio, Rationale |
+| V. Alcances y límites | Sí | Alcances y limitaciones, Delimitación, Scope and limitations |
+| VI. Operacionalización de las variables | Sí | Variables, Operationalization of variables |
+| VII. Marco teórico de referencia (antecedentes y marco conceptual) | Sí | Marco teórico, Marco referencial, Antecedentes, Estado del arte, Literature review |
+| VIII. Hipótesis | No (si se requiere) | Hypothesis |
+| IX. Metodología y técnicas de investigación | Sí | Metodología, Marco metodológico, Diseño metodológico, Methodology |
+| X. Esquema temático (índice tentativo) | Sí | Índice tentativo, Esquema tentativo, Tentative outline |
+| XI. Cronograma | Sí | Cronograma de actividades, Plan de trabajo, Timeline |
+| XII. Presupuesto | Sí | Recursos y presupuesto, Budget |
+| XIII. Bibliografía preliminar (referencias) | Sí | Referencias, References (el paso B señala que en APA 7 la lista se titula «Referencias») |
+| XIV. Anexos | No | Anexo, Annexes, Appendices |
 
 Reporta como hallazgos:
 
@@ -144,13 +151,18 @@ Reporta como hallazgos:
 | Criterio | Peso | Cómo es un nivel 4 |
 |---|---|---|
 | Título | 5 | Claro y conciso (hasta 20 palabras); indica el objeto de estudio, las variables o el fenómeno, el contexto y, si aplica, la técnica de ciencia de datos |
-| Planteamiento del problema | 15 | Describe el problema con datos o evidencia, el contexto, las causas y consecuencias; lo delimita en tiempo, espacio y población |
+| Resumen | 5 | Resume en un párrafo el problema, el objetivo, el método y el aporte esperado |
+| Planteamiento del problema | 10 | Describe el problema con datos o evidencia, el contexto, las causas y consecuencias; lo delimita en tiempo, espacio y población |
 | Preguntas de investigación | 5 | Formuladas como preguntas, derivadas del problema, respondibles con el estudio y alineadas con los objetivos |
-| Objetivos | 15 | Un objetivo general y de 2 a 5 específicos, con verbos en infinitivo medibles, coherentes con el problema y alcanzables |
-| Justificación | 10 | Relevancia, aporte teórico, práctico o social, a quién beneficia y viabilidad |
-| Marco teórico y antecedentes | 15 | Antecedentes y teorías pertinentes, con fuentes académicas actualizadas; define los conceptos clave |
-| Metodología | 20 | Enfoque, alcance y diseño; población y muestra; fuentes de datos; técnicas e instrumentos; plan de análisis o modelado; ética. Debe responder a los objetivos |
-| Cronograma | 5 | Actividades y tiempos realistas que cubren todas las etapas |
+| Objetivos | 10 | Un objetivo general y de 2 a 5 específicos, con verbos en infinitivo medibles, coherentes con el problema y alcanzables |
+| Contexto e importancia (justificación) | 10 | Relevancia, aporte teórico, práctico o social, a quién beneficia y viabilidad |
+| Alcances y límites | 5 | Indica qué abarca el estudio (población, lugar, período y variables), qué queda fuera y las limitaciones que pueden afectarlo |
+| Operacionalización de las variables | 5 | Define cada variable de forma conceptual y operacional, con dimensiones, indicadores y forma de medición, coherentes con los objetivos |
+| Marco teórico y antecedentes | 10 | Antecedentes y teorías pertinentes, con fuentes académicas actualizadas; define los conceptos clave |
+| Metodología | 15 | Enfoque, alcance y diseño; población y muestra; fuentes de datos; técnicas e instrumentos; plan de análisis o modelado; ética. Debe responder a los objetivos |
+| Esquema temático | 3 | Presenta un índice tentativo de la tesis que se desprende de los objetivos |
+| Cronograma | 4 | Actividades y tiempos realistas que cubren todas las etapas |
+| Presupuesto | 3 | Detalla los recursos (humanos, técnicos y materiales) con costos realistas y la fuente de financiamiento |
 | Normas APA 7 | 10 | Se califica con el puntaje APA (paso B), no por criterio |
 
 Reglas para calificar:
