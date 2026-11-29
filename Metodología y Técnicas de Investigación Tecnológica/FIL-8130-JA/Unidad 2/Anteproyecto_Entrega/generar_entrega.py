@@ -14,6 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_LINE_SPACING, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
@@ -175,6 +176,30 @@ def centrado(d, texto, tam=12, negrita=False, antes=0, despues=0, fuente="Arial"
     r._element.rPr.rFonts.set(qn("w:eastAsia"), fuente)
 
 
+def nueva_seccion(d, formato: str, inicio: int):
+    """Salto de sección con su propia numeración: «lowerRoman» en las páginas preliminares, «decimal» desde la introducción."""
+    d.add_section(WD_SECTION.NEW_PAGE)
+    sectpr = d.sections[-1]._sectPr
+    for viejo in sectpr.findall(qn("w:pgNumType")):
+        sectpr.remove(viejo)
+    num = OxmlElement("w:pgNumType")
+    num.set(qn("w:fmt"), formato)
+    num.set(qn("w:start"), str(inicio))
+    sectpr.append(num)
+
+
+def numero_visible(pagina: int, introduccion: int) -> str:
+    """Número impreso de una página física: romano antes de la introducción, arábigo desde ella."""
+    if pagina >= introduccion:
+        return str(pagina - introduccion + 1)
+    valores = ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
+    out = ""
+    for valor, letra in valores:
+        while pagina >= valor:
+            out, pagina = out + letra, pagina - valor
+    return out
+
+
 def salto(d):
     d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
@@ -231,7 +256,7 @@ def portada(d):
 
     linea("Santo Domingo, D. N., República Dominicana", antes=30)
     linea(MES_ANIO)
-    salto(d)
+    nueva_seccion(d, "lowerRoman", 2)     # la portada cuenta como «i», pero no lleva número
 
 
 def bordes(propiedades, etiqueta, lados):
@@ -259,7 +284,9 @@ def indice(d, paginas: dict):
         p.paragraph_format.left_indent = Cm(0 if nivel == 1 else 1.0)
         p.paragraph_format.line_spacing = 1.5          # el índice cabe en una página
         p.paragraph_format.tab_stops.add_tab_stop(Cm(16.5), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-        p.add_run(f"{texto}\t{paginas.get(texto, '')}").bold = nivel == 1
+        n = paginas.get(texto)
+        visible = numero_visible(n, paginas["Introducción"]) if n else ""
+        p.add_run(f"{texto}\t{visible}").bold = nivel == 1
     salto(d)
 
 
@@ -361,7 +388,10 @@ def construir(paginas: dict):
     resumen(d, "Abstract", ABSTRACT, "Keywords: ", KEYWORDS)
     tablas = []
     for texto, nivel, lista in SECCIONES:
-        salto(d)
+        if texto == "Introducción":
+            nueva_seccion(d, "decimal", 1)
+        else:
+            salto(d)
         titulo(d, texto, nivel)
         bloques(d, lista, tablas)
     salto(d)
@@ -370,6 +400,8 @@ def construir(paginas: dict):
         p = d.add_paragraph()
         p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1.27), Cm(-1.27)
         cursiva(p, ref)
+    for i, seccion in enumerate(d.sections):      # solo la primera página de la portada va sin número
+        seccion.different_first_page_header_footer = i == 0
     d.save(str(SALIDA))
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(AQUI), str(SALIDA)],
                    check=True, capture_output=True)
