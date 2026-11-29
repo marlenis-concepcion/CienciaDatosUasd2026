@@ -1,7 +1,7 @@
 """Contenido del anteproyecto para entregar: el tema 1, con alcance global y la evidencia del mercado laboral."""
 
-TITULO = ('Aseguramiento y control de la calidad del software con inteligencia artificial: implicaciones para el ciclo de '
-          'pruebas y los roles del empleado dentro de una organización')
+TITULO = ('Aseguramiento y control de calidad del software con inteligencia artificial: implicaciones para '
+          'el ciclo de pruebas y los roles organizacionales')
 
 CUERPO = [('h1', 'Planteamiento del problema'),
  ('h2', 'Orígenes'),
