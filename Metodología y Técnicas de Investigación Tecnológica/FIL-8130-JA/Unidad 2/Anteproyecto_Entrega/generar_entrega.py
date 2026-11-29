@@ -66,8 +66,10 @@ RESUMEN = (
     "particular el ciclo de pruebas y los roles de los profesionales de QA como empleados de organizaciones de distintos "
     "países, en el período 2025-2027, en comparación con la etapa anterior a la pandemia y con la pandemia. La "
     "investigación tendrá un enfoque mixto, de alcance exploratorio y descriptivo con un componente correlacional, y combinará "
-    "una revisión sistemática de la literatura, una encuesta a profesionales de QA y entrevistas a líderes de equipo y gerentes "
-    "de calidad. Se espera mostrar, fase por fase, qué tareas de prueba automatiza la inteligencia artificial, cuáles cambian y "
+    "una revisión sistemática de la literatura, una encuesta a profesionales de QA, entrevistas a líderes de equipo y gerentes "
+    "de calidad, y una demostración práctica que recorrerá el ciclo de desarrollo y pruebas de una aplicación de pagos "
+    "digitales antes y después de la inteligencia artificial para medir el tiempo, la cobertura y los defectos, y los riesgos "
+    "de usarla sin supervisión experta. Se espera mostrar, fase por fase, qué tareas de prueba automatiza la inteligencia artificial, cuáles cambian y "
     "cuáles aparecen; describir los cambios en las funciones, las competencias y la carga de trabajo, y formular "
     "recomendaciones para organizar los roles de QA dentro de la organización sin perder calidad ni supervisión humana.")
 PALABRAS_CLAVE = ("inteligencia artificial, aseguramiento de la calidad, control de la calidad, pruebas de software, "
@@ -81,9 +83,53 @@ ALCANCES = [
           "evaluación de los resultados y el cierre (International Organization for Standardization, 2022), y las funciones, "
           "competencias y carga de trabajo de los profesionales que las realizan."),
     *TIPO,
+    ("h2", "Demostración práctica: antes y después de la inteligencia artificial"),
+    ("p", "Además de la encuesta y las entrevistas, el estudio incluirá una demostración práctica que recorrerá dos veces el "
+          "ciclo completo de desarrollo y pruebas de un mismo software: antes de la inteligencia artificial, con el trabajo "
+          "manual y la automatización escrita a mano, y después de la inteligencia artificial, con asistentes de inteligencia "
+          "artificial generativa en cada fase. Así se medirá cuánto tardaba el ciclo, cuánto tarda ahora, qué se cubre en cada "
+          "caso y qué riesgos aparecen."),
+    ("p", "El software de ejemplo será una aplicación web de pagos digitales creada para el estudio, con datos ficticios, que "
+          "permitirá registrarse e iniciar sesión, consultar el saldo, transferir dinero entre cuentas y ver el historial de "
+          "movimientos. Sus requisitos se escribirán como historias de usuario con criterios de aceptación y se trabajarán en "
+          "sprints de Scrum (Schwaber y Sutherland, 2020). La automatización usará un marco de pruebas de extremo a extremo "
+          "para aplicaciones web, como Playwright o Selenium, pruebas de la interfaz de programación (API) y un flujo de "
+          "integración y entrega continuas que ejecute las pruebas en cada cambio (Forsgren et al., 2018). La Tabla 2 resume "
+          "cómo se realizará cada fase en los dos escenarios."),
+    ("leyenda", "Fases del ciclo de pruebas antes y después de la inteligencia artificial en la demostración"),
+    ("tabla4", [
+        ["Fase", "Antes de la IA", "Después de la IA", "Riesgo y control experto"],
+        ["Análisis de requisitos", "El QA lee las historias de usuario y anota dudas y criterios de aceptación.",
+         "La IA resume las historias, detecta ambigüedades y propone criterios de aceptación.",
+         "Puede inventar requisitos; el QA y el analista de negocios los validan con el dueño del producto."],
+        ["Diseño de casos de prueba", "Casos escritos a mano con técnicas como particiones de equivalencia y valores límite.",
+         "La IA genera casos positivos, negativos y de borde a partir de las historias.",
+         "Casos duplicados o irrelevantes; el QA revisa la cobertura de los requisitos."],
+        ["Datos de prueba", "Datos creados a mano.", "La IA genera datos sintéticos de cuentas, montos y fechas.",
+         "Datos inválidos o poco realistas; se validan las reglas del negocio y nunca se usan datos reales."],
+        ["Automatización", "El ingeniero de automatización programa cada script.",
+         "La IA genera los scripts de interfaz y de API y propone correcciones cuando cambia un localizador.",
+         "Aserciones que siempre pasan, localizadores frágiles o pruebas que validan un comportamiento incorrecto; un "
+         "experto revisa el código."],
+        ["Ejecución e integración continua", "Ejecución manual o programada; el flujo se configura a mano.",
+         "El flujo de CI/CD ejecuta las pruebas en cada cambio; la IA ayuda a escribir su configuración.",
+         "Pruebas inestables que bloquean las entregas; se vigilan y se aíslan."],
+        ["Reporte de defectos", "El QA redacta cada defecto y busca su causa.",
+         "La IA agrupa los fallos, resume los registros y redacta el reporte.",
+         "Diagnósticos equivocados; el QA confirma el defecto antes de reportarlo."],
+        ["Cierre", "Informe de pruebas elaborado a mano.", "Informe generado con las métricas del flujo.",
+         "Métricas engañosas, como una cobertura alta con aserciones débiles; el líder revisa la calidad real."],
+    ]),
+    ("p", "En cada escenario se registrará el tiempo de cada fase, el número de casos y de scripts, la cobertura de requisitos "
+          "y de código, los defectos detectados y los que escapan, y las pruebas incorrectas o inestables. El escenario después "
+          "de la inteligencia artificial se ejecutará dos veces, con la revisión de un profesional experto y sin ella. Así se "
+          "podrá mostrar que la inteligencia artificial acelera el ciclo y cubre más casos, pero que, si se le deja todo sin "
+          "supervisión, puede echar a perder la calidad: las pruebas generadas pueden ser incorrectas o verificar poco "
+          "(Schäfer et al., 2024; Wang et al., 2024), y las empresas que ya las usan mantienen filtros y revisión humana "
+          "(Alshahwan et al., 2024)."),
     ("h2", "Límites"),
-    ("li", "No se evaluará el desempeño técnico de herramientas concretas de inteligencia artificial: el estudio se centra en "
-           "las personas y en la organización del trabajo."),
+    ("li", "La demostración usará una aplicación propia con datos ficticios: ilustra el efecto de la inteligencia artificial en "
+           "un caso controlado, no equivale a medir un proyecto real y no compara marcas de herramientas."),
     ("li", "La muestra será no probabilística, por lo que los resultados describirán a los participantes y no podrán "
            "generalizarse a todos los países ni a todas las empresas."),
     ("li", "La participación dependerá del acceso a internet y del alcance de las redes profesionales, por lo que algunos países "
@@ -96,8 +142,8 @@ ALCANCES = [
 ]
 
 OPERACIONALIZACION = [
-    ("p", "Las variables se derivan de la hipótesis de trabajo, que se presenta en la sección VIII."),
-    ("p", "La Tabla 2 define cada variable y muestra sus indicadores y el instrumento con que se medirán."),
+    ("p", "Las variables se derivan de las hipótesis de trabajo, que se presentan en la sección VIII."),
+    ("p", "La Tabla 3 define cada variable y muestra sus indicadores y el instrumento con que se medirán."),
     ("leyenda", "Operacionalización de las variables"),
     ("tabla4", [
         ["Variable", "Definición conceptual", "Indicadores", "Instrumento"],
@@ -115,13 +161,24 @@ OPERACIONALIZACION = [
          "automatización y a las tareas del otro rol; horas de "
          "trabajo semanales; competencias exigidas en las ofertas de empleo; defectos que llegan a producción.",
          "Encuesta; análisis de ofertas de empleo; entrevistas."],
+        ["Independiente de la demostración: escenario del ciclo",
+         "Forma de realizar el ciclo de desarrollo y pruebas de un mismo software: antes de la IA, después de la IA con "
+         "revisión experta y después de la IA sin ella.",
+         "Escenario aplicado en cada ejecución de la demostración.",
+         "Protocolo de la demostración."],
+        ["Dependiente de la demostración: eficiencia y calidad del ciclo",
+         "Tiempo, alcance y exactitud con que el ciclo verifica el software (International Software Testing Qualifications "
+         "Board, 2023).",
+         "Horas por fase del STLC; casos y scripts creados; cobertura de requisitos y de código; defectos detectados y "
+         "escapados; pruebas incorrectas o inestables; tiempo de revisión humana.",
+         "Registro de tiempos; informes de cobertura y de ejecución del flujo de CI/CD."],
         ["Control",
          "Características de la empresa y del profesional que pueden influir en la relación entre las variables.",
          "Tamaño de la empresa; sector; años de experiencia; metodología de desarrollo (ágil o tradicional).",
          "Preguntas de perfil de la encuesta."],
     ]),
     ("p", "Además de la encuesta y las entrevistas, los indicadores se completarán con las fuentes de datos secundarios de "
-          "la Tabla 3."),
+          "la Tabla 4."),
     ("leyenda", "Fuentes de datos secundarios"),
     FUENTES,
 ]
@@ -134,8 +191,10 @@ ABSTRACT = (
     "analyze how artificial intelligence is transforming software quality assurance and quality control, particularly the "
     "testing life cycle and the roles of QA professionals as employees of organizations in different countries, in the "
     "2025-2027 period, compared with the stage before the pandemic and with the pandemic itself. The research will follow a mixed-methods approach, exploratory and descriptive in scope with a "
-    "correlational component, combining a systematic literature review, a survey of QA professionals and interviews with team "
-    "leads and quality managers. It is expected to show, phase by phase, which testing tasks artificial intelligence automates, "
+    "correlational component, combining a systematic literature review, a survey of QA professionals, interviews with team "
+    "leads and quality managers, and a hands-on demonstration that runs the development and testing cycle of a digital "
+    "payments application before and after artificial intelligence to measure time, coverage and defects, and the risks of "
+    "using it without expert oversight. It is expected to show, phase by phase, which testing tasks artificial intelligence automates, "
     "which ones change and which ones emerge; to describe the changes in functions, skills and workload; and to make "
     "recommendations for organizing QA roles within the organization without losing quality or human oversight.")
 KEYWORDS = ("artificial intelligence, quality assurance, quality control, software testing, software development life cycle "
@@ -149,7 +208,8 @@ INTRODUCCION = [
     ("p", "El documento sigue el modelo de anteproyecto de tesis de la asignatura. La sección I plantea el problema, con sus "
           "orígenes y su descripción; la sección II formula las interrogantes a responder; la sección III presenta el "
           "objetivo general y los específicos; la sección IV expone el contexto y la importancia de la investigación; la "
-          "sección V define sus alcances y límites, y la sección VI operacionaliza las variables a partir de la hipótesis de "
+          "sección V define sus alcances y límites, incluida una demostración práctica del ciclo de desarrollo y pruebas antes y "
+          "después de la inteligencia artificial, y la sección VI operacionaliza las variables a partir de la hipótesis de "
           "trabajo; la sección VII presenta el marco teórico de referencia, con los antecedentes y el marco conceptual, y la "
           "sección VIII, la hipótesis. La sección XIII reúne las referencias. Las secciones IX a XII y XIV están marcadas "
           "«En proceso»: la metodología, el esquema temático, el "
@@ -236,7 +296,7 @@ def portada(d):
     for i, parte in enumerate(tema1.TITULO.split(": ", 1)):
         linea(parte[0].upper() + parte[1:] + (":" if i == 0 else ""), antes=26 if i == 0 else 0)
     linea("Anteproyecto de tesis para optar por el título de:", antes=26)
-    linea("Magíster en Ciencia de Datos")
+    linea("Magíster en Ciencia de Datos e Inteligencia Artificial")
     linea("Sustentante:", antes=26)
     linea(AUTORA)
     linea("Asesor:", antes=22)

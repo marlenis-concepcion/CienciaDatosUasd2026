@@ -120,8 +120,8 @@ CUERPO = [('h1', 'Planteamiento del problema'),
   'anterior a la pandemia y con la pandemia?'),
  ('li', '¿Qué factores organizacionales, entre ellos la reducción de costos, impulsan la fusión del rol de QA con otros roles?'),
  ('li',
-  '¿Qué efectos perciben los profesionales y los líderes de equipo de la fusión de roles en el ciclo de pruebas y en la calidad '
-  'del software?'),
+  '¿Cuánto cambian el tiempo del ciclo de desarrollo y pruebas, la cobertura y la calidad del software antes y después de la '
+  'inteligencia artificial, y qué riesgos aparecen cuando se usa sin la supervisión de un profesional experto?'),
  ('li',
   '¿Qué recomendaciones permitirían organizar los roles y las tareas de QA con inteligencia artificial sin perder calidad ni '
   'supervisión humana?'),
@@ -142,8 +142,9 @@ CUERPO = [('h1', 'Planteamiento del problema'),
  ('li',
   'Determinar los factores organizacionales, entre ellos la reducción de costos, que impulsan la fusión del rol de QA con otros roles.'),
  ('li',
-  'Evaluar los efectos que perciben los profesionales y los líderes de equipo de la fusión de roles en el ciclo de pruebas y en '
-  'la calidad del software.'),
+  'Evaluar, mediante una demostración práctica antes y después de la inteligencia artificial y la percepción de los '
+  'profesionales y los líderes de equipo, los efectos en el tiempo del ciclo de desarrollo y pruebas, la cobertura y la '
+  'calidad del software, incluidos los riesgos de usarla sin supervisión experta.'),
  ('li',
   'Formular recomendaciones para organizar los roles y las tareas de QA con inteligencia artificial, manteniendo la calidad y la '
   'supervisión humana.'),
@@ -336,25 +337,34 @@ MARCO_TEORICO = [
 
 HIPOTESIS_SECCION = [
  ('p',
-  'Como el estudio tiene un componente correlacional, se plantea una hipótesis de trabajo sobre la relación entre la adopción '
-  'de la inteligencia artificial y la transformación de los roles de QA, y su hipótesis nula (Hernández-Sampieri y Mendoza '
-  'Torres, 2018).'),
+  'Como el estudio tiene un componente correlacional y una demostración práctica, se plantean dos hipótesis de trabajo con '
+  'sus hipótesis nulas: la primera, sobre la relación entre la adopción de la inteligencia artificial y la transformación de '
+  'los roles de QA; la segunda, sobre el efecto de la inteligencia artificial en el ciclo de desarrollo y pruebas '
+  '(Hernández-Sampieri y Mendoza Torres, 2018).'),
  ('p',
   'H1: En las empresas de software, un mayor nivel de adopción de inteligencia artificial en la automatización de pruebas se '
   'asocia con la fusión del rol de QA con otros roles (automatización, desarrollo, DevOps, análisis de negocios o gestión de '
   'proyectos), y con un aumento de la carga de trabajo y de las competencias exigidas a cada profesional.'),
  ('p',
-  'H0: En las empresas de software, el nivel de adopción de inteligencia artificial en la automatización de pruebas no se '
+  'H01: En las empresas de software, el nivel de adopción de inteligencia artificial en la automatización de pruebas no se '
   'asocia con la fusión del rol de QA con otros roles ni con cambios en la carga de trabajo y en las competencias exigidas a '
   'cada profesional.'),
- ('p', 'Las variables de la hipótesis se operacionalizan en la sección VI (Tabla 2).'),
+ ('p',
+  'H2: En la demostración práctica, el ciclo de desarrollo y pruebas después de la inteligencia artificial tarda menos y cubre '
+  'más requisitos que el ciclo antes de la inteligencia artificial; sin la revisión de un profesional experto, deja escapar '
+  'más defectos que con ella.'),
+ ('p',
+  'H02: En la demostración práctica, el ciclo después de la inteligencia artificial no difiere del ciclo antes de ella en '
+  'tiempo ni en cobertura de requisitos, y la revisión experta no cambia el número de defectos que escapan.'),
+ ('p', 'Las variables de las hipótesis se operacionalizan en la sección VI (Tabla 3).'),
 ]
 
 # Capítulos del modelo que se desarrollarán en los avances siguientes.
 EN_PROCESO = {
  'IX. Metodología y técnicas de investigación':
   'el enfoque, el alcance y el diseño de la investigación; la población y la muestra; las técnicas e instrumentos (revisión '
-  'sistemática de la literatura, encuesta y entrevistas); el plan de análisis de los datos y las consideraciones éticas',
+  'sistemática de la literatura, encuesta y entrevistas); el protocolo de la demostración práctica antes y después de la '
+  'inteligencia artificial; el plan de análisis de los datos y las consideraciones éticas',
  'X. Esquema temático (índice tentativo)': 'el índice tentativo de la tesis, organizado en capítulos a partir de los objetivos',
  'XI. Cronograma': 'las actividades de cada etapa de la investigación y su duración',
  'XII. Presupuesto': 'los recursos humanos, técnicos y materiales, sus costos y la fuente de financiamiento',
