@@ -3,9 +3,9 @@
 **Asignatura:** FIL-8130-JA · Metodología y Técnicas de Investigación Tecnológica · UASD
 **Sustentante:** Marlenis Judith Concepción Cuevas · **Asesor:** Mtro. José Ml. Amado
 
-**Tema:** Automatización de software con inteligencia artificial: implicaciones para el ciclo de pruebas y los roles de QA.
+**Tema:** Aseguramiento y control de la calidad del software con inteligencia artificial: implicaciones para el ciclo de pruebas y los roles del empleado dentro de una organización.
 
-El estudio tiene alcance global (profesionales de QA de distintos países) y se apoya en la evidencia del mercado laboral: despidos (Layoffs.fyi), ofertas de empleo y perfiles de LinkedIn, AI Index y estudios con vacantes, nóminas y currículos.
+El estudio tiene alcance global (profesionales de QA de distintos países, incluidos los puestos que combinan QA con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos) y se apoya en la evidencia del mercado laboral: despidos (Layoffs.fyi), ofertas de empleo y perfiles de LinkedIn, AI Index y estudios con vacantes, nóminas y currículos.
 
 Sigue el orden del modelo de anteproyecto del Prof. Amado hasta la parte pedida: portada, índice, resumen, tema, I. Planteamiento del problema, II. Formulación del problema (interrogantes a responder), III. Objetivos, IV. Contexto e importancia, V. Alcances y límites, VI. Operacionalización de las variables y referencias en APA 7. El marco teórico, la metodología, el esquema temático, el cronograma y el presupuesto corresponden a los avances siguientes.
 

@@ -54,17 +54,19 @@ FUENTES = bloques_de("Fuentes de información")[1]
 
 RESUMEN = (
     "Las empresas de software incorporan herramientas de inteligencia artificial generativa en las pruebas y, para reducir "
-    "costos, muchas fusionan los roles de QA manual y de QA de automatización en un solo perfil; las ofertas de empleo ya "
-    "piden perfiles que dominen ambas funciones y la inteligencia artificial. Este anteproyecto propone "
-    "analizar cómo la automatización de pruebas basada en inteligencia artificial está transformando el ciclo de pruebas de "
-    "software y los roles de los profesionales de QA en empresas de software de distintos países, en el período 2026-2027. La "
+    "costos, muchas fusionan el rol de QA con otros en un solo puesto: automatización, desarrollo, DevOps, análisis de "
+    "negocios o gestión de proyectos. Las ofertas de empleo ya "
+    "piden perfiles que dominen varias funciones y la inteligencia artificial. Este anteproyecto propone "
+    "analizar cómo la inteligencia artificial está transformando el aseguramiento y el control de la calidad del software, en "
+    "particular el ciclo de pruebas y los roles de los profesionales de QA como empleados de organizaciones de distintos "
+    "países, en el período 2026-2027. La "
     "investigación tendrá un enfoque mixto, de alcance exploratorio y descriptivo con un componente correlacional, y combinará "
     "una revisión sistemática de la literatura, una encuesta a profesionales de QA y entrevistas a líderes de equipo y gerentes "
     "de calidad. Se espera mostrar, fase por fase, qué tareas de prueba automatiza la inteligencia artificial, cuáles cambian y "
     "cuáles aparecen; describir los cambios en las funciones, las competencias y la carga de trabajo, y formular "
-    "recomendaciones para organizar los roles de QA sin perder calidad ni supervisión humana.")
-PALABRAS_CLAVE = ("inteligencia artificial, pruebas de software, aseguramiento de la calidad, automatización de pruebas, "
-                  "roles de QA")
+    "recomendaciones para organizar los roles de QA dentro de la organización sin perder calidad ni supervisión humana.")
+PALABRAS_CLAVE = ("inteligencia artificial, aseguramiento de la calidad, control de la calidad, pruebas de software, "
+                  "roles de QA, DevOps")
 
 ALCANCES = [
     ("h2", "Alcances"),
@@ -99,9 +101,11 @@ OPERACIONALIZACION = [
          "de las herramientas; inversión en herramientas de IA.",
          "Encuesta a profesionales de QA; entrevistas a líderes de equipo."],
         ["Dependiente: transformación de los roles de QA",
-         "Cambio en las tareas, las competencias y la carga de trabajo de los puestos de QA, entendido como desplazamiento y "
+         "Cambio en las tareas, las competencias y la carga de trabajo de los puestos de QA, incluida su combinación con "
+         "otros roles, entendido como desplazamiento y "
          "creación de tareas (Acemoglu y Restrepo, 2019).",
-         "Número de funciones por puesto; proporción del tiempo dedicado a pruebas manuales y a automatización; horas de "
+         "Roles combinados en el puesto; número de funciones; proporción del tiempo dedicado a pruebas manuales, a "
+         "automatización y a las tareas del otro rol; horas de "
          "trabajo semanales; competencias exigidas en las ofertas de empleo; defectos que llegan a producción.",
          "Encuesta; análisis de ofertas de empleo; entrevistas."],
         ["Control",

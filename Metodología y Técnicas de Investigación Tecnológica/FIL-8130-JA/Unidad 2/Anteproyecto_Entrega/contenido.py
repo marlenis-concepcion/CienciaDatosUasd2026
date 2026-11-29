@@ -1,6 +1,7 @@
 """Contenido del anteproyecto para entregar: el tema 1, con alcance global y la evidencia del mercado laboral."""
 
-TITULO = 'Automatización de software con inteligencia artificial: implicaciones para el ciclo de pruebas y los roles de QA'
+TITULO = ('Aseguramiento y control de la calidad del software con inteligencia artificial: implicaciones para el ciclo de '
+          'pruebas y los roles del empleado dentro de una organización')
 
 CUERPO = [('h1', 'Planteamiento del problema'),
  ('h2', 'Orígenes'),
@@ -33,7 +34,11 @@ CUERPO = [('h1', 'Planteamiento del problema'),
   'reorganizan sus equipos para hacer más con menos personal. En las pruebas, esto se refleja en perfiles que combinan funciones '
   'antes separadas. El ingeniero de desarrollo en pruebas (SDET, por sus siglas en inglés), que surgió en empresas como '
   'Microsoft y Google para unir la programación y las pruebas (Page et al., 2008; Whittaker et al., 2012), se ha convertido en '
-  'el modelo de un puesto que diseña, ejecuta y automatiza pruebas. Las estadísticas laborales presentan en un mismo perfil '
+  'el modelo de un puesto que diseña, ejecuta y automatiza pruebas. La combinación ya no se limita a la programación: con '
+  'DevOps, las pruebas se integran en la entrega continua y el profesional de QA mantiene también los flujos de integración y '
+  'despliegue (Forsgren et al., 2018); y en los equipos ágiles se le pide además definir requisitos y criterios de aceptación, '
+  'tareas propias del analista de negocios (International Institute of Business Analysis, 2015), o coordinar entregas y '
+  'riesgos, propias de la gestión de proyectos (Project Management Institute, 2021). Las estadísticas laborales presentan en un mismo perfil '
   'ocupacional a los desarrolladores de software, los analistas de aseguramiento de la calidad y los probadores (U.S. Bureau of '
   'Labor Statistics, s.f.), y los informes del sector señalan una adopción creciente de la inteligencia artificial en el '
   'desarrollo y en las pruebas (Capgemini et al., 2023; Stack Overflow, 2024; World Economic Forum, 2025).'),
@@ -60,29 +65,31 @@ CUERPO = [('h1', 'Planteamiento del problema'),
   'Cuando un solo profesional debe encargarse de las pruebas manuales, la automatización y la mejora del proceso, esta '
   'distinción puede perderse.'),
  ('p',
-  'En la práctica profesional se observa que muchas empresas, para reducir costos, fusionan los roles de QA manual y de QA de '
-  'automatización en un solo perfil que diseña, ejecuta y automatiza pruebas, y que además debe dominar herramientas de '
+  'En la práctica profesional se observa que muchas empresas, para reducir costos, fusionan el rol de QA con otros en un solo '
+  'puesto: QA con automatización, QA con desarrollo, QA con DevOps, o QA con análisis de negocios o gestión de proyectos. El '
+  'empleado diseña, ejecuta y automatiza pruebas, asume además las tareas del otro rol y debe dominar herramientas de '
   'inteligencia artificial. No está claro qué efectos tiene esa fusión en las fases del ciclo de pruebas, en la carga de trabajo '
   'y las competencias de los profesionales, ni en la calidad del software. La literatura sobre inteligencia artificial en '
   'pruebas se centra en las técnicas y advierte que las pruebas generadas pueden ser incorrectas o verificar poco (Schäfer et '
   'al., 2024; Wang et al., 2024), pero estudia menos a las personas que las supervisan, y los estudios sobre el empleo usan '
   'datos agregados que no muestran cómo cambia, tarea por tarea, el trabajo de los equipos de QA.'),
  ('p',
-  'Esta investigación se delimita a profesionales de QA manual, de QA de automatización y de perfil mixto que trabajan en '
+  'Esta investigación se delimita a profesionales de QA y de perfiles combinados (QA con automatización, desarrollo, DevOps, '
+  'análisis de negocios o gestión de proyectos) que trabajan en '
   'empresas de software y departamentos de tecnología de distintos países, con participación a distancia mediante una encuesta '
   'en línea y entrevistas virtuales; a las herramientas de inteligencia artificial generativa disponibles entre 2023 y 2026, y '
   'al período 2026-2027.'),
  ('h1', 'Preguntas de investigación'),
  ('h2', 'Pregunta general'),
  ('p',
-  '¿Cómo está transformando la automatización de pruebas basada en inteligencia artificial el ciclo de pruebas de software y los '
-  'roles de los profesionales de QA manual y de automatización?'),
+  '¿Cómo está transformando la inteligencia artificial el aseguramiento y el control de la calidad del software, en particular '
+  'el ciclo de pruebas y los roles que desempeñan los profesionales de QA como empleados dentro de las organizaciones?'),
  ('h2', 'Preguntas específicas'),
  ('li', '¿Qué técnicas y herramientas de inteligencia artificial se aplican en cada fase del ciclo de pruebas?'),
  ('li',
-  '¿Cómo han cambiado las funciones, las competencias y la carga de trabajo de los profesionales de QA manual y de '
-  'automatización?'),
- ('li', '¿Qué factores organizacionales, entre ellos la reducción de costos, impulsan la fusión de los roles de QA?'),
+  '¿Cómo han cambiado las funciones, las competencias y la carga de trabajo de los profesionales de QA cuando su puesto se '
+  'combina con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos?'),
+ ('li', '¿Qué factores organizacionales, entre ellos la reducción de costos, impulsan la fusión del rol de QA con otros roles?'),
  ('li',
   '¿Qué efectos perciben los profesionales y los líderes de equipo de la fusión de roles en el ciclo de pruebas y en la calidad '
   'del software?'),
@@ -92,18 +99,18 @@ CUERPO = [('h1', 'Planteamiento del problema'),
  ('h1', 'Objetivos'),
  ('h2', 'Objetivo general'),
  ('p',
-  'Analizar cómo la automatización de pruebas basada en inteligencia artificial está transformando el ciclo de pruebas de '
-  'software y los roles de los profesionales de QA manual y de automatización en empresas de software de distintos países, en '
-  'el período 2026-2027.'),
+  'Analizar cómo la inteligencia artificial está transformando el aseguramiento y el control de la calidad del software, en '
+  'particular el ciclo de pruebas y los roles de los profesionales de QA como empleados de organizaciones de distintos países, '
+  'en el período 2026-2027.'),
  ('h2', 'Objetivos específicos'),
  ('li',
   'Identificar las técnicas y herramientas de inteligencia artificial aplicadas en cada fase del ciclo de pruebas mediante una '
   'revisión sistemática de la literatura.'),
  ('li',
-  'Describir los cambios en las funciones, las competencias y la carga de trabajo de los profesionales de QA manual y de '
-  'automatización.'),
+  'Describir los cambios en las funciones, las competencias y la carga de trabajo de los profesionales de QA cuando su puesto '
+  'se combina con automatización, desarrollo, DevOps, análisis de negocios o gestión de proyectos.'),
  ('li',
-  'Determinar los factores organizacionales, entre ellos la reducción de costos, que impulsan la fusión de los roles de QA.'),
+  'Determinar los factores organizacionales, entre ellos la reducción de costos, que impulsan la fusión del rol de QA con otros roles.'),
  ('li',
   'Evaluar los efectos que perciben los profesionales y los líderes de equipo de la fusión de roles en el ciclo de pruebas y en '
   'la calidad del software.'),
@@ -136,7 +143,7 @@ CUERPO = [('h1', 'Planteamiento del problema'),
   'formación.'),
  ('h2', 'Motivos'),
  ('p',
-  'La autora trabaja en el área de QA manual y de automatización y vive de primera mano la fusión de roles que describe este '
+  'La autora trabaja en el área de QA manual y de automatización, y vive de primera mano la fusión de roles que describe este '
   'estudio. Su tesis de la Maestría en Negocios y Relaciones Económicas Internacionales analizó cómo la innovación cambió las '
   'operaciones de las empresas de tecnología después de la pandemia; esta investigación continúa esa línea, ahora centrada en el '
   'efecto de la inteligencia artificial en los puestos de QA.'),
@@ -149,7 +156,8 @@ CUERPO = [('h1', 'Planteamiento del problema'),
  ('h1', 'Hipótesis'),
  ('p',
   'H1: En las empresas de software, un mayor nivel de adopción de inteligencia artificial en la automatización '
-  'de pruebas se asocia con la fusión de los roles de QA manual y de automatización, y con un aumento de la carga de trabajo y '
+  'de pruebas se asocia con la fusión del rol de QA con otros roles (automatización, desarrollo, DevOps, análisis de negocios o '
+  'gestión de proyectos), y con un aumento de la carga de trabajo y '
   'de las competencias exigidas a cada profesional.'),
  ('h2', 'Variables e indicadores'),
  ('tabla',
@@ -158,7 +166,8 @@ CUERPO = [('h1', 'Planteamiento del problema'),
     'Fases del ciclo de pruebas que usan IA; proporción de casos o scripts de prueba generados con IA; frecuencia de uso de las '
     'herramientas; inversión en herramientas de IA.'],
    ['Dependiente: transformación de los roles de QA',
-    'Número de funciones por puesto; proporción del tiempo dedicado a pruebas manuales y a automatización; horas de trabajo '
+    'Roles combinados en el puesto; número de funciones por puesto; proporción del tiempo dedicado a pruebas manuales, a '
+    'automatización y a las tareas del otro rol; horas de trabajo '
     'semanales; competencias exigidas en las ofertas de empleo; percepción de la calidad (defectos que llegan a producción).'],
    ['Control',
     'Tamaño de la empresa; sector; años de experiencia del profesional; metodología de desarrollo (ágil o tradicional).']]),
@@ -174,7 +183,7 @@ CUERPO = [('h1', 'Planteamiento del problema'),
    ['Occupational Outlook Handbook (U.S. Bureau of Labor Statistics, s.f.)',
     'Funciones, formación, salarios y proyecciones de empleo de desarrolladores, analistas de QA y probadores. Definición y '
     'comparación de los puestos.'],
-   ['Ofertas de empleo de QA, QA de automatización y SDET',
+   ['Ofertas de empleo de QA, QA de automatización, SDET, QA con DevOps y QA con análisis de negocios o gestión de proyectos',
     'Funciones y competencias que piden las empresas en LinkedIn y otros portales de empleo internacionales. Evidencia directa '
     'de la fusión de roles y de la forma de contratar.'],
    ['Work Change Report y Work Trend Index (LinkedIn Economic Graph, 2025; Microsoft y LinkedIn, 2024)',
@@ -217,6 +226,8 @@ REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Arti
  'Fan, A., Gokkaya, B., Harman, M., Lyubarskiy, M., Sengupta, S., Yoo, S., y Zhang, J. M. (2023). Large language models for '
  'software engineering: Survey and open problems. En *2023 IEEE/ACM International Conference on Software Engineering: Future of '
  'Software Engineering (ICSE-FoSE)* (pp. 31–53). IEEE. https://doi.org/10.1109/ICSE-FoSE59343.2023.00008',
+ 'Forsgren, N., Humble, J., y Kim, G. (2018). *Accelerate: The science of lean software and DevOps: Building and scaling high '
+ 'performing technology organizations*. IT Revolution Press.',
  'Garousi, V., y Mäntylä, M. V. (2016). When and what to automate in software testing? A multi-vocal literature review. '
  '*Information and Software Technology, 76*, 92–117. https://doi.org/10.1016/j.infsof.2016.04.015',
  'Hernández-Sampieri, R., y Mendoza Torres, C. P. (2018). *Metodología de la investigación: Las rutas cuantitativa, cualitativa '
@@ -226,6 +237,8 @@ REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Arti
  'Hou, X., Zhao, Y., Liu, Y., Yang, Z., Wang, K., Li, L., Luo, X., Lo, D., Grundy, J., y Wang, H. (2024). Large language models '
  'for software engineering: A systematic literature review. *ACM Transactions on Software Engineering and Methodology, 33*(8), '
  'Artículo 220. https://doi.org/10.1145/3695988',
+ 'International Institute of Business Analysis. (2015). *A guide to the business analysis body of knowledge (BABOK guide)* (3.ª '
+ 'ed.).',
  'International Organization for Standardization. (2015). *Quality management systems — Fundamentals and vocabulary* (ISO '
  '9000:2015).',
  'International Organization for Standardization. (2022). *Software and systems engineering — Software testing — Part 1: General '
@@ -245,6 +258,8 @@ REFERENCIAS = ['Acemoglu, D., Autor, D., Hazell, J., y Restrepo, P. (2022). Arti
  'https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part',
  'Myers, G. J., Sandler, C., y Badgett, T. (2011). *The art of software testing* (3.ª ed.). John Wiley & Sons.',
  'Page, A., Johnston, K., y Rollison, B. (2008). *How we test software at Microsoft*. Microsoft Press.',
+ 'Project Management Institute. (2021). *A guide to the project management body of knowledge (PMBOK guide) and the standard for '
+ 'project management* (7.ª ed.).',
  'Schäfer, M., Nadi, S., Eghbali, A., y Tip, F. (2024). An empirical evaluation of using large language models for automated '
  'unit test generation. *IEEE Transactions on Software Engineering, 50*(1), 85–105. https://doi.org/10.1109/TSE.2023.3334955',
  'Stack Overflow. (2024). *2024 Developer Survey*. https://survey.stackoverflow.co/2024/',
