@@ -1,7 +1,7 @@
 # Anteproyecto de tesis para entregar
 
 **Asignatura:** FIL-8130-JA · Metodología y Técnicas de Investigación Tecnológica · UASD
-**Sustentante:** Marlenis Judith Concepción Cuevas · **Asesor:** Prof. José Ml. Amado
+**Sustentante:** Marlenis Judith Concepción Cuevas · **Asesor:** Mtro. José Ml. Amado
 
 **Tema:** Automatización de software con inteligencia artificial: implicaciones para el ciclo de pruebas y los roles de QA.
 

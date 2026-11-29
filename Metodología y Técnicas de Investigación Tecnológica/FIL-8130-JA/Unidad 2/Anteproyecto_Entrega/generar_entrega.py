@@ -1,4 +1,4 @@
-"""Anteproyecto de tesis para entregar, con el orden del modelo del Prof. José Ml. Amado.
+"""Anteproyecto de tesis para entregar, con el orden del modelo del Mtro. José Ml. Amado.
 
 Uso, desde esta carpeta:  python generar_entrega.py
 Requiere python-docx, pymupdf y LibreOffice (soffice).
@@ -25,7 +25,7 @@ sys.path[:0] = [str(TRES_TEMAS), str(TRES_TEMAS / "contenido")]
 from generar_anteproyectos import AUTORA, LOGO, documento_base  # noqa: E402
 import tema1  # noqa: E402
 
-ASESOR = "Prof. José Ml. Amado"
+ASESOR = "Mtro. José Ml. Amado"
 ASIGNATURA = "FIL-8130-JA · Metodología y Técnicas de Investigación Tecnológica"
 FECHA = "29 de noviembre de 2026"
 SALIDA = AQUI / "Anteproyecto_Tesis_Marlenis_Concepcion.docx"

@@ -19,7 +19,7 @@ Curso sobre los procesos metodológicos de la investigación aplicados a la cien
 
 ## Unidad 2
 
-- [Anteproyecto de tesis para entregar](Unidad%202/Anteproyecto_Entrega/README.md): tema 1 con portada (asesor Prof. José Ml. Amado), índice y las secciones I a VI del modelo de Amado; APA 7 96.7/100 en HIPATIA.
+- [Anteproyecto de tesis para entregar](Unidad%202/Anteproyecto_Entrega/README.md): tema 1 con portada (asesor Mtro. José Ml. Amado), índice y las secciones I a VI del modelo de Amado; APA 7 96.7/100 en HIPATIA.
 - [Anteproyectos de tesis: tres temas](Unidad%202/Anteproyectos_Tres_Temas/README.md): tres anteproyectos del área de QA manual y QA de automatización, cada uno con portada UASD, unidos en [un solo PDF](Unidad%202/Anteproyectos_Tres_Temas/Anteproyectos_Tres_Temas_Marlenis_Concepcion.pdf).
 - [Propuesta alternativa: tres temas y avance 1 en dos archivos](Unidad%202/Anteproyecto_Tres_temas_y_Avance1/README.md): versión sobre generación de casos de prueba con modelos de lenguaje en plataformas de pagos digitales.
 
