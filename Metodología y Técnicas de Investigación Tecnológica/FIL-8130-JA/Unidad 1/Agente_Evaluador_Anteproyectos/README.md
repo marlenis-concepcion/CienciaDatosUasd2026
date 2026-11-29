@@ -169,7 +169,7 @@ The format follows APA 7:
 
 It is downloaded as Word (centered «References» heading, double spacing, 1.27 cm hanging indent) or text. If the official record capitalizes every word of a title, change it to sentence case.
 
-**For Zotero users:** in Zotero, **File → Export library → CSL JSON** and upload the file in the 📚 tab. Each item becomes an APA 7 reference.
+**For Zotero users:** in Zotero, **File → Export library → CSL JSON** and upload the file in the 📚 tab. Each item becomes an APA 7 reference. To try it, use [`examples/zotero_export_example.json`](examples/zotero_export_example.json).
 
 **What it needs:** internet, but no AI and no API key, so it costs nothing and never invents a reference. Only the reference text, plus the author, year and a short excerpt for citations without a reference, is sent to Crossref. The code is in [`evaluator/bibliography.py`](evaluator/bibliography.py).
 

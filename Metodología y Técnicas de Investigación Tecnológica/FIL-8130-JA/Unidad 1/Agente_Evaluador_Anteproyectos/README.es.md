@@ -167,7 +167,7 @@ El formato sigue APA 7:
 
 Se descarga en Word (título «Referencias» centrado, doble espacio y sangría francesa de 1.27 cm) o en texto. Si el registro oficial pone mayúscula en todas las palabras de un título, cámbielo a mayúscula solo al inicio.
 
-**Para quienes usan Zotero:** en Zotero, **Archivo → Exportar biblioteca → CSL JSON**, y suba el archivo en la pestaña 📚. Cada elemento se convierte en una referencia APA 7.
+**Para quienes usan Zotero:** en Zotero, **Archivo → Exportar biblioteca → CSL JSON**, y suba el archivo en la pestaña 📚. Cada elemento se convierte en una referencia APA 7. Para probarlo, use [`examples/zotero_export_example.json`](examples/zotero_export_example.json).
 
 **Qué necesita:** internet, pero no IA ni clave de API, así que no cuesta nada y nunca inventa una referencia. A Crossref solo se envía el texto de cada referencia y, para las citas sin referencia, el autor, el año y un fragmento breve del párrafo. El código está en [`evaluator/bibliography.py`](evaluator/bibliography.py).
 
