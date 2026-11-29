@@ -107,7 +107,6 @@ Credenciales por defecto:
 
 ```text
 Host: 127.0.0.1
-Puerto: ####
 Usuario: root
 Password: sakila123
 Base: sakila
@@ -117,7 +116,7 @@ Comprobacion manual:
 
 ```bash
 export SAKILA_DB_HOST=127.0.0.1
-export SAKILA_DB_PORT=####
+export SAKILA_DB_PORT=<puerto-de-mysql>   # el que configuró el script de Docker
 export SAKILA_DB_USER=root
 export SAKILA_DB_PASSWORD=sakila123
 export SAKILA_DB_NAME=sakila

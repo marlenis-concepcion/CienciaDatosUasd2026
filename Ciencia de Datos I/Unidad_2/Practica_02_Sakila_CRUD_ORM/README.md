@@ -104,7 +104,7 @@ Si Sakila ya esta configurada fuera de Docker:
 ```bash
 cd caso_practico_2_sakila_crud_orm
 export SAKILA_DB_HOST=127.0.0.1
-export SAKILA_DB_PORT=####
+export SAKILA_DB_PORT=<puerto-de-mysql>   # el que configuró el script de Docker
 export SAKILA_DB_USER=root
 export SAKILA_DB_PASSWORD=sakila123
 export SAKILA_DB_NAME=sakila

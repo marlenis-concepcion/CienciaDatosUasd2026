@@ -127,7 +127,6 @@ Credenciales por defecto del entorno Docker:
 
 ```text
 Host: 127.0.0.1
-Puerto: ####
 Usuario: root
 Password: sakila123
 Base de datos: sakila
@@ -139,7 +138,7 @@ Si el contenedor ya existe o se usa otro MySQL compatible:
 
 ```bash
 export SAKILA_DB_HOST=127.0.0.1
-export SAKILA_DB_PORT=####
+export SAKILA_DB_PORT=<puerto-de-mysql>   # el que configuró el script de Docker
 export SAKILA_DB_USER=root
 export SAKILA_DB_PASSWORD=sakila123
 export SAKILA_DB_NAME=sakila
@@ -168,7 +167,7 @@ Antes de correr el menu CRUD, verificar que MySQL este activo y que Sakila exist
 python3 -m src.check_connection
 ```
 
-Si aparece `Can't connect to MySQL server on 'localhost:####'`, el problema no es el codigo Python. Significa que MySQL no esta encendido, no esta usando el puerto ####, o Sakila/credenciales no estan configuradas.
+Si aparece `Can't connect to MySQL server`, el problema no es el codigo Python. Significa que MySQL no esta encendido, usa otro puerto, o Sakila/credenciales no estan configuradas.
 
 Checklist:
 

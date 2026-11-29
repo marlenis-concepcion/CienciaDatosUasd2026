@@ -28,7 +28,7 @@ python etl_orchestrator.py --skip-postgres
 ## Opción 2: Ejecución Completa (Con PostgreSQL)
 
 ### Prerequisitos:
-- PostgreSQL instalado y corriendo en localhost:####
+- PostgreSQL instalado y en ejecución
 - Usuario `postgres` con contraseña (o sin contraseña)
 
 ### Pasos:

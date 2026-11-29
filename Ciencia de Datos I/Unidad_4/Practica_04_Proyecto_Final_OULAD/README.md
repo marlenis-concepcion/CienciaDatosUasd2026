@@ -75,10 +75,10 @@ Todas las rutas son relativas al proyecto. No se incluyen rutas de una computado
 Para abrir la documentación local:
 
 ```bash
-python3 -m http.server ####
+python3 -m http.server
 ```
 
-Luego visite `http://localhost:####`.
+Luego abra en el navegador la dirección que muestra la terminal.
 
 ## División colaborativa propuesta
 

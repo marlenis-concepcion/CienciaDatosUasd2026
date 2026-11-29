@@ -8,5 +8,4 @@ COPY examples/ examples/
 COPY app.py .
 COPY assets/ assets/
 COPY .streamlit/ .streamlit/
-EXPOSE ####
-CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=####", "--browser.gatherUsageStats=false"]
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--browser.gatherUsageStats=false"]

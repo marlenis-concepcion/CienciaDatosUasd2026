@@ -113,7 +113,7 @@ Power BI Desktop solo existe para Windows y no se puede ejecutar en Docker sobre
 Con Docker Desktop abierto, desde esta carpeta:
 
 ```sh
-./abrir_dashboard.sh    # inicia Docker si hace falta, construye y abre http://localhost:####
+./abrir_dashboard.sh    # inicia Docker si hace falta, construye y abre el dashboard en el navegador
 ./cerrar_dashboard.sh   # detiene el dashboard cuando termines
 ```
 

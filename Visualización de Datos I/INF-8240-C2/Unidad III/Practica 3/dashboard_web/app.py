@@ -7,7 +7,7 @@ segmentadores de Power BI o los filtros de Tableau.
 
 Ejecutar con Docker (desde la carpeta Practica 3):
     docker compose up --build
-y abrir http://localhost:####
+y abrir en el navegador la dirección que muestra la terminal.
 """
 import sys
 from pathlib import Path
