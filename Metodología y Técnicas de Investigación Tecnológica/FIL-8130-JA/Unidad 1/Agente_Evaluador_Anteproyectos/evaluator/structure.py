@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 from .i18n import finding, t
 from .models import Finding, Section, localized, normalize
@@ -155,7 +156,7 @@ def _first_verb(text: str, doc_lang: str) -> tuple[str, bool]:
 def _split_objectives(paragraphs: list) -> tuple:
     general, specific, mode = None, [], None
     for p in paragraphs:
-        n = normalize(p.text)
+        n = re.sub(r"^(?:\d+(?:\.\d+)*\.?|[ivxlc]+\.)\s+", "", normalize(p.text))   # «3.2. Objetivos específicos»
         if n.startswith(GENERAL_OBJECTIVE):
             mode = "general"
             if ":" in p.text and len(p.text.split(":", 1)[1].split()) > 3:
@@ -166,8 +167,9 @@ def _split_objectives(paragraphs: list) -> tuple:
             continue
         if mode == "general" and general is None:
             general = p
-        elif mode == "specific":
-            specific.append(p)
+        elif mode == "specific":   # a PDF can put the whole list in one paragraph: «1. Caracterizar… 2. Cuantificar…»
+            items = [x for x in re.split(r"(?:^|\s)(?:•|\d{1,2}\.)\s+(?=[A-ZÁÉÍÓÚÑ])", p.text) if len(x.split()) > 3]
+            specific += [replace(p, text=x.strip()) for x in items] if len(items) > 1 else [p]
         elif mode is None and general is None and len(p.text.split()) > 6:
             general = p
     return general, specific

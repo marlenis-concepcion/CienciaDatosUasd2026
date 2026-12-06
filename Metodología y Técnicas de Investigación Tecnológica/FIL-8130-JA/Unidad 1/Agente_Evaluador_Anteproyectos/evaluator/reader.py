@@ -183,11 +183,23 @@ def _has_page_number(d) -> bool:
 def _read_pdf(path: Path, name: str) -> Document:
     from pypdf import PdfReader
 
+    pages = _without_running_lines([(page.extract_text() or "").splitlines() for page in PdfReader(str(path)).pages])
     lines: list[str] = []
-    for page in PdfReader(str(path)).pages:
-        lines.extend((page.extract_text() or "").splitlines())
-        lines.append("")
+    for page in pages:
+        lines.extend(page)
+        last = next((x.strip() for x in reversed(page) if x.strip()), "")
+        if not last or re.search(r"[.:?!»”)]$", last) or looks_like_heading(last, ""):
+            lines.append("")            # the paragraph ends with the page; otherwise it continues on the next one
     return _from_lines(lines, name, "pdf")
+
+
+def _without_running_lines(pages: list[list[str]]) -> list[list[str]]:
+    """Drop running headers and footers: a first or last line repeated on three or more pages (digits ignored)."""
+    def key(line: str) -> str:
+        return re.sub(r"\d+", "#", line.strip())
+    edges = [key(x) for page in pages for x in {page[0], page[-1]} if page and x.strip()] if pages else []
+    running = {k for k in edges if edges.count(k) >= 3 and len(k) > 3}
+    return [[x for i, x in enumerate(page) if not (i in (0, len(page) - 1) and key(x) in running)] for page in pages]
 
 
 def _from_lines(lines: list[str], name: str, kind: str) -> Document:
@@ -197,7 +209,7 @@ def _from_lines(lines: list[str], name: str, kind: str) -> Document:
 
     def close():
         if current:
-            text = re.sub(r"\s+", " ", " ".join(current)).strip()
+            text = re.sub(r"(?<=\w)- (?=\w)", "-", re.sub(r"\s+", " ", " ".join(current))).strip()   # «Cortés-» + «Cediel»
             if text:
                 paragraphs.append(Paragraph(number=len(paragraphs) + 1, text=text, is_heading=looks_like_heading(text, "")))
             current.clear()
@@ -222,5 +234,6 @@ def looks_like_heading(text: str, style: str) -> bool:
     if style.startswith(("heading", "titulo", "title")):
         return True
     words = text.split()
-    return (0 < len(words) <= 8 and not text.endswith((".", ",", ";", ":")) and text[:1].isupper()
+    bare = re.sub(r"^(?:\d+(?:\.\d+)*\.?|[IVXLC]+\.)\s+", "", text)   # «1.», «3.1.» or «IV.» before the heading text
+    return (0 < len(words) <= 8 and not text.endswith((".", ",", ";", ":")) and bare[:1].isupper()
             and not re.search(r"\(\d{4}", text))

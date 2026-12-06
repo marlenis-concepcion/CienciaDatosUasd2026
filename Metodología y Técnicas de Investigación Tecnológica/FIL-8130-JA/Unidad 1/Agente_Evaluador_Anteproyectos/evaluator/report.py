@@ -107,7 +107,7 @@ def to_html(r: Report) -> str:
             f"<h2>{t('report.summary', L)}</h2><p>{_e(ev.summary)}</p>"
             f"<div class=two><div class=card><h3>{t('report.strengths', L)}</h3><ul>{''.join(f'<li>{_e(x)}</li>' for x in ev.strengths)}</ul></div>"
             f"<div class=card><h3>{t('report.improvements', L)}</h3><ol>{''.join(f'<li>{_e(x)}</li>' for x in ev.priority_improvements)}</ol></div></div>"
-            f"<h2>{t('report.coherence', L, v=_e(ev.coherence.rating))}</h2><div class=scroll><table>"
+            f"<h2>{t('report.coherence', L, v=_e(t('coherence.' + ev.coherence.rating, L)))}</h2><div class=scroll><table>"
             f"<tr><th>{t('report.relation', L)}</th><th>{t('report.assessment', L)}</th></tr>"
             f"<tr><td>{t('report.problem_objectives', L)}</td><td>{_e(ev.coherence.problem_and_objectives)}</td></tr>"
             f"<tr><td>{t('report.questions_objectives', L)}</td><td>{_e(ev.coherence.questions_and_objectives)}</td></tr>"
@@ -196,7 +196,7 @@ def to_docx(r: Report, path: str | Path) -> None:
         heading(t("report.improvements", L), 2)
         for x in ev.priority_improvements:
             d.add_paragraph(x, style="List Number")
-        heading(t("report.coherence", L, v=ev.coherence.rating), 2)
+        heading(t("report.coherence", L, v=t("coherence." + ev.coherence.rating, L)), 2)
         table([t("report.relation", L), t("report.assessment", L)],
               [[t("report.problem_objectives", L), ev.coherence.problem_and_objectives],
                [t("report.questions_objectives", L), ev.coherence.questions_and_objectives],

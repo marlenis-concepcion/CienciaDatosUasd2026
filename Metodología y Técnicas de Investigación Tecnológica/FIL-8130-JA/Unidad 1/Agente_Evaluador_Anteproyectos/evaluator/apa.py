@@ -26,7 +26,7 @@ SINGLE_AUTHOR = re.compile(r"[A-ZÁÉÍÓÚÑÜ][\wÁÉÍÓÚÑÜáéíóúñü'
 FULL_FIRST_NAME = re.compile(r"^[A-ZÁÉÍÓÚÑÜ][\wáéíóúñü'\-]+,\s[A-ZÁÉÍÓÚÑÜ][a-záéíóúñü]{2,}")
 PARENTHESES = re.compile(r"\(([^()]{3,250}?)\)")
 CITATION_PART = re.compile(rf"^(?P<authors>[^\d]+?),\s*(?P<year>{YEAR})(?P<rest>.*)$", re.I)
-NARRATIVE = re.compile(rf"\((?P<year>{YEAR})(?:,\s*(?:p|pp)\.\s?[\d–\-]+)?\)")
+NARRATIVE = re.compile(rf"\((?P<year>{YEAR})(?P<more>(?:,\s*{YEAR})*)(?:,\s*(?:p|pp)\.\s?[\d–\-]+)?\)", re.I)   # «MINERD (2022, 2024)»
 QUOTE = re.compile(r"[«“\"]([^«»“”\"]{15,}?)[»”\"]")
 SURNAME = r"[A-ZÁÉÍÓÚÑ][\wáéíóúñü'\-]+"
 APA_FONTS = {"times new roman": 12, "calibri": 11, "arial": 11, "georgia": 11, "lucida sans unicode": 10, "computer modern": 10}
@@ -105,7 +105,8 @@ def split_merged_references(text: str) -> list[str]:
         start = m.end()
         block = AUTHOR_DATE_START.match(text, start)
         after_connector = re.search(r"(?:,|\by|\band|&)$", text[:m.start()])   # «Sogeti, y OpenText» is one list
-        if block and start > cuts[-1] + 20 and not after_connector:
+        has_year = re.search(rf"\((?:{YEAR})(?:,\s*[^)]+)?\)\.", text[cuts[-1]:start], re.I)   # «Rodríguez Bolívar, M.» is not a new entry
+        if block and start > cuts[-1] + 20 and not after_connector and has_year:
             cuts.append(start)
     return [text[a:b].strip() for a, b in zip(cuts, cuts[1:] + [len(text)]) if text[a:b].strip()]
 
@@ -120,6 +121,9 @@ def extract_references(doc: Document, sections: dict[str, Section]) -> list[Refe
         if len(text) < 15 or (len(text.split()) <= 6 and not re.search(r"\d{4}|s\.\s?f\.|n\.d\.", text)):
             continue                    # subheadings such as «Libros» or «Sitios web» inside the list
         m = REFERENCE.match(text)
+        if not m and refs and not re.search(rf"\((?:{YEAR})", text, re.I):
+            refs[-1].text += " " + text  # the rest of the previous entry, cut by a page break
+            continue
         r = Reference(number=len(refs) + 1, paragraph=p.number, text=text, valid=bool(m), italics=p.has_italics)
         if m:
             r.authors, r.year = m["authors"].strip(), m["year"].lower().replace(" ", "")
@@ -204,6 +208,8 @@ def check_references(refs: list[Reference], section: Section | None, rules: dict
 def _citation_surname(authors: str) -> tuple[str, bool, int]:
     authors = re.sub(r"^(?:(?:véase|vease|ver|see|cf\.|p\.\s?ej\.|e\.\s?g\.|i\.\s?e\.|es decir|como señalan?|también|also|as cited in|citado en|en)(?=[\s,]),?\s*)+",
                      "", authors.strip(), flags=re.I)
+    authors = re.sub(r"^(?:fuente:\s*)?(?:elaboraci[oó]n propia|adaptado|basado|tomado)\b.*?\b(?:de|del|en)\s+(?=[A-ZÁÉÍÓÚÑ])", "",
+                     authors, flags=re.I)                   # «elaboración propia con datos de DGCP, 2026» → DGCP
     authors = re.sub(r"\s*\[[^\]]+\]", "", authors)          # «American Psychological Association [APA]»
     et_al = bool(re.search(r"\bet al\.?", authors))
     clean = re.sub(r"\s*\bet al\.?", "", authors).strip().rstrip(",")
@@ -241,17 +247,20 @@ def extract_citations(doc: Document, sections: dict[str, Section], refs: list[Re
             surname = max(positions, key=positions.get, default="") if any(v >= 0 for v in positions.values()) else ""
             if surname and positions[surname] < len(before_n) - 70:
                 surname = ""   # too far away: probably another sentence
+            cand = re.search(rf"({SURNAME})(?:\s{AND}\s{SURNAME}|\set al\.)?\s*$", before)
+            if cand and surname and ")" in before_n[positions[surname]:]:
+                surname = ""   # a closer author that is not in the list: «Santana-Soriano (2024); IDEICE (2026)»
             if not surname:
-                cand = re.search(rf"({SURNAME})(?:\s{AND}\s{SURNAME}|\set al\.)?\s*$", before)
                 if not cand:
                     continue
                 surname = normalize(cand.group(1))
             tail = before[-60:]
             shown = tail.strip()[-50:]
             shown = shown.split(" ", 1)[1] if " " in shown and not tail.strip().startswith(shown) else shown
-            found.append(Citation(p.number, ("…" + shown + " " + m.group(0)).strip(), surname, m["year"].lower().replace(" ", ""),
-                                  "narrative", bool(re.search(r"et al\.\s*$", tail)),
-                                  2 if re.search(rf"\s{AND}\s{SURNAME}\s*$", tail) else 1, "p." in m.group(0)))
+            for year in [m["year"]] + re.findall(YEAR, m["more"], re.I):
+                found.append(Citation(p.number, ("…" + shown + " " + m.group(0)).strip(), surname, year.lower().replace(" ", ""),
+                                      "narrative", bool(re.search(r"et al\.\s*$", tail)),
+                                      2 if re.search(rf"\s{AND}\s{SURNAME}\s*$", tail) else 1, "p." in m.group(0)))
     return found
 
 

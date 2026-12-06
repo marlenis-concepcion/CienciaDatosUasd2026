@@ -378,3 +378,42 @@ def test_lists_and_centered_lines_do_not_need_first_line_indent(tmp_path):
     d.save(tmp_path / "lists.docx")
     r = agent.evaluate(tmp_path / "lists.docx", load_rubric(), use_ai=False, lang="es")
     assert "paragraph_indent" not in [f.rule for f in r.findings]
+
+
+def test_numbered_headings_in_pdf_text_start_a_section(tmp_path):
+    """A PDF gives «1. Planteamiento del problema» as a line followed by the text: the number must not hide the heading."""
+    text = ("Universidad Autónoma de Santo Domingo\n\n1. Planteamiento del problema\nLos estudiantes acumulan rezago "
+            "académico en primaria (Tinto, 1975).\n3.1. Objetivo general\nDeterminar los factores del rezago académico en "
+            "los estudiantes de primaria.\n\nReferencias\n\nTinto, V. (1975). Dropout from higher education. Review of "
+            "Educational Research, 45(1), 89–125.\n")
+    r = evaluate_text(tmp_path, text, "es")
+    assert r.sections["problem"].heading == "1. Planteamiento del problema"
+    assert r.sections["objectives"].found
+
+
+
+def test_pdf_reference_list_cut_by_lines_and_pages():
+    """A PDF wraps «Rodríguez Bolívar, M. P.» and moves «Quarterly, 40(4)…» to the next page: still one entry each."""
+    text = ("Alishani, A., & Velsberg, O. (2026). Public encounters. Public Administration Review, 86(1), 35–45. "
+            "Cortés-Cediel, M. E., Cantador, I., & Rodríguez Bolívar, M. P. (2023). Trends of e-government chatbots. Government "
+            "Information Quarterly, 40(4), 101877.")
+    assert len(apa.split_merged_references(text)) == 2
+    pages = [["UASD | Maestría — Página 1", "Texto de la página uno sin cerrar"], ["UASD | Maestría — Página 2", "y su final."],
+             ["UASD | Maestría — Página 3", "Otro párrafo."]]
+    assert [p[0] for p in reader._without_running_lines(pages)] == ["Texto de la página uno sin cerrar", "y su final.", "Otro párrafo."]
+
+
+def test_several_years_and_source_notes_are_citations(tmp_path):
+    body = ("El Ministerio de Educación [MINERD] (2022, 2024) informó el rezago. Tabla con datos (elaboración propia con datos de "
+            "Bosio, 2022).")
+    refs = ("Bosio, E. (2022). Public procurement. American Economic Review, 112(4), 1091–1117.\n\n"
+            "Ministerio de Educación. (2022). Informe 2022. MINERD.\n\nMinisterio de Educación. (2024). Informe 2024. MINERD.")
+    r = evaluate_text(tmp_path, DOC.format(body=body, refs=refs), "es")
+    assert "citation_without_reference" not in rules(r) and all(x.cited for x in r.apa_result.references)
+
+
+def test_specific_objectives_in_one_pdf_paragraph(tmp_path):
+    text = ("Universidad Autónoma de Santo Domingo\n\n3. Objetivos de la investigación\n3.1. Objetivo general\nDeterminar los "
+            "factores del rezago académico en primaria.\n3.2. Objetivos específicos\n1. Caracterizar el perfil de los estudiantes "
+            "del centro. 2. Cuantificar la asociación entre asistencia y desempeño. 3. Jerarquizar los factores según su peso.\n")
+    assert "objective_count" not in rules(evaluate_text(tmp_path, text, "es"))
